@@ -235,7 +235,7 @@ let roundStart=0,timerHandle=null,autoNext=null;
    答えたあと、正しい文を読み上げる。設定（トップの「答えの音声」）で自動再生を止められる。
    録音のない問題（あとから足した問題など）は、ボタンを出さない */
 const vBufs={};let vSrc=null,vTok=0;
-function vFile(it){return "audio/"+(L.secPrefix==="V-"?"verbs":"grammar")+"/"+it.id+".mp3";}
+function vFile(it){return "audio/"+(L.audio||(L.secPrefix==="V-"?"verbs":"grammar"))+"/"+it.id+".mp3";}   // L.audio：録音のフォルダ（小テスト練習は quiz）
 function voiceAuto(){return !(window.Quiz&&Quiz.prefs&&Quiz.prefs().voiceOff);}
 function vStop(){vTok++;try{if(vSrc){if(vSrc.stop)vSrc.stop();else vSrc.pause();}}catch(e){}vSrc=null;}
 function vLoad(f){

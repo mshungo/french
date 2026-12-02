@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小テスト練習 — Naralingo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22%239a7b45%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11.5%209.5C9.6%207.3%209.2%205.1%2010%202.8M10.2%205.9%207.4%204.6M12.6%209.2c-.6-1.8-.1-3.4%201-4.6%22/%3E%3Cpath%20d%3D%22M20.5%209.5c1.9-2.2%202.3-4.4%201.5-6.7M21.8%205.9l2.8-1.3M19.4%209.2c.6-1.8.1-3.4-1-4.6%22/%3E%3Cpath%20d%3D%22M11.4%2011.6%206.6%2010.4c.9%201.9%202.6%203%204.9%203.1%22/%3E%3Cpath%20d%3D%22M20.6%2011.6l4.8-1.2c-.9%201.9-2.6%203-4.9%203.1%22/%3E%3Cpath%20d%3D%22M11.3%2011.2c.3-1.4%202.2-2.1%204.7-2.1s4.4.7%204.7%202.1l-1.1%208.2c-.5%203.6-1.9%206.4-3.6%206.4s-3.1-2.8-3.6-6.4z%22/%3E%3Ccircle%20cx%3D%2213.9%22%20cy%3D%2214.8%22%20r%3D%22.7%22%20fill%3D%22%239a7b45%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2218.1%22%20cy%3D%2214.8%22%20r%3D%22.7%22%20fill%3D%22%239a7b45%22%20stroke%3D%22none%22/%3E%3Cpath%20d%3D%22M15%2024.3h2%22/%3E%3C/svg%3E">
+<script src="config.js?v=4"></script>
+<script src="common.js?v=43"></script>
+<script src="streak.js?v=5"></script>
+<script src="feedback.js?v=2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="grammar.css?v=15">
+<script src="sound.js?v=1"></script>
+<script src="badge.js?v=3"></script>
+<script src="tiles.js?v=3"></script>
+<script src="grammar.js?v=35"></script>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== 小テスト練習：授業の確認テストと同じ問題で練習する（テストごとにセクションを足していく） =====
+   問題IDは確認テストごとに FROM("Q<回>",0) で番号をつける。録音は audio/quiz/<問題ID>.mp3。記録は quizTest_v1（端末のみ） */
+window.LESSON={no:"Q",label:"小テスト練習",eyebrow:"Petit test",title:"小テスト練習",
+  sub:"確認テストの練習",
+  lead:"授業の確認テストと同じ問題で練習できます。本番と同じように書いて答える「記述式」で、全問まちがえずに書けるまで練習しましょう。",
+  memoTitle:"テストのポイント",store:"quizTest_v1",back:"index.html",backText:"← トップ",secPrefix:"Q-",fbName:"小テスト練習",audio:"quiz",
+  sections:[
+  {k:"t9a1",t:"9-① Ⅰ être・avoir（単純未来）",d:"12月3日の確認テスト (1)〜(10)",c:"#c98a5a",ci:"#a8683a",cw:"#faf0e7",
+   memo:'<p>単純未来の語尾：<span class="fr">-ai, -as, -a, -ons, -ez, -ont</span>（語幹は特別な形）</p>'+
+   '<table><tr><th>être（語幹 ser-）</th><th>avoir（語幹 aur-）</th></tr>'+
+   '<tr><td class="fr">je serai</td><td class="fr">j\'aurai</td></tr>'+
+   '<tr><td class="fr">tu seras</td><td class="fr">tu auras</td></tr>'+
+   '<tr><td class="fr">il / elle sera</td><td class="fr">il / elle aura</td></tr>'+
+   '<tr><td class="fr">nous serons</td><td class="fr">nous aurons</td></tr>'+
+   '<tr><td class="fr">vous serez</td><td class="fr">vous aurez</td></tr>'+
+   '<tr><td class="fr">ils / elles seront</td><td class="fr">ils / elles auront</td></tr></table>'+
+   '<p>il y a の未来は <span class="fr"><b>il y aura</b></span>。avoir froid「寒い」、avoir vingt ans「20歳だ」。</p>'},
+  {k:"t9a2",t:"9-① Ⅱ aller・faire（単純未来）",d:"12月3日の確認テスト (11)〜(20)",c:"#7f9fc4",ci:"#5b7ea6",cw:"#edf2f8",
+   memo:'<table><tr><th>aller（語幹 ir-）</th><th>faire（語幹 fer-）</th></tr>'+
+   '<tr><td class="fr">j\'irai</td><td class="fr">je ferai</td></tr>'+
+   '<tr><td class="fr">tu iras</td><td class="fr">tu feras</td></tr>'+
+   '<tr><td class="fr">il / elle ira</td><td class="fr">il / elle fera</td></tr>'+
+   '<tr><td class="fr">nous irons</td><td class="fr">nous ferons</td></tr>'+
+   '<tr><td class="fr">vous irez</td><td class="fr">vous ferez</td></tr>'+
+   '<tr><td class="fr">ils / elles iront</td><td class="fr">ils / elles feront</td></tr></table>'+
+   '<p>je のあと、母音で始まる形は <span class="fr">j\'irai</span>（エリジョン）。天気は <span class="fr">il fera beau</span>「晴れるだろう」。</p>'}
+]};
+
+/* ---------- 確認テスト 9-①（2026年12月3日）：単純未来 être・avoir・aller・faire ---------- */
+FROM("Q9A",0);
+W("t9a1","Demain, je ___ à Paris.（être）","serai","être の単純未来：je serai。",{ja:"明日、私はパリにいます。"});
+W("t9a1","Tu ___ libre ce week-end ?（être）","seras","être の単純未来：tu seras。",{ja:"今週末、ひま？"});
+W("t9a1","Dans dix ans, elle ___ professeure.（être）","sera","être の単純未来：elle sera。",{ja:"10年後、彼女は先生になっているでしょう。"});
+W("t9a1","Nous ___ à Lyon pour la Fête des Lumières.（être）","serons","être の単純未来：nous serons。",{ja:"光の祭典のとき、リヨンにいます。"});
+W("t9a1","Vous ___ contents de voir Strasbourg.（être）","serez","être の単純未来：vous serez。",{ja:"ストラスブールを見たら、うれしくなりますよ。"});
+W("t9a1","Ils ___ fatigués après le voyage.（être）","seront","être の単純未来：ils seront。",{ja:"旅行のあと、彼らは疲れているでしょう。"});
+W("t9a1","En mars, j'___ vingt ans.（avoir）","aurai","avoir の単純未来：j'aurai（je → j'）。",{ja:"3月に、私は20歳になります。"});
+W("t9a1","Tu ___ froid à Chamonix.（avoir）","auras","avoir の単純未来：tu auras。avoir froid「寒い」。",{ja:"シャモニーでは寒いでしょう。"});
+W("t9a1","Il y ___ beaucoup de monde au marché de Noël.（avoir）","aura","il y a の未来：il y aura。",{ja:"クリスマス市は混むでしょう。"});
+W("t9a1","Nous ___ du temps à Nice.（avoir）","aurons","avoir の単純未来：nous aurons。",{ja:"ニースでは時間があるでしょう。"});
+W("t9a2","Vous ___ à Paris l'an prochain ?（aller）","irez","aller の単純未来：vous irez。",{ja:"来年、パリに行きますか。"});
+W("t9a2","En été, j'___ au Mont-Saint-Michel.（aller）","irai","aller の単純未来：j'irai（je → j'）。",{ja:"夏に、モン＝サン＝ミシェルに行きます。"});
+W("t9a2","Tu ___ à Lyon ce week-end ?（aller）","iras","aller の単純未来：tu iras。",{ja:"今週末、リヨンに行くの？"});
+W("t9a2","Elle ___ à Aix-en-Provence en avril.（aller）","ira","aller の単純未来：elle ira。",{ja:"彼女は4月に、エクスに行きます。"});
+W("t9a2","Nous ___ à Strasbourg en décembre.（aller）","irons","aller の単純未来：nous irons。",{ja:"私たちは12月に、ストラスブールに行きます。"});
+W("t9a2","Ils ___ en Bretagne en train.（aller）","iront","aller の単純未来：ils iront。",{ja:"彼らは電車でブルターニュに行きます。"});
+W("t9a2","Demain, il ___ beau à Nice.（faire）","fera","faire の単純未来：il fera。il fera beau「晴れるだろう」。",{ja:"明日、ニースは晴れるでしょう。"});
+W("t9a2","Qu'est-ce que tu ___ à Bordeaux ?（faire）","feras","faire の単純未来：tu feras。",{ja:"ボルドーで何をするの？"});
+W("t9a2","Nous ___ du ski à Chamonix.（faire）","ferons","faire の単純未来：nous ferons。",{ja:"私たちはシャモニーでスキーをします。"});
+W("t9a2","Je ___ des photos à Marseille.（faire）","ferai","faire の単純未来：je ferai。",{ja:"私はマルセイユで写真を撮ります。"});
+</script>
+</body>
+</html>

@@ -119,6 +119,7 @@ body{
 .card.grammar{--c:#6c9a7f;--w:#eef5f0;}
 .card.talk{--c:#7186b4;--w:#eef1f8;}
 .card.vocab{--c:#b08a52;--w:#f8f1e4;}
+.card.quiz{--c:#c0662b;--w:#fbefe6;}
 
 .sumgrid{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:16px 0 4px;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:#fdf9f6;}
 .sum{padding:12px 6px;text-align:center;}
