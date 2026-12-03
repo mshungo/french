@@ -27,7 +27,7 @@
  */
 
 // ===== 以下は通常変更しない =====
-const VERSION = '2026-12-03a';   // 公開中のコードがどれか確認するための番号（ウェブアプリのURLを開くと表示）
+const VERSION = '2026-12-03b';   // 公開中のコードがどれか確認するための番号（ウェブアプリのURLを開くと表示）
 const TZ = 'Asia/Tokyo';
 const SHEET = { roster: '名簿', results: '結果', summary: '集計', feedback: 'フィードバック', progress: '進み具合', studentData: '生徒データ' };
 const PROG_HEADERS = ['学生ID', '教材データ', '更新日時', '解答数', 'データ（自動バックアップ・編集しない）'];
@@ -899,7 +899,7 @@ function recordResult_(ss, user, v) {
 // =====================================================================
 //  今週のランキング（学習記録ページ）：週（月〜日、日本時間）ごとの正解数
 //  学生の画面には、ニックネーム・アイコン・スコア・順位だけを返す（学生IDと本名は返さない）。
-//  ニックネームのない人は、IDに名字が入っているので「シカ No.〇〇〇」と表示する
+//  ニックネームのない人は「シカ〇号」と表示する（番号は1〜99。学生IDからは逆算できないよう、秘密の値をまぜて決める）
 // =====================================================================
 const AVATARS = ['🦌', '🐱', '🐶', '🐰', '🐻', '🐼', '🦊', '🐨', '🐯', '🦁', '🐸', '🐧', '🐥', '🦉', '🐢', '🐬',
   '🦋', '🌸', '🌻', '🍓', '🥐', '🧀', '⭐', '🍀', '🎵', '🎨', '📚', '☕'];   // common.js の AVATARS と同じ並び
@@ -936,9 +936,27 @@ function rankName_(ss, k) {
   let r = null;
   try { r = rosterRow_(ss, k); } catch (e) {}
   if (r && r.pub) return safe_(r.pub, 20);
-  let h = 0;
-  for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 900;
-  return 'シカ No.' + (h + 100);
+  return 'シカ' + (shikaNo_(ss, k) || '') + '号';
+}
+// 「シカ〇号」の番号：名簿の上の行から順に、秘密の値（PW_SALT）とIDから作った番号を割りあてる（同じ番号はずらす）。
+// 名簿の下に学生を足しても、それまでの人の番号は変わらない。99人をこえたら3けたになる。10分キャッシュ
+function shikaNo_(ss, id) {
+  const cache = CacheService.getScriptCache();
+  let tab = null;
+  const c = cache.get('shika:v1');
+  if (c) { try { tab = JSON.parse(c); } catch (e) { tab = null; } }
+  if (!tab || !(id in tab)) {
+    tab = {};
+    const ids = Object.keys(rosterMap_(ss, false)), salt = pwSalt_(), N = Math.max(99, ids.length), used = {};
+    ids.forEach(function (k) {
+      const b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + ':shika:' + k, Utilities.Charset.UTF_8);
+      let n = ((((b[0] & 255) << 8) | (b[1] & 255)) % N) + 1;
+      while (used[n]) n = n % N + 1;
+      used[n] = 1; tab[k] = n;
+    });
+    try { cache.put('shika:v1', JSON.stringify(tab), 600); } catch (e) {}
+  }
+  return tab[id] || 0;
 }
 function rankFor_(ss, id, me) {
   const wk = weekStart_(), map = rosterMap_(ss, false);

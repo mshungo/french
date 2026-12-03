@@ -12,11 +12,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="grammar.css?v=15">
+<link rel="stylesheet" href="grammar.css?v=16">
 <script src="sound.js?v=1"></script>
 <script src="badge.js?v=3"></script>
-<script src="tiles.js?v=3"></script>
-<script src="grammar.js?v=35"></script>
+<script src="tiles.js?v=4"></script>
+<script src="pos-data.js?v=1"></script>
+<script src="grammar.js?v=36"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -173,26 +174,26 @@ B("ord","もうそのことは考えないで。","N'y pense plus.",["en","pas"]
 B("ord","私はそのことを彼らに話した。","Je leur en ai parlé.",["y","les"],"人称代名詞（leur）→ en → 助動詞の順。");
 
 /* ---------- 単純未来 ---------- */
-C("fut","L'été prochain, nous ___ en Bretagne.（aller）","irons",["irons","allerons","irez"],"aller の単純未来は語幹 ir-：nous irons。",{ja:"来年の夏、私たちはブルターニュに行く。"});
-C("fut","Je ___ chez toi vers huit heures.（passer）","passerai",["passerai","passera","passerez"],"-er 動詞：不定詞＋語尾 -ai。",{ja:"8時ごろきみの家に寄るね。"});
-C("fut","Tu ___ ce livre à la bibliothèque, d'accord ?（rendre）","rendras",["rendras","rendreras","rendra"],"-re の動詞は e をとってから語尾：rendr-as。tu で軽い依頼。",{ja:"この本、図書館に返しておいてね。"});
-C("fut","Hugo ___ vingt ans en mars.（avoir）","aura",["aura","avoira","sera"],"avoir の単純未来は語幹 aur-：il aura。",{ja:"ユゴーは3月に20歳になる。"});
-C("fut","Il ___ beau demain.（faire）","fera",["fera","faira","fait"],"faire の単純未来は語幹 fer-：il fera。",{ja:"明日は晴れるだろう。"});
-C("fut","Vous ___ à quelle heure ?（venir）","viendrez",["viendrez","venirez","venez"],"venir の単純未来は語幹 viendr-。",{ja:"何時に来ますか？"});
-C("fut","Ils ___ contents de te voir.（être）","seront",["seront","êteront","auront"],"être の単純未来は語幹 ser-：ils seront。",{ja:"彼らはきみに会えたら喜ぶだろう。"});
-C("fut","Je te ___ demain matin.（téléphoner）","téléphonerai",["téléphonerai","téléphonera","téléphonais"],"je → 語尾 -ai。",{ja:"明日の朝、電話するね。"});
-C("fut","Nous ___ le résultat la semaine prochaine.（savoir）","saurons",["saurons","savrons","savons"],"savoir の単純未来は語幹 saur-。",{ja:"結果は来週わかるだろう。"});
-C("fut","On ___ la mer de la chambre.（voir）","verra",["verra","voira","voit"],"voir の単純未来は語幹 verr-。",{ja:"部屋から海が見えるだろう。"});
-C("fut","Tu ___ venir avec nous samedi ?（pouvoir）","pourras",["pourras","pouvras","peux"],"pouvoir の単純未来は語幹 pourr-。",{ja:"土曜日、いっしょに来られる？"});
-C("fut","Elle ___ un cadeau pour son anniversaire.（recevoir）","recevra",["recevra","recevoira","reçoit"],"recevoir の単純未来は語幹 recevr-。",{ja:"彼女は誕生日にプレゼントをもらうだろう。"});
-C("fut","Il ___ partir avant midi.（falloir）","faudra",["faudra","fallera","faut"],"falloir の単純未来：il faudra。",{ja:"お昼前に出発しなければならないだろう。"});
-C("fut","J'___ une robe pour la fête.（acheter）","achèterai",["achèterai","acheterai","achèterons"],"acheter：je achète と同じく è が入る：j'achèterai。",{ja:"パーティー用にワンピースを買うつもり。"});
-C("fut","Je t'___ ce soir.（appeler）","appellerai",["appellerai","appelerai","appellera"],"appeler：j'appelle と同じく l を重ねる：j'appellerai。",{ja:"今晩きみに電話するね。"});
-C("fut","Demain, je me ___ à six heures.（lever）","lèverai",["lèverai","leverai","lève"],"se lever：je me lève と同じく è：je me lèverai。",{ja:"明日は6時に起きる。"});
-C("fut","Vous ___ ce document avant vendredi, s'il vous plaît.（envoyer）","enverrez",["enverrez","envoierez","envoyez"],"envoyer の単純未来は語幹 enverr-。vous で依頼。",{ja:"金曜日までにこの書類を送ってください。"});
-C("fut","Quand tu ___ à Paris, appelle-moi.（arriver）","arriveras",["arriveras","arrives","arriverai"],"quand のあとも、これからのことなら単純未来。",{ja:"パリに着いたら電話してね。"});
-C("fut","Tu ___ la porte en sortant.（fermer）","fermeras",["fermeras","fermera","fermerez"],"tu の単純未来で軽い依頼「～してね」。",{ja:"出るときにドアを閉めてね。"});
-C("fut","Il ___ cet après-midi.（pleuvoir）","pleuvra",["pleuvra","pleuvoira","pleut"],"pleuvoir の単純未来：il pleuvra。",{ja:"午後は雨が降るだろう。"});
+C("fut","L'été prochain, nous ___ en Bretagne.（aller・単純未来）","irons",["irons","allerons","irez"],"aller の単純未来は語幹 ir-：nous irons。",{ja:"来年の夏、私たちはブルターニュに行く。"});
+C("fut","Je ___ chez toi vers huit heures.（passer・単純未来）","passerai",["passerai","passera","passerez"],"-er 動詞：不定詞＋語尾 -ai。",{ja:"8時ごろきみの家に寄るね。"});
+C("fut","Tu ___ ce livre à la bibliothèque, d'accord ?（rendre・単純未来）","rendras",["rendras","rendreras","rendra"],"-re の動詞は e をとってから語尾：rendr-as。tu で軽い依頼。",{ja:"この本、図書館に返しておいてね。"});
+C("fut","Hugo ___ vingt ans en mars.（avoir・単純未来）","aura",["aura","avoira","sera"],"avoir の単純未来は語幹 aur-：il aura。",{ja:"ユゴーは3月に20歳になる。"});
+C("fut","Il ___ beau demain.（faire・単純未来）","fera",["fera","faira","fait"],"faire の単純未来は語幹 fer-：il fera。",{ja:"明日は晴れるだろう。"});
+C("fut","Vous ___ à quelle heure ?（venir・単純未来）","viendrez",["viendrez","venirez","venez"],"venir の単純未来は語幹 viendr-。",{ja:"何時に来ますか？"});
+C("fut","Ils ___ contents de te voir.（être・単純未来）","seront",["seront","êteront","auront"],"être の単純未来は語幹 ser-：ils seront。",{ja:"彼らはきみに会えたら喜ぶだろう。"});
+C("fut","Je te ___ demain matin.（téléphoner・単純未来）","téléphonerai",["téléphonerai","téléphonera","téléphonais"],"je → 語尾 -ai。",{ja:"明日の朝、電話するね。"});
+C("fut","Nous ___ le résultat la semaine prochaine.（savoir・単純未来）","saurons",["saurons","savrons","savons"],"savoir の単純未来は語幹 saur-。",{ja:"結果は来週わかるだろう。"});
+C("fut","On ___ la mer de la chambre.（voir・単純未来）","verra",["verra","voira","voit"],"voir の単純未来は語幹 verr-。",{ja:"部屋から海が見えるだろう。"});
+C("fut","Tu ___ venir avec nous samedi ?（pouvoir・単純未来）","pourras",["pourras","pouvras","peux"],"pouvoir の単純未来は語幹 pourr-。",{ja:"土曜日、いっしょに来られる？"});
+C("fut","Elle ___ un cadeau pour son anniversaire.（recevoir・単純未来）","recevra",["recevra","recevoira","reçoit"],"recevoir の単純未来は語幹 recevr-。",{ja:"彼女は誕生日にプレゼントをもらうだろう。"});
+C("fut","Il ___ partir avant midi.（falloir・単純未来）","faudra",["faudra","fallera","faut"],"falloir の単純未来：il faudra。",{ja:"お昼前に出発しなければならないだろう。"});
+C("fut","J'___ une robe pour la fête.（acheter・単純未来）","achèterai",["achèterai","acheterai","achèterons"],"acheter：je achète と同じく è が入る：j'achèterai。",{ja:"パーティー用にワンピースを買うつもり。"});
+C("fut","Je t'___ ce soir.（appeler・単純未来）","appellerai",["appellerai","appelerai","appellera"],"appeler：j'appelle と同じく l を重ねる：j'appellerai。",{ja:"今晩きみに電話するね。"});
+C("fut","Demain, je me ___ à six heures.（lever・単純未来）","lèverai",["lèverai","leverai","lève"],"se lever：je me lève と同じく è：je me lèverai。",{ja:"明日は6時に起きる。"});
+C("fut","Vous ___ ce document avant vendredi, s'il vous plaît.（envoyer・単純未来）","enverrez",["enverrez","envoierez","envoyez"],"envoyer の単純未来は語幹 enverr-。vous で依頼。",{ja:"金曜日までにこの書類を送ってください。"});
+C("fut","Quand tu ___ à Paris, appelle-moi.（arriver・単純未来）","arriveras",["arriveras","arrives","arriverai"],"quand のあとも、これからのことなら単純未来。",{ja:"パリに着いたら電話してね。"});
+C("fut","Tu ___ la porte en sortant.（fermer・単純未来）","fermeras",["fermeras","fermera","fermerez"],"tu の単純未来で軽い依頼「～してね」。",{ja:"出るときにドアを閉めてね。"});
+C("fut","Il ___ cet après-midi.（pleuvoir・単純未来）","pleuvra",["pleuvra","pleuvoira","pleut"],"pleuvoir の単純未来：il pleuvra。",{ja:"午後は雨が降るだろう。"});
 T("fut","単純未来に","Je vais prendre le train.",["Je prendrai le train."],"近接未来（aller＋不定詞）→ 単純未来。prendre → prendr-ai。",{extra:["vais","prends"]});
 T("fut","単純未来に","Nous allons finir ce travail.",["Nous finirons ce travail."],"finir → finir-ons。",{extra:["allons","finissons"]});
 T("fut","単純未来に","Elle va être en retard.",["Elle sera en retard."],"être → ser-a。",{extra:["va","est"]});
@@ -211,7 +212,7 @@ C("fa","Dans un an, j'___ mon diplôme.（obtenir・前未来）","aurai obtenu"
 C("fa","Nous partirons dès que nous ___ le petit-déjeuner.（prendre・前未来）","aurons pris",["aurons pris","aurons prendu","serons pris"],"prendre の過去分詞は pris。",{ja:"朝ごはんを食べたらすぐに出発しよう。"});
 C("fa","À dix heures, le film ___ déjà commencé.（commencer・前未来）","aura",["aura","sera","a"],"commencer は avoir：il aura commencé。",{ja:"10時には、映画はもう始まっているだろう。"});
 C("fa","Léa se ___ avant ton arrivée.（préparer・前未来）","sera préparée",["sera préparée","aura préparé","sera préparé"],"代名動詞は être。主語 Léa（女性）→ préparée。",{ja:"レアはきみが来る前に支度を終えているだろう。"});
-C("fa","Quand tu ___ ce livre, prête-le-moi.（lire）","auras lu",["auras lu","liras","as lu"],"「読み終えたら」→ 前未来。読み終えるのが先、貸すのがあと。",{ja:"この本を読み終えたら、私に貸してね。"});
+C("fa","Quand tu ___ ce livre, prête-le-moi.（lire・前未来）","auras lu",["auras lu","liras","as lu"],"「読み終えたら」→ 前未来。読み終えるのが先、貸すのがあと。",{ja:"この本を読み終えたら、私に貸してね。"});
 C("fa","Quand je ___ à Paris, je visiterai le Louvre.（être）","serai",["serai","aurai été","suis"],"パリにいる間に訪れる（同じ時期）→ 単純未来。",{ja:"パリにいるとき、ルーヴルを訪れるつもり。"});
 C("fa","Tu pourras regarder la télé quand tu ___ ta chambre.（ranger・前未来）","auras rangé",["auras rangé","seras rangé","as rangé"],"ranger は avoir：tu auras rangé。片づけ終わってからテレビ。",{ja:"部屋を片づけ終わったら、テレビを見ていいよ。"});
 T("fa","前未来に","Je finirai ce livre.",["J'aurai fini ce livre."],"助動詞 avoir の単純未来（aurai）＋過去分詞。",{extra:["serai","finirai"]});

@@ -12,11 +12,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="grammar.css?v=15">
+<link rel="stylesheet" href="grammar.css?v=16">
 <script src="sound.js?v=1"></script>
 <script src="badge.js?v=3"></script>
-<script src="tiles.js?v=3"></script>
-<script src="grammar.js?v=35"></script>
+<script src="tiles.js?v=4"></script>
+<script src="pos-data.js?v=1"></script>
+<script src="grammar.js?v=36"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -107,65 +108,65 @@ T("sv","主語を ils に","Tu bois du thé.",["Ils boivent du thé."],"boire：
 B("sv","ゆいは自分の部屋の窓から海を見る。","Yui voit la mer de la fenêtre de sa chambre.",["voient","vois"],"voir：elle voit。",{ch:["de la fenêtre de sa chambre"]});
 
 /* ---------- 半過去のつくり方 ---------- */
-C("imp","Quand Hugo ___ lycéen, il jouait au rugby.（être）","était",["était","étais","été"],"être の半過去は語幹 ét-：il était（-ait）。été は過去分詞。",{ja:"ユゴーは高校生のころ、ラグビーをしていた。"});
-C("imp","Avant, nous ___ souvent au Jardin du Luxembourg.（aller）","allions",["allions","allons","allaient"],"nous allons → all-＋-ions：nous allions。",{ja:"以前、私たちはよくリュクサンブール公園に行っていた。"});
-C("imp","J'___ à Lyon à cette époque.（habiter）","habitais",["habitais","habitait","habitions"],"je → -ais：j'habitais（母音の前で je → j'）。",{ja:"当時、私はリヨンに住んでいた。"});
-C("imp","Petite, Yui ___ de longs cheveux.（avoir）","avait",["avait","avais","avaient"],"nous avons → av-＋-ait：elle avait。",{ja:"小さいころ、ゆいは髪が長かった。"});
-C("imp","À cette époque, tu ___ le journal chaque matin.（lire）","lisais",["lisais","lisait","lisiez"],"nous lisons → lis-＋-ais：tu lisais。",{ja:"そのころ、きみは毎朝新聞を読んでいた。"});
-C("imp","Avant, vous ___ souvent la radio.（écouter）","écoutiez",["écoutiez","écoutez","écoutaient"],"nous écoutons → écout-＋-iez：vous écoutiez。",{ja:"以前、あなたたちはよくラジオを聞いていた。"});
-C("imp","Ils ___ les Beatles à l'époque.（écouter）","écoutaient",["écoutaient","écoutait","écoutions"],"ils → -aient：ils écoutaient。",{ja:"彼らは当時ビートルズを聞いていた。"});
-C("imp","Petite, Léa ___ sa grand-mère le dimanche.（voir）","voyait",["voyait","voiait","voyais"],"nous voyons → voy-＋-ait：elle voyait。",{ja:"小さいころ、レアは日曜日におばあさんに会っていた。"});
-C("imp","Quand nous étions enfants, nous ___ du lait le matin.（boire）","buvions",["buvions","boivions","buvons"],"nous buvons → buv-＋-ions：nous buvions。",{ja:"子どものころ、私たちは朝、牛乳を飲んでいた。"});
-C("imp","Avant, Hugo ___ souvent en Italie.（voyager）","voyageait",["voyageait","voyagait","voyageais"],"-ger の動詞：a の前で e を残す（g を［ジュ］と読ませるため）：il voyageait。",{ja:"以前、ユゴーはよくイタリアへ旅行していた。"});
-C("imp","Avant, je ___ trop vite.（manger）","mangeais",["mangeais","mangais","mangeait"],"a の前で e を残す：je mangeais。",{ja:"以前、私は食べるのが速すぎた。"});
-C("imp","Au lycée, nous ___ les cours à huit heures.（commencer）","commencions",["commencions","commençions","commencons"],"-ions の前（i の前）では ç にしない：nous commencions。",{ja:"高校では、授業は8時に始まっていた。"});
-C("imp","Quand je suis sortie, il ___.（pleuvoir）","pleuvait",["pleuvait","pleut","pleuvoyait"],"pleuvoir → il pleuvait。",{ja:"私が外に出たとき、雨が降っていた。"});
-C("imp","À cette époque, ils ___ le travail à six heures.（finir）","finissaient",["finissaient","finisaient","finissent"],"nous finissons → finiss-＋-aient。",{ja:"当時、彼らは6時に仕事を終えていた。"});
-C("imp","Je ___ la vaisselle quand Hugo est arrivé.（faire）","faisais",["faisais","fesais","faisait"],"nous faisons → fais-＋-ais（発音は［フゼ］）。",{ja:"ユゴーが着いたとき、私は皿洗いをしていた。"});
-C("imp","L'été dernier, nous ___ la mer de notre chambre.（voir）","voyions",["voyions","voions","voyons"],"nous voyons → voy-＋-ions：nous voyions（y のあとに i）。",{ja:"去年の夏、私たちは部屋から海が見えていた。"});
-C("imp","Elles ___ ce qu'il fallait faire.（savoir）","savaient",["savaient","sauvaient","savent"],"nous savons → sav-＋-aient。",{ja:"彼女たちは何をすべきか知っていた。"});
-C("imp","Autrefois, je ___ beaucoup de lettres.（recevoir）","recevais",["recevais","reçevais","reçois"],"nous recevons → recev-＋-ais。ç になるのは a・o・u の前だけ。",{ja:"昔、私はたくさん手紙をもらっていた。"});
+C("imp","Quand Hugo ___ lycéen, il jouait au rugby.（être・半過去）","était",["était","étais","été"],"être の半過去は語幹 ét-：il était（-ait）。été は過去分詞。",{ja:"ユゴーは高校生のころ、ラグビーをしていた。"});
+C("imp","Avant, nous ___ souvent au Jardin du Luxembourg.（aller・半過去）","allions",["allions","allons","allaient"],"nous allons → all-＋-ions：nous allions。",{ja:"以前、私たちはよくリュクサンブール公園に行っていた。"});
+C("imp","J'___ à Lyon à cette époque.（habiter・半過去）","habitais",["habitais","habitait","habitions"],"je → -ais：j'habitais（母音の前で je → j'）。",{ja:"当時、私はリヨンに住んでいた。"});
+C("imp","Petite, Yui ___ de longs cheveux.（avoir・半過去）","avait",["avait","avais","avaient"],"nous avons → av-＋-ait：elle avait。",{ja:"小さいころ、ゆいは髪が長かった。"});
+C("imp","À cette époque, tu ___ le journal chaque matin.（lire・半過去）","lisais",["lisais","lisait","lisiez"],"nous lisons → lis-＋-ais：tu lisais。",{ja:"そのころ、きみは毎朝新聞を読んでいた。"});
+C("imp","Avant, vous ___ souvent la radio.（écouter・半過去）","écoutiez",["écoutiez","écoutez","écoutaient"],"nous écoutons → écout-＋-iez：vous écoutiez。",{ja:"以前、あなたたちはよくラジオを聞いていた。"});
+C("imp","Ils ___ les Beatles à l'époque.（écouter・半過去）","écoutaient",["écoutaient","écoutait","écoutions"],"ils → -aient：ils écoutaient。",{ja:"彼らは当時ビートルズを聞いていた。"});
+C("imp","Petite, Léa ___ sa grand-mère le dimanche.（voir・半過去）","voyait",["voyait","voiait","voyais"],"nous voyons → voy-＋-ait：elle voyait。",{ja:"小さいころ、レアは日曜日におばあさんに会っていた。"});
+C("imp","Quand nous étions enfants, nous ___ du lait le matin.（boire・半過去）","buvions",["buvions","boivions","buvons"],"nous buvons → buv-＋-ions：nous buvions。",{ja:"子どものころ、私たちは朝、牛乳を飲んでいた。"});
+C("imp","Avant, Hugo ___ souvent en Italie.（voyager・半過去）","voyageait",["voyageait","voyagait","voyageais"],"-ger の動詞：a の前で e を残す（g を［ジュ］と読ませるため）：il voyageait。",{ja:"以前、ユゴーはよくイタリアへ旅行していた。"});
+C("imp","Avant, je ___ trop vite.（manger・半過去）","mangeais",["mangeais","mangais","mangeait"],"a の前で e を残す：je mangeais。",{ja:"以前、私は食べるのが速すぎた。"});
+C("imp","Au lycée, nous ___ les cours à huit heures.（commencer・半過去）","commencions",["commencions","commençions","commencons"],"-ions の前（i の前）では ç にしない：nous commencions。",{ja:"高校では、授業は8時に始まっていた。"});
+C("imp","Quand je suis sortie, il ___.（pleuvoir・半過去）","pleuvait",["pleuvait","pleut","pleuvoyait"],"pleuvoir → il pleuvait。",{ja:"私が外に出たとき、雨が降っていた。"});
+C("imp","À cette époque, ils ___ le travail à six heures.（finir・半過去）","finissaient",["finissaient","finisaient","finissent"],"nous finissons → finiss-＋-aient。",{ja:"当時、彼らは6時に仕事を終えていた。"});
+C("imp","Je ___ la vaisselle quand Hugo est arrivé.（faire・半過去）","faisais",["faisais","fesais","faisait"],"nous faisons → fais-＋-ais（発音は［フゼ］）。",{ja:"ユゴーが着いたとき、私は皿洗いをしていた。"});
+C("imp","L'été dernier, nous ___ la mer de notre chambre.（voir・半過去）","voyions",["voyions","voions","voyons"],"nous voyons → voy-＋-ions：nous voyions（y のあとに i）。",{ja:"去年の夏、私たちは部屋から海が見えていた。"});
+C("imp","Elles ___ ce qu'il fallait faire.（savoir・半過去）","savaient",["savaient","sauvaient","savent"],"nous savons → sav-＋-aient。",{ja:"彼女たちは何をすべきか知っていた。"});
+C("imp","Autrefois, je ___ beaucoup de lettres.（recevoir・半過去）","recevais",["recevais","reçevais","reçois"],"nous recevons → recev-＋-ais。ç になるのは a・o・u の前だけ。",{ja:"昔、私はたくさん手紙をもらっていた。"});
 T("imp","半過去に","Il pleut beaucoup.",["Il pleuvait beaucoup."],"pleuvoir → il pleuvait。",{extra:["pleuvais","plu"]});
 T("imp","半過去に","Nous mangeons au restaurant.",["Nous mangions au restaurant."],"nous mangeons → mang-＋-ions：i の前では e は入れない。",{extra:["mangeions","mangons"]});
 T("imp","半過去に","Elle est lycéenne.",["Elle était lycéenne."],"être の半過去：elle était。",{extra:["étais","été"]});
 B("imp","子どものころ、私は海の近くに住んでいた。","Quand j'étais petite, j'habitais près de la mer.",["suis","habite"],"どちらも半過去：j'étais, j'habitais。",{a:["Quand j'étais petite, j'habitais près de la mer.", "J'habitais près de la mer quand j'étais petite."]});
 
 /* ---------- 半過去の用法・複合過去との使い分け ---------- */
-C("use","Quand je suis arrivée, Hugo ___ dans la cuisine.（être）","était",["était","a été","avait été"],"そのとき続いていた状態は半過去。「着いた」（出来事）は複合過去。",{ja:"私が着いたとき、ユゴーは台所にいた。"});
-C("use","Yui ___ un an à Paris.（habiter）","a habité",["a habité","habitait","avait habité"],"「1年間」と期間が区切られ、もう終わっている → 複合過去。",{ja:"ゆいはパリに1年間住んだ。"});
-C("use","Il ___ à Paris quand son fils est né.（habiter）","habitait",["habitait","a habité","avait habité"],"息子が生まれた時点で続いていた状態 → 半過去。",{ja:"息子が生まれたとき、彼はパリに住んでいた。"});
-C("use","Chaque dimanche, Léa ___ chez sa grand-mère.（aller）","allait",["allait","est allée","était allée"],"chaque dimanche（毎週日曜日）＝過去の習慣 → 半過去。",{ja:"毎週日曜日、レアはおばあさんの家に行っていた。"});
-C("use","Il ___ à Paris de 1996 à 2002.（habiter）","a habité",["a habité","habitait","avait habité"],"1996年から2002年と、始まりと終わりがはっきりしている → 複合過去。",{ja:"彼は1996年から2002年までパリに住んだ。"});
-C("use","Le téléphone ___ quand Yui était sous la douche.（sonner）","a sonné",["a sonné","sonnait","avait sonné"],"途中で起きた出来事 → 複合過去。シャワーを浴びていた（était）が背景。",{ja:"ゆいがシャワーを浴びているとき、電話が鳴った。"});
-C("use","Quand je suis entrée, Hugo ___ avec Yui.（parler）","parlait",["parlait","a parlé","avait parlé"],"私が入った時点で続いていた行為 → 半過去。",{ja:"私が部屋に入ったとき、ユゴーはゆいと話していた。"});
-C("use","Hier soir, Léa ___ à minuit.（se coucher）","s'est couchée",["s'est couchée","se couchait","s'était couchée"],"一回の出来事 → 複合過去。代名動詞は être、Léa（女性）→ couchée。",{ja:"昨夜、レアは夜12時に寝た。"});
-C("use","Hier, Hugo ___ trois heures à la bibliothèque.（rester）","est resté",["est resté","restait","était resté"],"「3時間」と区切られたひとまとまりの出来事 → 複合過去。",{ja:"昨日、ユゴーは図書館に3時間いた。"});
-C("use","Quand Yui ___ petite, elle aimait la mer.（être）","était",["était","a été","avait été"],"子どものころの状態 → 半過去。",{ja:"ゆいは小さいころ、海が好きだった。"});
-C("use","Avant, Yui ___ du café, mais maintenant elle boit du thé.（boire）","buvait",["buvait","a bu","avait bu"],"以前の習慣 → 半過去。",{ja:"以前ゆいはコーヒーを飲んでいたが、今は紅茶を飲む。"});
+C("use","Quand je suis arrivée, Hugo ___ dans la cuisine.（être）","était",["était","a été","avait été"],"そのとき続いていた状態は半過去。「着いた」（出来事）は複合過去。",{ja:"私が着いたとき、ユゴーは**台所にいた**。"});
+C("use","Yui ___ un an à Paris.（habiter）","a habité",["a habité","habitait","avait habité"],"「1年間」と期間が区切られ、もう終わっている → 複合過去。",{ja:"ゆいはパリに**1年間住んだ**。"});
+C("use","Il ___ à Paris quand son fils est né.（habiter）","habitait",["habitait","a habité","avait habité"],"息子が生まれた時点で続いていた状態 → 半過去。",{ja:"息子が生まれたとき、彼はパリに**住んでいた**。"});
+C("use","Chaque dimanche, Léa ___ chez sa grand-mère.（aller）","allait",["allait","est allée","était allée"],"chaque dimanche（毎週日曜日）＝過去の習慣 → 半過去。",{ja:"**毎週日曜日**、レアはおばあさんの家に**行っていた**。"});
+C("use","Il ___ à Paris de 1996 à 2002.（habiter）","a habité",["a habité","habitait","avait habité"],"1996年から2002年と、始まりと終わりがはっきりしている → 複合過去。",{ja:"彼は**1996年から2002年まで**パリに**住んだ**。"});
+C("use","Le téléphone ___ quand Yui était sous la douche.（sonner）","a sonné",["a sonné","sonnait","avait sonné"],"途中で起きた出来事 → 複合過去。シャワーを浴びていた（était）が背景。",{ja:"ゆいがシャワーを浴びているとき、電話が**鳴った**。"});
+C("use","Quand je suis entrée, Hugo ___ avec Yui.（parler）","parlait",["parlait","a parlé","avait parlé"],"私が入った時点で続いていた行為 → 半過去。",{ja:"私が部屋に入ったとき、ユゴーはゆいと**話していた**。"});
+C("use","Hier soir, Léa ___ à minuit.（se coucher）","s'est couchée",["s'est couchée","se couchait","s'était couchée"],"一回の出来事 → 複合過去。代名動詞は être、Léa（女性）→ couchée。",{ja:"昨夜、レアは夜12時に**寝た**。"});
+C("use","Hier, Hugo ___ trois heures à la bibliothèque.（rester）","est resté",["est resté","restait","était resté"],"「3時間」と区切られたひとまとまりの出来事 → 複合過去。",{ja:"昨日、ユゴーは図書館に**3時間いた**。"});
+C("use","Quand Yui ___ petite, elle aimait la mer.（être）","était",["était","a été","avait été"],"子どものころの状態 → 半過去。",{ja:"ゆいは**小さいころ**、海が好きだった。"});
+C("use","Avant, Yui ___ du café, mais maintenant elle boit du thé.（boire）","buvait",["buvait","a bu","avait bu"],"以前の習慣 → 半過去。",{ja:"**以前**ゆいはコーヒーを**飲んでいた**が、今は紅茶を飲む。"});
 T("use","過去の習慣（半過去）に","Léa va chez sa grand-mère le dimanche.",["Léa allait chez sa grand-mère le dimanche."],"過去の習慣 → 半過去：elle allait。",{extra:["est allée","allais"]});
 T("use","過去の習慣（半過去）に","Hugo ne mange pas de poisson.",["Hugo ne mangeait pas de poisson."],"ne ～ pas で動詞をはさむ。a の前なので mangeait（e が残る）。",{extra:["mangait","a mangé"]});
 T("use","過去の習慣（半過去）に","Il pleut quand nous sortons.",["Il pleuvait quand nous sortions.","Quand nous sortions, il pleuvait."],"どちらも半過去：il pleuvait, nous sortions（「出かけるといつも雨だった」）。",{extra:["a plu","sortons"]});
-B("use","電話が鳴ったとき、レアは台所にいた。","Quand le téléphone a sonné, Léa était dans la cuisine.",["sonnait","été"],"出来事（a sonné）は複合過去、背景（était）は半過去。",{ch:["le téléphone", "dans la cuisine"],a:["Quand le téléphone a sonné, Léa était dans la cuisine.", "Léa était dans la cuisine quand le téléphone a sonné."]});
-B("use","彼はリヨンに2年間住んだ。","Il a habité deux ans à Lyon.",["habitait","est"],"期間が区切られ、終わっている → 複合過去。");
-B("use","1996年、あなたはどこに住んでいましたか。","En 1996, où habitiez-vous ?",["habitez","avez"],"過去の状態 → 半過去。倒置疑問：habitiez-vous。");
+B("use","電話が**鳴った**とき、レアは**台所にいた**。","Quand le téléphone a sonné, Léa était dans la cuisine.",["sonnait","été"],"出来事（a sonné）は複合過去、背景（était）は半過去。",{ch:["le téléphone", "dans la cuisine"],a:["Quand le téléphone a sonné, Léa était dans la cuisine.", "Léa était dans la cuisine quand le téléphone a sonné."]});
+B("use","彼はリヨンに**2年間住んだ**。","Il a habité deux ans à Lyon.",["habitait","est"],"期間が区切られ、終わっている → 複合過去。");
+B("use","1996年、あなたはどこに**住んでいました**か。","En 1996, où habitiez-vous ?",["habitez","avez"],"過去の状態 → 半過去。倒置疑問：habitiez-vous。");
 
 /* ---------- 大過去 ---------- */
-C("pqp","Quand Léa est arrivée, j'___ déjà fini mes devoirs.（avoir）","avais",["avais","ai","étais"],"着いた時点より前に終わっていた → 大過去：avoir の半過去（avais）＋過去分詞。",{ja:"レアが着いたとき、私はもう宿題を終えていた。"});
+C("pqp","Quand Léa est arrivée, j'___ déjà fini mes devoirs.（avoir・大過去）","avais",["avais","ai","étais"],"着いた時点より前に終わっていた → 大過去：avoir の半過去（avais）＋過去分詞。",{ja:"レアが着いたとき、私はもう宿題を終えていた。"});
 C("pqp","Quand Yui a téléphoné, Hugo ___ son travail.（terminer・大過去）","avait terminé",["avait terminé","était terminé","avais terminé"],"terminer は avoir：il avait terminé。",{ja:"ゆいが電話したとき、ユゴーは仕事を終えていた。"});
 C("pqp","Elle est arrivée à deux heures, mais sa mère ___.（partir・大過去）","était partie",["était partie","avait parti","était parti"],"partir は être。sa mère（女性）→ partie。",{ja:"彼女は2時に着いたが、母親はもう出かけていた。",a:["était partie","était déjà partie"]});
 C("pqp","Il est retourné chez lui parce qu'il ___ ses clés.（oublier・大過去）","avait oublié",["avait oublié","était oublié","avais oublié"],"oublier は avoir：il avait oublié。",{ja:"彼は鍵を忘れたので、家に引き返した。"});
 C("pqp","Mes frères ___ avant mon retour.（se coucher・大過去）","s'étaient couchés",["s'étaient couchés","s'avaient couchés","s'étaient couchées"],"代名動詞は être。frères（男性複数）→ couchés。",{ja:"私が帰る前に、兄弟たちは寝てしまっていた。"});
 C("pqp","Je ___ la mer avant ce voyage.（ne jamais voir・大過去）","n'avais jamais vu",["n'avais jamais vu","n'avais vu jamais","ne jamais avais vu"],"否定は助動詞を ne ～ jamais ではさみ、過去分詞はそのあと。",{ja:"この旅行の前、私は一度も海を見たことがなかった。"});
 C("pqp","Léa ___ à Nara avant moi.（arriver・大過去）","était arrivée",["était arrivée","avait arrivé","était arrivé"],"arriver は être。Léa（女性）→ arrivée。",{ja:"レアは私より先に奈良に着いていた。"});
-C("pqp","Quand je suis arrivé, ils étaient déjà ___.（partir）","partis",["partis","parti","parties"],"être の大過去：主語 ils（男性複数）→ partis。déjà は過去分詞の直前。",{ja:"私が着いたとき、彼らはもう出発していた。"});
+C("pqp","Quand je suis arrivé, ils étaient déjà ___.（partir・過去分詞）","partis",["partis","parti","parties"],"être の大過去：主語 ils（男性複数）→ partis。déjà は過去分詞の直前。",{ja:"私が着いたとき、彼らはもう出発していた。"});
 C("pqp","Il ne savait pas la nouvelle : il ___ le journal.（ne pas lire・大過去）","n'avait pas lu",["n'avait pas lu","n'avait lu pas","n'était pas lu"],"ne ＋ avait ＋ pas ＋ 過去分詞（lu）。",{ja:"彼はそのニュースを知らなかった。新聞を読んでいなかったのだ。"});
 C("pqp","Hugo et Léa connaissaient déjà Nara : ils y ___ l'année précédente.（venir・大過去）","étaient venus",["étaient venus","avaient venu","étaient venues"],"venir は être。男女まざった複数 → venus。",{ja:"ユゴーとレアはもう奈良を知っていた。前の年に来ていたのだ。"});
 C("pqp","Yui était malade. Elle ___ la grippe.（attraper・大過去）","avait attrapé",["avait attrapé","était attrapée","avait attrapée"],"病気だった時点より前のこと → 大過去。attraper は avoir、主語に一致しない。",{ja:"ゆいは病気だった。インフルエンザにかかっていたのだ。"});
 C("pqp","Quand je suis arrivé chez lui, il ___ déjà parti.（大過去の助動詞）","était",["était","avait","a été"],"partir は être。大過去は être の半過去：il était parti。",{ja:"私が彼の家に着いたとき、彼はもう出かけていた。"});
 C("pqp","Quand Léa nous a présentés, nous nous ___ déjà rencontrés.（大過去の助動詞）","étions",["étions","avions","sommes"],"代名動詞の大過去：être の半過去（étions）＋過去分詞。",{ja:"レアが私たちを紹介したとき、私たちはもう知り合っていた。"});
-C("pqp","Elles s'étaient ___ avant minuit.（se coucher）","couchées",["couchées","couché","couchés"],"se が直接目的補語 → 主語（elles：女性複数）に一致：couchées。",{ja:"彼女たちは夜12時前に寝てしまっていた。"});
-C("pqp","Léa était ___ avant midi.（sortir）","sortie",["sortie","sorti","sorties"],"être のとき過去分詞は主語に一致：Léa（女性単数）→ sortie。",{ja:"レアは正午前に出かけていた。"});
-C("pqp","J'avais déjà ___ le chinois quand je suis parti pour la Chine.（commencer）","commencé",["commencé","commencée","commençais"],"大過去：avais＋過去分詞。avoir のときは主語に一致しない。",{ja:"中国へ発ったとき、私はもう中国語を始めていた。"});
+C("pqp","Elles s'étaient ___ avant minuit.（se coucher・過去分詞）","couchées",["couchées","couché","couchés"],"se が直接目的補語 → 主語（elles：女性複数）に一致：couchées。",{ja:"彼女たちは夜12時前に寝てしまっていた。"});
+C("pqp","Léa était ___ avant midi.（sortir・過去分詞）","sortie",["sortie","sorti","sorties"],"être のとき過去分詞は主語に一致：Léa（女性単数）→ sortie。",{ja:"レアは正午前に出かけていた。"});
+C("pqp","J'avais déjà ___ le chinois quand je suis parti pour la Chine.（commencer・過去分詞）","commencé",["commencé","commencée","commençais"],"大過去：avais＋過去分詞。avoir のときは主語に一致しない。",{ja:"中国へ発ったとき、私はもう中国語を始めていた。"});
 T("pqp","大過去に","Elle a fini le travail.",["Elle avait fini le travail."],"avoir の半過去＋過去分詞：elle avait fini。",{extra:["était","finie"]});
 T("pqp","大過去に","Léa est allée à Nara.",["Léa était allée à Nara."],"être の半過去＋過去分詞：était allée。",{extra:["avait","allé"]});
 T("pqp","大過去に","Nous nous sommes levés tôt.",["Nous nous étions levés tôt."],"代名動詞：nous nous étions levés。",{extra:["avions","levé"]});
@@ -175,22 +176,22 @@ B("pqp","ゆいが着いたとき、ユゴーはもう出かけていた。","Qu
 B("pqp","ユゴーはそれまで一度も海を見たことがなかった。","Hugo n'avait jamais vu la mer.",["a","vue"],"ne ～ jamais で助動詞をはさむ。avoir のとき vu は主語に一致しない。");
 
 /* ---------- 時制の使い分け ---------- */
-C("tps","Je ___ Yui quand il a commencé à pleuvoir.（attendre）","attendais",["attendais","ai attendu","avais attendu"],"雨が降り始めた（出来事）とき、続いていた行為 → 半過去。",{ja:"雨が降り始めたとき、私はゆいを待っていた。"});
-C("tps","Hugo ___ au lit quand le téléphone a sonné.（être）","était",["était","a été","avait été"],"背景の状態 → 半過去。",{ja:"電話が鳴ったとき、ユゴーはベッドにいた。"});
-C("tps","Hier soir, Hugo ___ chez moi pendant que je dînais.（arriver）","est arrivé",["est arrivé","arrivait","était arrivé"],"出来事 → 複合過去。「夕食を食べていた」（dînais）が背景。",{ja:"昨夜、私が夕食を食べている間にユゴーが家に来た。"});
-C("tps","Quand je leur ai téléphoné, ils ___ déjà couchés.（se coucher）","s'étaient",["s'étaient","se sont","s'avaient"],"電話した時点より前に済んでいた → 大過去。代名動詞は être：s'étaient couchés。",{ja:"私が電話したとき、彼らはもう寝ていた。"});
-C("tps","Ce matin, quand Yui ___ de chez elle, il pleuvait.（sortir）","est sortie",["est sortie","sortait","était sortie"],"出来事 → 複合過去。雨（pleuvait）が背景。",{ja:"今朝、ゆいが家を出たとき、雨が降っていた。"});
-C("tps","【ゆいの話】Hier, je ___ à huit heures.（sortir）","suis sortie",["suis sortie","sortais","étais sortie"],"出来事 → 複合過去。ゆい（女性）→ sortie。",{ja:"昨日、私は8時に出かけた。"});
-C("tps","【ゆいの話】Il ___ beau et l'air était frais.（faire）","faisait",["faisait","a fait","avait fait"],"その場の天気・空気の描写（背景）→ 半過去。",{ja:"天気がよく、空気はすがすがしかった。"});
-C("tps","【ゆいの話】Soudain, j'___ un grand bruit.（entendre）","ai entendu",["ai entendu","entendais","avais entendu"],"soudain（突然）起きた出来事 → 複合過去。",{ja:"突然、大きな音が聞こえた。"});
-C("tps","【ゆいの話】Une voiture ___ une dame pendant qu'elle traversait la rue.（renverser）","a renversé",["a renversé","renversait","avait renversé"],"出来事 → 複合過去。渡っていた（traversait）は背景。",{ja:"通りを渡っていた女性を、車がはねた。"});
-C("tps","Quand Hugo est rentré, Léa ___ déjà mangé.（大過去の助動詞）","avait",["avait","a","était"],"帰ってきた時点より前に済んでいた → 大過去（avait mangé）。",{ja:"ユゴーが帰ってきたとき、レアはもう食べ終えていた。"});
-C("tps","Quand elle ___ au Japon l'année dernière, elle ne parlait pas japonais.（arriver）","est arrivée",["est arrivée","arrivait","était arrivée"],"「着いた」という出来事 → 複合過去。話せなかった（状態）は半過去。",{ja:"去年日本に着いたとき、彼女は日本語を話せなかった。"});
-C("tps","Hier, Madame Martin ___ répéter deux fois, parce que nous n'avions pas compris.（devoir）","a dû",["a dû","devait","avait dû"],"昨日のひとつの出来事 → 複合過去。わかっていなかった（n'avions pas compris）はそれより前 → 大過去。",{ja:"昨日、私たちがわかっていなかったので、マルタン先生は2回くり返さなければならなかった。"});
-B("tps","彼が着いたとき、レアは眠っていた。","Léa dormait quand il est arrivé.",["a dormi","arrivait"],"背景（dormait）は半過去、出来事（est arrivé）は複合過去。",{a:["Léa dormait quand il est arrivé.", "Quand il est arrivé, Léa dormait."]});
-B("tps","今朝、私が家を出たとき、雨が降っていた。","Quand je suis sorti de chez moi ce matin, il pleuvait.",["sortais","a plu"],"出来事 → 複合過去（je suis sorti）、背景 → 半過去（il pleuvait）。",{ch:["de chez moi", "ce matin"],a:["Quand je suis sorti de chez moi ce matin, il pleuvait.", "Il pleuvait quand je suis sorti de chez moi ce matin."]});
-B("tps","彼が駅に着いたとき、電車はもう出てしまっていた。","Quand il est arrivé à la gare, le train était déjà parti.",["avait","partait"],"着いた時点より前に出発していた → 大過去。",{ch:["à la gare", "le train"],a:["Quand il est arrivé à la gare, le train était déjà parti.", "Le train était déjà parti quand il est arrivé à la gare."]});
-B("tps","彼らは毎年夏をノルマンディーで過ごしていた。","Ils passaient chaque été en Normandie.",["ont passé","passait"],"chaque été（毎夏）＝過去の習慣 → 半過去。");
+C("tps","Je ___ Yui quand il a commencé à pleuvoir.（attendre）","attendais",["attendais","ai attendu","avais attendu"],"雨が降り始めた（出来事）とき、続いていた行為 → 半過去。",{ja:"雨が降り始めたとき、私はゆいを**待っていた**。"});
+C("tps","Hugo ___ au lit quand le téléphone a sonné.（être）","était",["était","a été","avait été"],"背景の状態 → 半過去。",{ja:"電話が鳴ったとき、ユゴーは**ベッドにいた**。"});
+C("tps","Hier soir, Hugo ___ chez moi pendant que je dînais.（arriver）","est arrivé",["est arrivé","arrivait","était arrivé"],"出来事 → 複合過去。「夕食を食べていた」（dînais）が背景。",{ja:"昨夜、私が夕食を食べている間にユゴーが**家に来た**。"});
+C("tps","Quand je leur ai téléphoné, ils ___ déjà couchés.（se coucher）","s'étaient",["s'étaient","se sont","s'avaient"],"電話した時点より前に済んでいた → 大過去。代名動詞は être：s'étaient couchés。",{ja:"私が電話したとき、彼らは**もう寝ていた**（それより前に寝た）。"});
+C("tps","Ce matin, quand Yui ___ de chez elle, il pleuvait.（sortir）","est sortie",["est sortie","sortait","était sortie"],"出来事 → 複合過去。雨（pleuvait）が背景。",{ja:"今朝、ゆいが**家を出た**とき、雨が降っていた。"});
+C("tps","【ゆいの話】Hier, je ___ à huit heures.（sortir）","suis sortie",["suis sortie","sortais","étais sortie"],"出来事 → 複合過去。ゆい（女性）→ sortie。",{ja:"昨日、私は8時に**出かけた**。"});
+C("tps","【ゆいの話】Il ___ beau et l'air était frais.（faire）","faisait",["faisait","a fait","avait fait"],"その場の天気・空気の描写（背景）→ 半過去。",{ja:"**天気がよく**、空気はすがすがしかった。"});
+C("tps","【ゆいの話】Soudain, j'___ un grand bruit.（entendre）","ai entendu",["ai entendu","entendais","avais entendu"],"soudain（突然）起きた出来事 → 複合過去。",{ja:"**突然**、大きな音が**聞こえた**。"});
+C("tps","【ゆいの話】Une voiture ___ une dame pendant qu'elle traversait la rue.（renverser）","a renversé",["a renversé","renversait","avait renversé"],"出来事 → 複合過去。渡っていた（traversait）は背景。",{ja:"通りを渡っていた女性を、車が**はねた**。"});
+C("tps","Quand Hugo est rentré, Léa ___ déjà mangé.（大過去の助動詞）","avait",["avait","a","était"],"帰ってきた時点より前に済んでいた → 大過去（avait mangé）。",{ja:"ユゴーが帰ってきたとき、レアは**もう食べ終えていた**。"});
+C("tps","Quand elle ___ au Japon l'année dernière, elle ne parlait pas japonais.（arriver）","est arrivée",["est arrivée","arrivait","était arrivée"],"「着いた」という出来事 → 複合過去。話せなかった（状態）は半過去。",{ja:"去年日本に**着いた**とき、彼女は日本語を話せなかった。"});
+C("tps","Hier, Madame Martin ___ répéter deux fois, parce que nous n'avions pas compris.（devoir）","a dû",["a dû","devait","avait dû"],"昨日のひとつの出来事 → 複合過去。わかっていなかった（n'avions pas compris）はそれより前 → 大過去。",{ja:"昨日、私たちがわかっていなかったので、マルタン先生は2回**くり返さなければならなかった**。"});
+B("tps","彼が**着いた**とき、レアは**眠っていた**。","Léa dormait quand il est arrivé.",["a dormi","arrivait"],"背景（dormait）は半過去、出来事（est arrivé）は複合過去。",{a:["Léa dormait quand il est arrivé.", "Quand il est arrivé, Léa dormait."]});
+B("tps","今朝、私が家を**出た**とき、雨が**降っていた**。","Quand je suis sorti de chez moi ce matin, il pleuvait.",["sortais","a plu"],"出来事 → 複合過去（je suis sorti）、背景 → 半過去（il pleuvait）。",{ch:["de chez moi", "ce matin"],a:["Quand je suis sorti de chez moi ce matin, il pleuvait.", "Il pleuvait quand je suis sorti de chez moi ce matin."]});
+B("tps","彼が駅に**着いた**とき、電車は**もう出てしまっていた**。","Quand il est arrivé à la gare, le train était déjà parti.",["avait","partait"],"着いた時点より前に出発していた → 大過去。",{ch:["à la gare", "le train"],a:["Quand il est arrivé à la gare, le train était déjà parti.", "Le train était déjà parti quand il est arrivé à la gare."]});
+B("tps","彼らは**毎年**夏をノルマンディーで**過ごしていた**。","Ils passaient chaque été en Normandie.",["ont passé","passait"],"chaque été（毎夏）＝過去の習慣 → 半過去。");
 
 /* ---------- 受動態 ---------- */
 C("pas","Ce soir, Yui ___ chez Léa.（inviter・現在形の受動態）","est invitée",["est invitée","est invité","a invitée"],"être＋過去分詞。主語 Yui（女性）→ invitée。",{ja:"今晩、ゆいはレアの家に招かれている。"});

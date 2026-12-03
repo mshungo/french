@@ -363,11 +363,13 @@ function autoOptions(it){
     x=upper?capF(x):(/^[A-ZÀ-ÖØ-Þ][a-zà-ÿ]/.test(x)?x.charAt(0).toLowerCase()+x.slice(1):x);   // 大文字・小文字を答えにそろえる
     const k=nz(x,true);if(ok.has(k)||seen.has(k))return;seen.add(k);out.push(x);};
   const h=hintOf(it),ws=ITEMS.filter(o=>o!==it&&o.t==="w");
-  const base=h.split("：")[0].trim(),imp=h.indexOf("：")>=0&&LAT.test(base);
+  const base=h.split("：")[0].split("・")[0].trim(),imp=h.indexOf("：")>=0&&LAT.test(base);   // 「（jouer・半過去）」の「・」から後ろは時制などの指示
   const refl=/^(se |s')/.test(base),inf=base.replace(/^(se |s')/,"");
   const plain=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const verb=LAT.test(base)&&/(er|ir|re|oir)$/.test(inf)&&!plain(ans).startsWith(plain(inf));   // noir → noire などは形容詞として扱う
-  if(h)shuffle(ws.filter(o=>hintOf(o)===h).map(o=>o.a[0])).forEach(add);      // 同じ動詞・語の別の形
+  const hb=x=>x.split("・")[0].trim();   // 時制などの指示をのぞいた、動詞・語の部分
+  if(h)shuffle(ws.filter(o=>hintOf(o)===h).map(o=>o.a[0])).forEach(add);      // 同じ動詞・語の別の形（同じ指示）
+  if(h)shuffle(ws.filter(o=>hintOf(o)!==h&&hb(hintOf(o))===hb(h)).map(o=>o.a[0])).forEach(add);   // 同じ動詞のほかの時制
   if(imp){                                                                      // 命令法
     let f=base==="être"?["Sois","Soyons","Soyez","Es"]:base==="avoir"?["Aie","Ayons","Ayez","As"]:null;
     const v=verbForms(base);if(!f&&v)f=(/er$/.test(base)?[v[0],v[1],v[2],v[3]]:[v[0],v[2],v[3],v[1]]).map(capF);
@@ -403,6 +405,15 @@ function autoOptions(it){
   shuffle(ws.filter(o=>/^[A-ZÀ-ÖØ-Þ]/.test(o.a[0])===upper&&o.a[0].split(/\s+/).length===words&&/＝/.test(o.q||"")===eq).map(o=>o.a[0])).forEach(add);
   return out.length>=2?shuffle(out.concat([ans])):null;
 }
+/* 札の品詞（pos-data.js）：その問題の「語 → 品詞」。なければ null（色をつけない） */
+const POS_CACHE={};
+function posMap(it){
+  const k=L.no+"|"+it.id;
+  if(k in POS_CACHE)return POS_CACHE[k];
+  const s=window.NL_POS&&window.NL_POS[k];let m=null;
+  if(s){m={};s.split("|").forEach(x=>{const i=x.lastIndexOf(":");if(i>0)m[x.slice(0,i)]=x.slice(i+1);});}
+  return POS_CACHE[k]=m;
+}
 function makeQ(it){
   const q={it,ok:null};
   if(it.t==="c")q.kind=(curMode==="write"&&it.cw!==false)?"w":"c";
@@ -411,14 +422,19 @@ function makeQ(it){
   // 選択式では書く問題を出さない：空欄（W）は選択肢に、書きかえ（T）は札の並べかえにする
   if(curMode==="choice"&&it.t==="w"){const o=autoOptions(it);if(o){q.kind="c";q.options=o;q.label="選んで答える";}}
   if(curMode==="choice"&&it.t==="t"){q.kind="b";q.label="書きかえ（札を並べる）";}
+  if(curMode==="write"&&it.t==="b"){   // 記述式では、並べかえ（仏作文）も文全体を書いて答える。使う語は（札と同じく、まぎらわしい語もまぜて）ヒントに出す
+    q.kind="s";q.label="仏作文（書いて答える）";
+    const m=tiles(it.a[0],it.cap);q.words=chunkTiles(m.words,it.ch);
+    q.bank=shuffle(q.words.concat((it.extra||[]).map(lowTile)));q.pos=posMap(it);
+  }
   if(q.kind==="b"){
-    const m=tiles(it.a[0],it.cap);q.words=chunkTiles(m.words,it.ch);q.end=m.end;
+    const m=tiles(it.a[0],it.cap);q.words=chunkTiles(m.words,it.ch);q.end=m.end;q.pos=posMap(it);
     q.tiles=shuffle(q.words.concat((it.extra||[]).map(lowTile)).map((w,i)=>({w,id:i})));
     if(q.tiles.length>1&&q.tiles.map(t=>t.w).join(" ")===q.words.join(" "))q.tiles.reverse();
   }
   return q;
 }
-const KIND_LABEL={c:"選んで答える",w:"書いて答える",t:"書きかえ",b:"並べかえ（仏作文）"};
+const KIND_LABEL={c:"選んで答える",w:"書いて答える",t:"書きかえ",b:"並べかえ（仏作文）",s:"仏作文（書いて答える）"};
 
 function startRound(sec){
   retry=false;curSec=sec;setAccent(sec);
@@ -486,6 +502,14 @@ function render(){
     bindWrite(q);hint.textContent="";
   }else if(q.kind==="t"){
     stg.innerHTML='<div class="inst">'+esc(it.inst)+'</div><div class="src">'+esc(it.src)+'</div>'+ja+
+      '<div class="write-box col"><textarea id="writeInput" class="write-input long" rows="2" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="文全体を書く"></textarea>'+
+      '<button class="write-btn" id="writeBtn">解答</button></div>';
+    bindWrite(q);hint.textContent="";
+  }else if(q.kind==="s"){
+    stg.innerHTML=tagsHTML(it)+'<div class="prompt-ja">'+jaHTML(it.ja)+'</div>'+
+      '<div class="s-bank"><span class="s-bl">使う語</span>'+q.bank.map(w=>{const pc=window.NLTiles&&NLTiles.posOf?NLTiles.posOf(q.pos,w):"";return '<span class="s-w'+(pc?' pos-k pos-'+pc:'')+'">'+esc(w)+'</span>';}).join("")+'</div>'+
+      (q.pos&&window.NLTiles&&NLTiles.legendHTML?'<div class="pos-leg">'+NLTiles.legendHTML()+'</div>':'')+
+      '<div class="s-note">使わない語もまじっています。文全体を書きましょう（大文字・小文字、コンマはどちらでも可）</div>'+
       '<div class="write-box col"><textarea id="writeInput" class="write-input long" rows="2" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="文全体を書く"></textarea>'+
       '<button class="write-btn" id="writeBtn">解答</button></div>';
     bindWrite(q);hint.textContent="";
@@ -566,7 +590,7 @@ function grade(r,chosen){
       q.ptBefore=s.pt;
       if(curMode==="write")s.pt=Math.min(PT_MAX,s.pt+2);else if(s.pt<PT_CHOICE_MAX)s.pt++;
       if(s.wk&&s.run>=2)s.wk=false;                       // 苦手は2回連続正解で解除
-      if(!s.wk&&(q.kind==="w"||q.kind==="t")&&q.rt<=FAST_MS){if(s.pt<PT_MAX)q.fast=true;s.m=true;s.pt=PT_MAX;}  // 記述で8秒以内 → 即習得
+      if(!s.wk&&(q.kind==="w"||q.kind==="t"||q.kind==="s")&&q.rt<=FAST_MS){if(s.pt<PT_MAX)q.fast=true;s.m=true;s.pt=PT_MAX;}  // 記述で8秒以内 → 即習得
       if(first||wasDue||s.due==null){s.rv=Math.min(REV_DAYS.length,Math.max(s.rv+1,s.pt>=PT_MAX?2:1));s.due=td+REV_DAYS[s.rv-1];}   // 復習の日に正解 → 次はもっと先
     }else{s.w++;s.last=0;s.run=0;s.wrun=0;s.wk=true;s.m=false;s.pt=Math.max(0,s.pt-1);s.rv=0;s.due=td+1;}
     if(wasDue)Quiz.revDone(1);
@@ -737,6 +761,6 @@ function init(){
   if(L.home){location.replace(L.home);return;}
   renderHome();show(homeScreen);
 }
-window.GRAMMAR={ITEMS,judge,nz,tiles,init,chunkTiles,buildKey,get questions(){return questions;},get idx(){return idx;}};
+window.GRAMMAR={ITEMS,judge,nz,tiles,init,chunkTiles,buildKey,lowTile,get questions(){return questions;},get idx(){return idx;}};
 document.addEventListener("DOMContentLoaded",init);
 })();

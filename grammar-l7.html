@@ -12,11 +12,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="grammar.css?v=15">
+<link rel="stylesheet" href="grammar.css?v=16">
 <script src="sound.js?v=1"></script>
 <script src="badge.js?v=3"></script>
-<script src="tiles.js?v=3"></script>
-<script src="grammar.js?v=35"></script>
+<script src="tiles.js?v=4"></script>
+<script src="pos-data.js?v=1"></script>
+<script src="grammar.js?v=36"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -59,14 +60,14 @@ window.LESSON={no:7,title:"複合過去",sub:"passé composé",
 
 /* ---------- pouvoir・devoir・vouloir ---------- */
 FROM(7,0);
-W("mod","Je ne ___ pas venir demain.（pouvoir）","peux","pouvoir：je peux。pouvoir＋不定詞「～できる」。",{ja:"明日は来られません。"});
-W("mod","Tu ___ m'aider ?（pouvoir）","peux","pouvoir：tu peux。2人称の疑問文で「～してくれる？」（依頼）にもなる。",{ja:"手伝ってくれる？"});
-W("mod","Nous ___ partir à six heures.（devoir）","devons","devoir：nous devons。devoir＋不定詞「～しなければならない」。",{ja:"私たちは6時に出発しなければならない。"});
-W("mod","Elle ___ apprendre le japonais.（vouloir）","veut","vouloir：elle veut。vouloir＋不定詞「～したい」。",{ja:"彼女は日本語を習いたがっている。"});
-W("mod","___-vous venir avec moi ?（vouloir）","Voulez","vouloir：vous voulez。Voulez-vous ～ ?「～してもらえますか」（依頼）。",{ja:"いっしょに来てもらえますか？"});
-W("mod","Ils ___ rentrer avant minuit.（devoir）","doivent","devoir：ils doivent。",{ja:"彼らは夜12時までに帰らなければならない。"});
-W("mod","Léa et Yui ___ visiter Kyoto.（vouloir）","veulent","vouloir：ils / elles veulent。",{ja:"レアとゆいは京都を訪れたい。"});
-W("mod","On ne ___ pas fumer ici.（pouvoir）","peut","on は3人称単数扱い：on peut。",{ja:"ここではタバコは吸えません。"});
+W("mod","Je ne ___ pas venir demain.（pouvoir・現在形）","peux","pouvoir：je peux。pouvoir＋不定詞「～できる」。",{ja:"明日は来られません。"});
+W("mod","Tu ___ m'aider ?（pouvoir・現在形）","peux","pouvoir：tu peux。2人称の疑問文で「～してくれる？」（依頼）にもなる。",{ja:"手伝ってくれる？"});
+W("mod","Nous ___ partir à six heures.（devoir・現在形）","devons","devoir：nous devons。devoir＋不定詞「～しなければならない」。",{ja:"私たちは6時に出発しなければならない。"});
+W("mod","Elle ___ apprendre le japonais.（vouloir・現在形）","veut","vouloir：elle veut。vouloir＋不定詞「～したい」。",{ja:"彼女は日本語を習いたがっている。"});
+W("mod","___-vous venir avec moi ?（vouloir・現在形）","Voulez","vouloir：vous voulez。Voulez-vous ～ ?「～してもらえますか」（依頼）。",{ja:"いっしょに来てもらえますか？"});
+W("mod","Ils ___ rentrer avant minuit.（devoir・現在形）","doivent","devoir：ils doivent。",{ja:"彼らは夜12時までに帰らなければならない。"});
+W("mod","Léa et Yui ___ visiter Kyoto.（vouloir・現在形）","veulent","vouloir：ils / elles veulent。",{ja:"レアとゆいは京都を訪れたい。"});
+W("mod","On ne ___ pas fumer ici.（pouvoir・現在形）","peut","on は3人称単数扱い：on peut。",{ja:"ここではタバコは吸えません。"});
 C("mod","Il ___ être fatigué.","doit",["doit","peut","veut"],"devoir＋不定詞は「～にちがいない、～のはずだ」（推量）も表す。",{ja:"彼は疲れているにちがいない。"});
 C("mod","___-je entrer ?","Puis",["Puis","Peux","Peut"],"倒置疑問文の je では peux の代わりに puis を使う：Puis-je ～ ?",{ja:"入ってもよろしいですか？"});
 C("mod","Je ___ le voir demain.","dois",["dois","doit","devons"],"je → dois。代名詞 le は不定詞 voir の直前に置く。",{ja:"明日彼に会わなければならない。"});
@@ -117,25 +118,25 @@ C("aux","Hugo et Léa sont ___ à Lyon.","rentrés",["rentrés","rentrées","ren
 C("aux","Madame Martin a ___ un livre.","écrit",["écrit","écrite","écrits"],"avoir のときは、過去分詞は主語に一致しない。",{ja:"マルタン先生は本を書いた。"});
 C("aux","Ses deux fils sont ___ artistes.","devenus",["devenus","devenu","devenues"],"devenir は être。fils（男性複数）→ devenus。",{ja:"彼の息子ふたりは芸術家になった。"});
 C("aux","être を助動詞にとるのはどれ？","venir",["venir","prendre","faire"],"être をとるのは代名動詞と、移動・変化を表す一部の自動詞（aller, venir, partir, arriver など）。",{cw:false});
-W("aux","Ma sœur ___ pour Paris l'année dernière.（partir）","est partie","partir は être。sœur（女性）→ partie。",{ja:"姉は去年パリへ発った。"});
-W("aux","Nous ___ trop tard.（arriver）",["sommes arrivés","sommes arrivées"],"arriver は être。nous → arrivés（女性だけなら arrivées）。",{ja:"私たちは着くのが遅すぎた。"});
-W("aux","Les enfants ___ dans l'escalier.（tomber）","sont tombés","tomber は être。enfants（男性複数）→ tombés。",{ja:"子どもたちは階段で転んだ。"});
-W("aux","Yui ___ deux heures à la bibliothèque.（rester）","est restée","rester は être。Yui（女性）→ restée。",{ja:"ゆいは図書館に2時間いた。"});
-W("aux","J'___ trois fois le premier prix.（avoir）","ai eu","avoir の複合過去：j'ai eu。",{ja:"私は1等賞を3回とったことがある。"});
-W("aux","Il ___ deux ans dans cette ville.（habiter）","a habité","habiter は avoir。",{ja:"彼はこの町に2年住んだ。"});
+W("aux","Ma sœur ___ pour Paris l'année dernière.（partir・複合過去）","est partie","partir は être。sœur（女性）→ partie。",{ja:"姉は去年パリへ発った。"});
+W("aux","Nous ___ trop tard.（arriver・複合過去）",["sommes arrivés","sommes arrivées"],"arriver は être。nous → arrivés（女性だけなら arrivées）。",{ja:"私たちは着くのが遅すぎた。"});
+W("aux","Les enfants ___ dans l'escalier.（tomber・複合過去）","sont tombés","tomber は être。enfants（男性複数）→ tombés。",{ja:"子どもたちは階段で転んだ。"});
+W("aux","Yui ___ deux heures à la bibliothèque.（rester・複合過去）","est restée","rester は être。Yui（女性）→ restée。",{ja:"ゆいは図書館に2時間いた。"});
+W("aux","J'___ trois fois le premier prix.（avoir・複合過去）","ai eu","avoir の複合過去：j'ai eu。",{ja:"私は1等賞を3回とったことがある。"});
+W("aux","Il ___ deux ans dans cette ville.（habiter・複合過去）","a habité","habiter は avoir。",{ja:"彼はこの町に2年住んだ。"});
 B("aux","レアは昨日京都に行った。","Léa est allée à Kyoto hier.",["a","allé"],"aller は être。Léa（女性）→ allée。");
 B("aux","ユゴーは10時に着いた。","Hugo est arrivé à dix heures.",["a","arrivée"],"arriver は être。Hugo（男性）→ arrivé。");
 B("aux","【奈良公園で】ゆいとレアは公園に2時間いた。","Yui et Léa sont restées deux heures dans le parc.",["ont","restés"],"rester は être。女性ふたり → restées。",{ch:["deux heures", "dans le parc"]});
 
 /* ---------- 複合過去の文 ---------- */
-W("pc","Hier, j'___ un film.（regarder）","ai regardé","avoir＋過去分詞。",{ja:"昨日、私は映画を見た。"});
-W("pc","Tu ___ ce roman ?（lire）","as lu","lire → lu。",{ja:"この小説、読んだ？"});
-W("pc","Nous ___ beaucoup hier soir.（manger）","avons mangé","manger → mangé。",{ja:"私たちは昨夜たくさん食べた。"});
-W("pc","Ils ___ le métro pour venir.（prendre）","ont pris","prendre → pris。",{ja:"彼らは地下鉄に乗って来た。"});
-W("pc","Elle ___ ses devoirs.（finir）","a fini","finir → fini。",{ja:"彼女は宿題を終えた。"});
-W("pc","J'___ aider mon grand-père.（devoir）","ai dû","devoir → dû。",{ja:"私は祖父の手伝いをしなければならなかった。"});
-W("pc","Qu'est-ce que tu ___ ce week-end ?（faire）","as fait","faire → fait。",{ja:"週末は何をしたの？"});
-W("pc","Hugo ___ son déjeuner.（prendre・否定文で）","n'a pas pris","否定文は助動詞を ne ～ pas ではさむ：n'a pas pris。",{ja:"ユゴーはお昼を食べなかった。"});
+W("pc","Hier, j'___ un film.（regarder・複合過去）","ai regardé","avoir＋過去分詞。",{ja:"昨日、私は映画を見た。"});
+W("pc","Tu ___ ce roman ?（lire・複合過去）","as lu","lire → lu。",{ja:"この小説、読んだ？"});
+W("pc","Nous ___ beaucoup hier soir.（manger・複合過去）","avons mangé","manger → mangé。",{ja:"私たちは昨夜たくさん食べた。"});
+W("pc","Ils ___ le métro pour venir.（prendre・複合過去）","ont pris","prendre → pris。",{ja:"彼らは地下鉄に乗って来た。"});
+W("pc","Elle ___ ses devoirs.（finir・複合過去）","a fini","finir → fini。",{ja:"彼女は宿題を終えた。"});
+W("pc","J'___ aider mon grand-père.（devoir・複合過去）","ai dû","devoir → dû。",{ja:"私は祖父の手伝いをしなければならなかった。"});
+W("pc","Qu'est-ce que tu ___ ce week-end ?（faire・複合過去）","as fait","faire → fait。",{ja:"週末は何をしたの？"});
+W("pc","Hugo ___ son déjeuner.（prendre・否定文で・複合過去）","n'a pas pris","否定文は助動詞を ne ～ pas ではさむ：n'a pas pris。",{ja:"ユゴーはお昼を食べなかった。"});
 T("pc","複合過去に","Léa visite le temple.",["Léa a visité le temple."],"visiter は avoir：a visité。");
 T("pc","複合過去に","Hugo part pour Paris.",["Hugo est parti pour Paris."],"partir は être：est parti。");
 T("pc","複合過去に","Nous prenons le bus.",["Nous avons pris le bus."],"prendre → pris。");
@@ -154,12 +155,12 @@ B("pc","マルタン先生は学生たちに手紙を書いた。","Madame Marti
 B("pc","週末は何をしたの？（倒置で）","Qu'as-tu fait ce week-end ?",["es","faire"],"Que＋as-tu＋fait。母音の前で que → qu'。");
 
 /* ---------- 代名動詞の複合過去 ---------- */
-W("pron","Ce matin, je ___ à six heures.（se réveiller）",["me suis réveillé","me suis réveillée"],"代名動詞の複合過去は être：je me suis réveillé(e)。",{ja:"今朝、私は6時に目が覚めた。"});
-W("pron","Léa ___ dans le parc.（se promener）","s'est promenée","se が直接目的補語 → 主語 Léa（女性）に一致：promenée。",{ja:"レアは公園を散歩した。"});
-W("pron","Nous ___ tard hier.（se coucher）",["nous sommes couchés","nous sommes couchées"],"nous nous sommes couché(e)s。",{ja:"私たちは昨日遅く寝た。"});
-W("pron","Hugo ___ vite.（s'habiller）","s'est habillé","il s'est habillé。",{ja:"ユゴーは急いで服を着た。"});
-W("pron","Elles ___ dans le bois.（se promener）","se sont promenées","elles se sont promenées（女性複数）。",{ja:"彼女たちは森を散歩した。"});
-W("pron","Tu ___ à quelle heure ?（se lever）",["t'es levé","t'es levée"],"tu t'es levé(e)。te → t'（母音の前）。",{ja:"何時に起きたの？"});
+W("pron","Ce matin, je ___ à six heures.（se réveiller・複合過去）",["me suis réveillé","me suis réveillée"],"代名動詞の複合過去は être：je me suis réveillé(e)。",{ja:"今朝、私は6時に目が覚めた。"});
+W("pron","Léa ___ dans le parc.（se promener・複合過去）","s'est promenée","se が直接目的補語 → 主語 Léa（女性）に一致：promenée。",{ja:"レアは公園を散歩した。"});
+W("pron","Nous ___ tard hier.（se coucher・複合過去）",["nous sommes couchés","nous sommes couchées"],"nous nous sommes couché(e)s。",{ja:"私たちは昨日遅く寝た。"});
+W("pron","Hugo ___ vite.（s'habiller・複合過去）","s'est habillé","il s'est habillé。",{ja:"ユゴーは急いで服を着た。"});
+W("pron","Elles ___ dans le bois.（se promener・複合過去）","se sont promenées","elles se sont promenées（女性複数）。",{ja:"彼女たちは森を散歩した。"});
+W("pron","Tu ___ à quelle heure ?（se lever・複合過去）",["t'es levé","t'es levée"],"tu t'es levé(e)。te → t'（母音の前）。",{ja:"何時に起きたの？"});
 T("pron","否定文に","Elle s'est couchée tôt.",["Elle ne s'est pas couchée tôt."],"ne＋再帰代名詞＋助動詞＋pas＋過去分詞。");
 T("pron","否定文に","Ils se sont promenés.",["Ils ne se sont pas promenés."],"ne＋se sont＋pas＋promenés。");
 T("pron","倒置疑問文に","Elle s'est promenée seule.",["S'est-elle promenée seule ?"],"再帰代名詞＋助動詞-主語＋過去分詞。");
@@ -177,7 +178,7 @@ C("acc","Ta lettre ? Je l'ai ___.","lue",["lue","lu","lus"],"l'（lettre：女�
 C("acc","Je lui ai ___ plusieurs messages.","envoyé",["envoyé","envoyée","envoyés"],"lui は間接目的補語 → 一致しない（直接目的補語 messages はうしろ）。",{ja:"彼女に何通もメッセージを送った。"});
 C("acc","Les fraises ? Nous les avons ___.","mangées",["mangées","mangé","mangés"],"les（fraises：女性複数）→ mangées。",{ja:"いちご？私たちが食べちゃった。"});
 C("acc","Les clés ? Tu les as ___ où ?","mises",["mises","mis","mise"],"les（clés：女性複数）→ mises（mettre → mis）。",{ja:"鍵？どこに置いたの？"});
-W("acc","La tarte ? Yui l'a ___.（faire）","faite","l'（tarte：女性単数）→ faite。",{ja:"タルト？ゆいが作ったよ。"});
+W("acc","La tarte ? Yui l'a ___.（faire・過去分詞）","faite","l'（tarte：女性単数）→ faite。",{ja:"タルト？ゆいが作ったよ。"});
 T("acc","ce roman を代名詞に","J'ai lu ce roman.",["Je l'ai lu."],"le → l'（母音の前）。男性単数なので lu のまま。");
 T("acc","cette robe を代名詞に","Vous avez acheté cette robe ?",["Vous l'avez achetée ?"],"l'（robe：女性単数）→ achetée。");
 T("acc","les cadeaux を代名詞に","Léa a choisi les cadeaux.",["Léa les a choisis."],"les（cadeaux：男性複数）→ choisis。");

@@ -330,6 +330,11 @@
   .micmsg{text-align:center;font-size:12px;color:var(--ink-soft);margin-top:12px;min-height:1.2em;}
   .after{margin-top:16px;background:#fbf5f1;border:1px solid var(--rule);border-radius:16px;padding:16px 18px;text-align:center;}
   .after .ans-fr{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--ink);line-height:1.35;}
+  /* 仏作文（書いて答える）：使う語のヒント */
+  .s-bank{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 4px;}
+  .s-bl{font-size:11px;color:var(--ink-soft);margin-right:2px;}
+  .s-w{font-family:var(--serif);font-size:17px;font-weight:600;padding:2px 10px;border:1px solid var(--rule);border-radius:10px;background:#fff;}
+  .s-note{font-size:11px;color:var(--ink-faint);margin:4px 0 10px;line-height:1.6;}
   /* 答えの音声（もう一度聞く） */
   .after .g-spk{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin-left:8px;vertical-align:4px;padding:0;
     border:1px solid var(--rule);border-radius:50%;background:#fff;color:var(--accent-ink);cursor:pointer;}

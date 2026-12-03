@@ -335,7 +335,7 @@
     else{
       var me=R.me,i=-1;R.list.forEach(function(x,k){if(x.me)i=k;});
       var up=i>0?R.list[i-1]:null;
-      h+='<div class="rk-me">'+(me.r?'あなたは <b>'+me.r+'位</b><small>／'+R.total+'人</small>'+(up&&up.s>me.s?'<span class="rk-up">あと '+(up.s-me.s+1)+'問 正解で '+up.r+'位</span>':me.r===1?'<span class="rk-up">トップ！</span>':''):
+      h+='<div class="rk-me">'+(me.r?'あなたは <b>'+me.r+'位</b>'+(up&&up.s>me.s?'<span class="rk-up">あと '+(up.s-me.s+1)+'問 正解で '+up.r+'位</span>':me.r===1?'<span class="rk-up">トップ！</span>':''):
         '今週はまだ 0問。1問正解すると、ランキングに入ります')+'</div>';
       h+='<ol class="rk-list">'+R.list.map(function(x){
         return '<li'+(x.me?' class="me"':'')+'><span class="rk-r">'+(x.r||'—')+'</span><span class="rk-av">'+esc(x.av)+'</span><span class="rk-n">'+esc(x.n)+'</span>'+(x.me?'<em>あなた</em>':'')+'<b>'+x.s+'</b></li>';}).join('')+'</ol>';

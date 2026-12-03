@@ -79,19 +79,34 @@ var css=
 ".build-ctl{flex-wrap:wrap;align-items:center;}"+
 ".build-go{font-family:'Noto Sans JP',sans-serif;min-width:120px;padding:9px 18px;border-radius:12px;border:none;background:var(--accent-ink);color:#fff;font-size:14px;font-weight:700;cursor:pointer;}"+
 ".build-go:disabled{background:var(--rule);color:var(--ink-soft);cursor:default;}"+
-".gl-btn.on{background:var(--accent-ink);color:#fff;}";
+".gl-btn.on{background:var(--accent-ink);color:#fff;}"+
+/* 品詞の色（動詞＝赤、名詞＝青、形容詞＝緑、代名詞＝紫、副詞＝橙、その他＝白） */
+".tile.pos-v,.pos-k.pos-v{background:#fbe4e8!important;border-color:#e7a9b7!important;color:#9c3654;}"+
+".tile.pos-n,.pos-k.pos-n{background:#e3eefa!important;border-color:#a9c4e6!important;color:#2f5f93;}"+
+".tile.pos-a,.pos-k.pos-a{background:#e2f2e4!important;border-color:#a6d2ac!important;color:#2e7440;}"+
+".tile.pos-p,.pos-k.pos-p{background:#efe6f8!important;border-color:#c9b1e3!important;color:#6a45a0;}"+
+".tile.pos-d,.pos-k.pos-d{background:#fdf0dc!important;border-color:#ecc78f!important;color:#9a5b12;}"+
+".tile.pos-o,.pos-k.pos-o{background:#fff!important;border-color:var(--rule)!important;color:var(--ink);}"+
+".pos-leg{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 2px;font-family:'Noto Sans JP',sans-serif;font-size:10.5px;color:var(--ink-soft);}"+
+".pos-lt{margin-right:2px;}"+
+".pos-k{border:1px solid;border-radius:8px;padding:1px 7px;font-weight:500;}";
 var st=document.createElement("style");st.textContent=css;(document.head||document.documentElement).appendChild(st);
 
-function tileHTML(t,gl){var g=gl&&(t.id in gl)?gl[t.id]:gloss(t.w);return '<button class="tile" type="button" data-id="'+t.id+'"><span class="tw">'+esc(t.w)+'</span>'+(g?'<small class="tg">'+esc(g)+'</small>':'<small class="tg">&nbsp;</small>')+'</button>';}
+/* 品詞の色分け：q.pos（札の語（小文字）→ v/n/a/p/d/o）があれば、札に色をつけ、凡例を出す（文法・動詞の並べかえ。会話練習はなし） */
+var POS_NAME={v:"動詞",n:"名詞",a:"形容詞",p:"代名詞",d:"副詞",o:"その他"};
+function posOf(pos,w){return pos?pos[String(w).toLowerCase()]||"":"";}
+function legendHTML(){return '<span class="pos-lt">品詞</span>'+"vnapdo".split("").map(function(c){return '<span class="pos-k pos-'+c+'">'+POS_NAME[c]+'</span>';}).join("");}
+function tileHTML(t,gl,pos){var g=gl&&(t.id in gl)?gl[t.id]:gloss(t.w),pc=posOf(pos,t.w);return '<button class="tile'+(pc?' pos-'+pc:'')+'" type="button" data-id="'+t.id+'"><span class="tw">'+esc(t.w)+'</span>'+(g?'<small class="tg">'+esc(g)+'</small>':'<small class="tg">&nbsp;</small>')+'</button>';}
 
 function draw(q,o){
   var tray=o.tray,bank=o.bank,used={};
   q.picked=q.picked||[];
   q.picked.forEach(function(t){used[t.id]=1;});
-  var gl=tileGlosses(q),th=function(t){return tileHTML(t,gl);};
+  var gl=tileGlosses(q),th=function(t){return tileHTML(t,gl,q.pos);};
   tray.innerHTML=q.picked.map(th).join("")+(q.picked.length?'<span class="end">'+esc(q.end||"")+'</span>':'<span class="tray-ph">ここに並びます</span>');
   bank.innerHTML=q.tiles.filter(function(t){return !used[t.id];}).map(th).join("");
   var box=tray.parentNode;box.classList.toggle("gl-on",glossOn());
+  if(q.pos){var lg=box.querySelector(".pos-leg");if(!lg){lg=document.createElement("div");lg.className="pos-leg";lg.innerHTML=legendHTML();bank.parentNode.insertBefore(lg,bank.nextSibling);}}
   ctl(q,o);
   [].forEach.call(tray.querySelectorAll(".tile"),function(el){bind(el,"tray",q,o);});
   [].forEach.call(bank.querySelectorAll(".tile"),function(el){bind(el,"bank",q,o);});
@@ -171,5 +186,5 @@ function drop(d,e){
   else if(d.from==="tray")q.picked=rest;   // 文の外に出したら、下にもどす
   draw(q,o);
 }
-window.NLTiles={draw:draw,gloss:gloss,tileGlosses:tileGlosses};
+window.NLTiles={draw:draw,gloss:gloss,tileGlosses:tileGlosses,posOf:posOf,legendHTML:legendHTML};
 })();
