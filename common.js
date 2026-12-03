@@ -339,6 +339,30 @@
     try { return JSON.parse(lsGet("nlHist_" + user.id) || "null"); } catch (e) { return null; }
   }
 
+  /* 今週のランキング（学習記録ページ）。戻り値はサーバーの答え {ok, week, total, me:{r,s,av,hide}, list:[{r,s,av,n,me}]}。
+     サーバーが古い（ランキングがない）ときは {ok:false, error:"old"} */
+  var AVATARS = ["🦌", "🐱", "🐶", "🐰", "🐻", "🐼", "🦊", "🐨", "🐯", "🦁", "🐸", "🐧", "🐥", "🦉", "🐢", "🐬",
+    "🦋", "🌸", "🌻", "🍓", "🥐", "🧀", "⭐", "🍀", "🎵", "🎨", "📚", "☕"];   // Code.gs の AVATARS と同じ並び
+  async function ranking() {
+    if (!online()) return { ok: false, error: "offline" };
+    var r;
+    try { r = await call(user, "rank"); } catch (e) { return { ok: false, error: "network" }; }
+    if (r && r.ok) lsSet("nlRank_" + user.id, JSON.stringify(r));
+    else if (r && (!r.error || r.error === "bad_request")) return { ok: false, error: "old" };   // Code.gs が古い（rank がない）
+    return r || { ok: false, error: "error" };
+  }
+  function cachedRanking() {
+    if (!user || user.practice) return null;
+    try { var r = JSON.parse(lsGet("nlRank_" + user.id) || "null"); return r && r.week ? r : null; } catch (e) { return null; }
+  }
+  /* アイコンと「ランキングに出さない」を決める。戻り値 "ok" | "rate" | "error" */
+  async function setAvatar(av, hide) {
+    if (!online()) return "error";
+    try {
+      var res = await call(user, "setavatar", { av: av, hide: !!hide });
+      return res.ok ? "ok" : res.error === "rate" ? "rate" : "error";
+    } catch (e) { return "error"; }
+  }
   /* ニックネームを自分で決める。戻り値 "ok" | "rate" | "bad" | "error" */
   async function setNick(nick) {
     if (!online()) return "error";
@@ -638,7 +662,7 @@
     dayNum: dayNum, dueDay: dueDay, dueCount: dueCount, revDone: revDone, revLeft: revLeft,
     cached: cached, onStats: onStats, myNotes: myNotes,
     pendingCount: function () { return getPending().length; },
-    submit: submit, flush: flush, refresh: refresh, history: history, cachedHistory: cachedHistory, feedback: feedback, backup: backup, setNick: setNick, setPw: setPw,
+    submit: submit, flush: flush, refresh: refresh, history: history, cachedHistory: cachedHistory, ranking: ranking, cachedRanking: cachedRanking, setAvatar: setAvatar, AVATARS: AVATARS, feedback: feedback, backup: backup, setNick: setNick, setPw: setPw,
     login: login, logout: logout, requireLogin: requireLogin, warmUp: warmUp
   };
 })();

@@ -6,7 +6,7 @@
 <title>学習記録 — Naralingo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22%239a7b45%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11.3%2011.2c.3-1.4%202.2-2.1%204.7-2.1s4.4.7%204.7%202.1l-1.1%208.2c-.5%203.6-1.9%206.4-3.6%206.4s-3.1-2.8-3.6-6.4z%22/%3E%3Cpath%20d%3D%22M11.5%209.5C9.6%207.3%209.2%205.1%2010%202.8M20.5%209.5c1.9-2.2%202.3-4.4%201.5-6.7%22/%3E%3C/svg%3E">
 <script src="config.js?v=4"></script>
-<script src="common.js?v=43"></script>
+<script src="common.js?v=44"></script>
 <script src="streak.js?v=5"></script>
 <script src="feedback.js?v=2"></script>
 <script src="coach.js?v=10"></script>
@@ -72,6 +72,33 @@
   .pw-box input{flex:none;width:100%;}
   .pw-btns{display:flex;gap:8px;}
   .msg-box{font-size:13px;color:var(--ink-soft);line-height:1.8;}
+  .rk{border:1px solid var(--card-edge);border-radius:16px;background:#fff;padding:12px 14px 10px;margin-bottom:6px;}
+  .rk-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .rk-t{font-weight:500;color:var(--ink);font-size:13.5px;}
+  .rk-h small{color:var(--ink-faint);font-size:11px;}
+  .rk-avb{margin-left:auto;display:flex;align-items:center;gap:5px;border:1px solid var(--card-edge);background:#fdf9f6;border-radius:14px;padding:3px 10px 3px 6px;font:inherit;font-size:11.5px;color:var(--accent-ink);cursor:pointer;}
+  .rk-avb span{font-size:17px;line-height:1;}
+  .rk-me{margin:10px 0 6px;font-size:12.5px;color:var(--ink-soft);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;}
+  .rk-me b{font-size:20px;color:var(--accent-ink);}
+  .rk-me small{font-size:11.5px;}
+  .rk-up{margin-left:auto;font-size:11.5px;color:#c0662b;}
+  .rk-list{list-style:none;margin:0;padding:0;}
+  .rk-list li{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;font-size:13px;}
+  .rk-list li+li{border-top:1px solid #f3ece6;}
+  .rk-list li.me{background:#fbefe6;border-top-color:transparent;}
+  .rk-list li.me+li{border-top-color:transparent;}
+  .rk-r{flex:none;width:22px;text-align:center;font-weight:600;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .rk-av{flex:none;width:30px;height:30px;border-radius:50%;background:#f6efe9;display:flex;align-items:center;justify-content:center;font-size:17px;}
+  .rk-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);}
+  .rk-list em{flex:none;font-style:normal;font-size:10.5px;color:#c0662b;border:1px solid #ecc9a6;border-radius:8px;padding:0 6px;}
+  .rk-list b{flex:none;min-width:2.5em;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);}
+  .rk-empty,.rk-note{font-size:11.5px;color:var(--ink-faint);margin-top:8px;}
+  .rk-pick{margin-top:10px;padding-top:10px;border-top:1px dashed var(--card-edge);}
+  .rk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+  .rk-grid button{aspect-ratio:1;border:1px solid var(--card-edge);border-radius:12px;background:#fdf9f6;font-size:20px;cursor:pointer;padding:0;}
+  .rk-grid button.on{border-color:#c0662b;background:#fbefe6;box-shadow:0 0 0 2px rgba(192,102,43,.25);}
+  .rk-hide{display:flex;align-items:flex-start;gap:6px;margin-top:10px;font-size:11.5px;color:var(--ink-soft);line-height:1.5;}
+  .rk-msg{font-size:11.5px;color:var(--accent-ink);min-height:1em;margin-top:6px;}
   .pg{font-size:12.5px;}
   .pg-h{display:flex;align-items:baseline;gap:8px;margin:14px 0 6px;color:var(--ink);font-weight:500;}
   .pg-h b{font-size:18px;color:var(--accent-ink);font-variant-numeric:tabular-nums;}
@@ -293,12 +320,62 @@
     return {id:maskId(u.id),nick:(u.name&&u.name!==u.id)?u.name:"",stamp:Q.todayJST().replace(/-/g,".")+" "+hm,durSec:d.dur,days:Object.keys(d.days).length,streak:st.n,acc:d.q?Math.round(d.c/d.q*100):null,
       gram:P.gram,talk:P.talk,dlg:P.dlg,conj:{acc:ca&&ca.q?Math.round(ca.c/ca.q*100):null,rounds:ca?ca.n:P.conj.rounds,ranks:P.conj.ranks,verb:P.verb.tried?P.verb.pct:null},badges:P.badges,quote:q};
   }
+  /* 今週のランキング（「達成度」の欄のいちばん上）：週（月〜日）の正解数。自分と近い5人だけを出す。
+     アイコンは絵文字から選ぶ（最初は🦌）。「ランキングに出さない」にすると、ほかの人の画面には出ない（自分の順位は見える） */
+  var RK=Q.cachedRanking?Q.cachedRanking():null,rkLoaded=false,rkOpen=false,rkMsg="",rkBusy=false;
+  function weekNow(){var t=new Date(Q.todayJST()+"T00:00:00Z");t.setUTCDate(t.getUTCDate()-(t.getUTCDay()+6)%7);return t.toISOString().slice(0,10);}
+  function rkDates(wk){var a=new Date(wk+"T00:00:00Z"),b=new Date(a);b.setUTCDate(b.getUTCDate()+6);
+    return (a.getUTCMonth()+1)+"月"+a.getUTCDate()+"日〜"+(b.getUTCMonth()!==a.getUTCMonth()?(b.getUTCMonth()+1)+"月":"")+b.getUTCDate()+"日";}
+  function rankHTML(){
+    if(!Q.ranking)return "";
+    var R=RK&&RK.week===weekNow()?RK:null,av=R?R.me.av:(RK?RK.me.av:"🦌");
+    var h='<div class="rk"><div class="rk-h"><span class="rk-t">今週のランキング</span><small>'+rkDates(weekNow())+'・正解した数</small>'+
+      '<button type="button" class="rk-avb" id="rkAvBtn" aria-expanded="'+rkOpen+'" title="アイコンを選ぶ"><span>'+av+'</span>アイコン</button></div>';
+    if(!R)h+='<div class="rk-empty">'+esc(rkMsg||"読み込んでいます…")+'</div>';
+    else{
+      var me=R.me,i=-1;R.list.forEach(function(x,k){if(x.me)i=k;});
+      var up=i>0?R.list[i-1]:null;
+      h+='<div class="rk-me">'+(me.r?'あなたは <b>'+me.r+'位</b><small>／'+R.total+'人</small>'+(up&&up.s>me.s?'<span class="rk-up">あと '+(up.s-me.s+1)+'問 正解で '+up.r+'位</span>':me.r===1?'<span class="rk-up">トップ！</span>':''):
+        '今週はまだ 0問。1問正解すると、ランキングに入ります')+'</div>';
+      h+='<ol class="rk-list">'+R.list.map(function(x){
+        return '<li'+(x.me?' class="me"':'')+'><span class="rk-r">'+(x.r||'—')+'</span><span class="rk-av">'+esc(x.av)+'</span><span class="rk-n">'+esc(x.n)+'</span>'+(x.me?'<em>あなた</em>':'')+'<b>'+x.s+'</b></li>';}).join('')+'</ol>';
+      if(me.hide)h+='<div class="rk-note">いまは、ほかの人のランキングには出ていません</div>';
+    }
+    if(rkOpen){
+      h+='<div class="rk-pick"><div class="rk-grid">'+Q.AVATARS.map(function(a){return '<button type="button" class="'+(a===av?'on':'')+'" data-av="'+a+'" aria-label="'+a+'">'+a+'</button>';}).join('')+'</div>'+
+        '<label class="rk-hide"><input type="checkbox" id="rkHide"'+(R&&R.me.hide?' checked':'')+'> ランキングに出さない（ほかの人の画面に表示されなくなります）</label>'+
+        '<div class="rk-msg" id="rkMsg"></div></div>';
+    }
+    return h+'</div>';
+  }
+  function paintRank(){var b=$("rankBox");if(b){b.innerHTML=rankHTML();bindRank();}}
+  function loadRank(){
+    Q.ranking().then(function(r){
+      if(r&&r.ok){RK=r;rkMsg="";}
+      else if(!RK||RK.week!==weekNow())rkMsg=r&&r.error==="old"?"ランキングは準備中です":r&&r.error==="offline"?"オフラインのため表示できません":"ランキングを読み込めませんでした";
+      paintRank();
+    });
+  }
+  function saveAv(av,hide){
+    if(rkBusy)return;rkBusy=true;var m=$("rkMsg");if(m)m.textContent="保存しています…";
+    Q.setAvatar(av,hide).then(function(res){
+      rkBusy=false;
+      if(res==="ok"){if(RK){RK.me.av=av;RK.me.hide=!!hide;RK.list.forEach(function(x){if(x.me)x.av=av;});}paintRank();var m2=$("rkMsg");if(m2)m2.textContent="保存しました";loadRank();}
+      else{var m3=$("rkMsg");if(m3)m3.textContent=res==="rate"?"少し時間をおいてから、もう一度どうぞ":"保存できませんでした。通信を確かめてください";}
+    });
+  }
+  function bindRank(){
+    var b=$("rkAvBtn");if(!b)return;
+    b.onclick=function(){rkOpen=!rkOpen;paintRank();};
+    document.querySelectorAll(".rk-grid button").forEach(function(x){x.onclick=function(){saveAv(x.getAttribute("data-av"),!!($("rkHide")&&$("rkHide").checked));};});
+    var hd=$("rkHide");if(hd)hd.onchange=function(){saveAv(RK&&RK.me?RK.me.av:"🦌",hd.checked);};
+  }
   /* 「達成度」の欄（画面） */
   function bar3(m,ch,once,N){
     return '<span class="pg-bar"><span class="pg-m" style="width:'+(m/N*100)+'%"></span><span class="pg-c" style="width:'+(ch/N*100)+'%"></span><span class="pg-o" style="width:'+(once/N*100)+'%"></span></span>';
   }
   function progressHTML(){
-    var P=progress(),h='<div class="sec-h">達成度</div><div class="pg">';
+    var P=progress(),h='<div class="sec-h">達成度</div><div id="rankBox">'+rankHTML()+'</div><div class="pg">';
     var gN=0,gS=0,gT=0;P.gram.forEach(function(l){gN+=l.n;gS+=l.pts/4;gT+=l.tried;});
     h+='<div class="pg-h"><span>文法練習</span><b>'+Math.floor(gS/gN*100)+'%</b></div>';
     P.gram.forEach(function(l){
@@ -405,6 +482,7 @@
       '<div class="card-btns"><button type="button" class="cb-main" id="pngBtn">成果カードを作る</button><button type="button" id="xlsxBtn">Excel で保存</button></div>'+
       '<p class="card-note">本名は入りません。</p></div>';
     $("body").innerHTML=html;
+    bindRank();if(!rkLoaded){rkLoaded=true;loadRank();}
     mountDeer();
     $("xlsxBtn").onclick=function(){exportXlsx(H,this,G);};
     cardSrc={rounds:rounds,dur:totDur,days:days,byApp:byApp,q:totQ,c:totC};

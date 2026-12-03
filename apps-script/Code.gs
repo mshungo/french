@@ -27,7 +27,7 @@
  */
 
 // ===== 以下は通常変更しない =====
-const VERSION = '2026-10-16c';   // 公開中のコードがどれか確認するための番号（ウェブアプリのURLを開くと表示）
+const VERSION = '2026-12-03a';   // 公開中のコードがどれか確認するための番号（ウェブアプリのURLを開くと表示）
 const TZ = 'Asia/Tokyo';
 const SHEET = { roster: '名簿', results: '結果', summary: '集計', feedback: 'フィードバック', progress: '進み具合', studentData: '生徒データ' };
 const PROG_HEADERS = ['学生ID', '教材データ', '更新日時', '解答数', 'データ（自動バックアップ・編集しない）'];
@@ -381,6 +381,18 @@ function handle_(req) {
     const done = withLock_(15000, function () { return setNick_(ss, id, nick); });
     return done ? { ok: true, user: { id: id, name: nick } } : { ok: false, error: 'auth' };
   }
+  if (req.action === 'rank') {   // 学習記録ページ：今週のランキング（自分の順位と、近い5人）
+    if (!rateOk_(cache, 'k:' + id, 20, 60)) return { ok: false, error: 'rate' };
+    return rankFor_(ss, id, row);
+  }
+  if (req.action === 'setavatar') {   // 学生が自分のアイコン（名簿のI列）と、ランキングに出さない設定（J列）を決める
+    if (!rateOk_(cache, 'a:' + id, 30, 3600)) return { ok: false, error: 'rate' };
+    const av = String(req.av || '');
+    if (AVATARS.indexOf(av) < 0) return { ok: false, error: 'bad_request' };
+    const done = withLock_(15000, function () { return setRosterCells_(ss, id, [[AVATAR_COL, av, 'アイコン（本人が選択）'], [RANKHIDE_COL, req.hide ? '1' : '', 'ランキング非表示（本人が設定）']]); });
+    if (done) CacheService.getScriptCache().remove(RANK_CACHE + weekStart_());
+    return done ? { ok: true, av: av, hide: !!req.hide } : { ok: false, error: 'auth' };
+  }
   if (req.action === 'feedback') {
     if (!rateOk_(cache, 'f:h:' + id, LIMIT.feedbackPerHour, 3600) || !rateOk_(cache, 'f:d:' + id, LIMIT.feedbackPerDay, 86400)) return { ok: false, error: 'rate' };
     return saveFeedback_(ss, user, req.feedback);
@@ -460,15 +472,17 @@ function lookupRoster_(ss, id) {
 // 名簿は10分間キャッシュに置いて、ログインのたびにシートを読まない（ID → [B列, F列あり, G列, H列]）。
 // 名簿を手で直したとき（onEdit）・ニックネームやパスワードを変えたとき・フォームから写したときは、すぐ捨てる。
 // キャッシュにないIDは、念のためシートを読み直す（追加したばかりの学生も入れるように）。
-const ROSTER_CACHE = 'roster:v1';
+const ROSTER_CACHE = 'roster:v2';
 function rosterMap_(ss, fresh) {
   const cache = CacheService.getScriptCache();
   if (!fresh) { const c = cache.get(ROSTER_CACHE); if (c) { try { return JSON.parse(c); } catch (e) {} } }
   const sh = ss.getSheetByName(SHEET.roster), map = {};
   if (sh && sh.getLastRow() >= 2) {
-    sh.getRange(2, 1, sh.getLastRow() - 1, Math.max(NICK_COL, PW_COL)).getValues().forEach(function (r) {
+    const nc = Math.min(sh.getMaxColumns(), RANKHIDE_COL);
+    sh.getRange(2, 1, sh.getLastRow() - 1, nc).getValues().forEach(function (r) {
       const k = normId_(r[0]);
-      if (k && !map[k]) map[k] = [String(r[1] || '').trim(), String(r[5] || '').trim() ? 1 : 0, String(r[NICK_COL - 1] || '').trim(), String(r[PW_COL - 1] || '').trim()];
+      if (k && !map[k]) map[k] = [String(r[1] || '').trim(), String(r[5] || '').trim() ? 1 : 0, String(r[NICK_COL - 1] || '').trim(), String(r[PW_COL - 1] || '').trim(),
+        String(r[AVATAR_COL - 1] || '').trim(), String(r[RANKHIDE_COL - 1] || '').trim() ? 1 : 0];
     });
   }
   try { cache.put(ROSTER_CACHE, JSON.stringify(map), 600); } catch (e) {}
@@ -483,7 +497,7 @@ function rosterRow_(ss, id, fresh) {
   let pub = r[2];                                   // G列：本人が決めたニックネーム（いちばん優先）
   if (!pub) pub = r[1] ? safe_(name, 20) : '';      // F列（本名）がある行は、B列がニックネーム
   if (!pub) { try { pub = formNick_(ss, id); } catch (e) { pub = ''; } }   // 名簿にF列がなくても、フォームで登録したニックネームがあれば使う
-  return { name: name, pub: pub, pwHash: /^h1:/.test(r[3]) ? r[3] : '' };
+  return { name: name, pub: pub, pwHash: /^h1:/.test(r[3]) ? r[3] : '', av: AVATARS.indexOf(r[4]) >= 0 ? r[4] : AVATARS[0], hide: !!r[5] };
 }
 // 名簿のH列「パスワード（本人が変更）」：パスワードそのものではなく、ハッシュ（元に戻せない値）だけを書く。
 // 先生がこのセルを消すと、その学生は共通パスワードに戻る（パスワードを忘れたとき）
@@ -880,6 +894,86 @@ function recordResult_(ss, user, v) {
     summaryRow_(ss, user.id, sd.data);
     return statsOut_(sd.data);
   });
+}
+
+// =====================================================================
+//  今週のランキング（学習記録ページ）：週（月〜日、日本時間）ごとの正解数
+//  学生の画面には、ニックネーム・アイコン・スコア・順位だけを返す（学生IDと本名は返さない）。
+//  ニックネームのない人は、IDに名字が入っているので「シカ No.〇〇〇」と表示する
+// =====================================================================
+const AVATARS = ['🦌', '🐱', '🐶', '🐰', '🐻', '🐼', '🦊', '🐨', '🐯', '🦁', '🐸', '🐧', '🐥', '🦉', '🐢', '🐬',
+  '🦋', '🌸', '🌻', '🍓', '🥐', '🧀', '⭐', '🍀', '🎵', '🎨', '📚', '☕'];   // common.js の AVATARS と同じ並び
+const AVATAR_COL = 9;      // 名簿のI列「アイコン（本人が選択）」
+const RANKHIDE_COL = 10;   // 名簿のJ列「ランキング非表示（本人が設定）」：1 ならほかの人のランキングに出さない
+const RANK_CACHE = 'rank:';
+function weekStart_(now) {
+  const d = now || new Date();
+  const dow = Number(Utilities.formatDate(d, TZ, 'u'));   // 1＝月曜 … 7＝日曜
+  return Utilities.formatDate(new Date(d.getTime() - (dow - 1) * 86400000), TZ, 'yyyy-MM-dd');
+}
+function weekScore_(d, wk) {
+  let s = 0;
+  (d.recent || []).forEach(function (e) { if (String(e.t || '').slice(0, 10) >= wk) s += Number(e.score) || 0; });
+  return s;
+}
+// 全員の今週のスコア（ID → 正解数、0の人は入れない）。生徒データのシートを読む。5分キャッシュ
+function weekScores_(ss, wk) {
+  const cache = CacheService.getScriptCache(), key = RANK_CACHE + wk;
+  const c = cache.get(key);
+  if (c) { try { return JSON.parse(c); } catch (e) {} }
+  const sh = sdSheet_(ss), last = sh.getLastRow(), out = {};
+  if (last >= 2) {
+    sh.getRange(2, 1, last - 1, 4).getValues().forEach(function (r) {
+      const k = normId_(r[0]);
+      if (!k || k === PRACTICE_ID) return;
+      try { const d = JSON.parse(String(r[3])); const s = weekScore_(d, wk); if (s > 0) out[k] = s; } catch (e) {}
+    });
+  }
+  try { cache.put(key, JSON.stringify(out), 300); } catch (e) {}
+  return out;
+}
+function rankName_(ss, k) {
+  let r = null;
+  try { r = rosterRow_(ss, k); } catch (e) {}
+  if (r && r.pub) return safe_(r.pub, 20);
+  let h = 0;
+  for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 900;
+  return 'シカ No.' + (h + 100);
+}
+function rankFor_(ss, id, me) {
+  const wk = weekStart_(), map = rosterMap_(ss, false);
+  const sc = Object.assign({}, weekScores_(ss, wk));
+  const mine = weekScore_(sdLoad_(ss, id).data, wk);   // 自分の分は、いまの記録から数え直す（キャッシュが古くても合うように）
+  if (mine > 0) sc[id] = mine; else delete sc[id];
+  // 名簿にいる人だけ。ランキング非表示の人は、本人の画面にだけ出す
+  const rows = Object.keys(sc).filter(function (k) { return map[k] && (k === id || !map[k][5]); })
+    .map(function (k) { return { k: k, s: sc[k] }; })
+    .sort(function (a, b) { return b.s - a.s || (a.k < b.k ? -1 : 1); });
+  let r = 0, prev = null;
+  rows.forEach(function (x, i) { if (x.s !== prev) { r = i + 1; prev = x.s; } x.r = r; });
+  const idx = rows.findIndex(function (x) { return x.k === id; });
+  let pick;
+  if (idx < 0) pick = rows.slice(-4).concat([{ k: id, s: 0, r: null }]);   // 今週まだ0問：いちばん下の4人と自分
+  else { const st = Math.max(0, Math.min(idx - 2, rows.length - 5)); pick = rows.slice(st, st + 5); }
+  const av = function (k) { const a = map[k] && map[k][4]; return AVATARS.indexOf(a) >= 0 ? a : AVATARS[0]; };
+  const list = pick.map(function (x) {
+    return { r: x.r, s: x.s, av: av(x.k), n: x.k === id ? (me && me.pub ? safe_(me.pub, 20) : rankName_(ss, x.k)) : rankName_(ss, x.k), me: x.k === id };
+  });
+  return { ok: true, week: wk, total: rows.length, me: { r: idx < 0 ? null : rows[idx].r, s: mine, av: av(id), hide: !!(map[id] && map[id][5]) }, list: list };
+}
+// 名簿の、その学生の行のいくつかの列に書く。cells＝[[列番号, 値, 見出し], …]
+function setRosterCells_(ss, id, cells) {
+  const sh = ss.getSheetByName(SHEET.roster);
+  if (!sh || sh.getLastRow() < 2) return false;
+  cells.forEach(function (c) {
+    if (sh.getMaxColumns() < c[0]) sh.insertColumnsAfter(sh.getMaxColumns(), c[0] - sh.getMaxColumns());
+    if (!String(sh.getRange(1, c[0]).getValue()).trim()) sh.getRange(1, c[0]).setValue(c[2]).setFontWeight('bold');
+  });
+  const ids = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues();
+  for (let i = 0; i < ids.length; i++) {
+    if (normId_(ids[i][0]) === id) { cells.forEach(function (c) { sh.getRange(i + 2, c[0]).setValue(c[1]); }); dropRosterCache_(); return true; }
+  }
+  return false;
 }
 
 // =====================================================================
