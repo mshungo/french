@@ -49,6 +49,32 @@ window.LESSON={no:"Q",label:"小テスト練習",eyebrow:"Petit test",title:"小
    '<tr><td class="fr">ils / elles iront</td><td class="fr">ils / elles feront</td></tr></table>'+
    '<p>je のあと、母音で始まる形は <span class="fr">j\'irai</span>（エリジョン）。天気は <span class="fr">il fera beau</span>「晴れるだろう」。</p>'}
 ]};
+/* ---------- 期間限定：単純未来 特訓（12月10日まで。過ぎたら、セクションも問題も出さない） ---------- */
+var FS_UNTIL="2026-12-10";
+var FS_LIVE=new Date(Date.now()+9*3600e3).toISOString().slice(0,10)<=FS_UNTIL;   // 日本時間の今日
+if(FS_LIVE){
+  LESSON.sections.unshift(
+  {k:"fs1",t:"単純未来 特訓 Ⅰ être・avoir・aller・faire",d:"12月10日まで・24問",c:"#6fb0ad",ci:"#4c8e8b",cw:"#ebf5f4",
+   memo:'<p>単純未来＝特別な語幹＋語尾 <span class="fr">-ai, -as, -a, -ons, -ez, -ont</span>。不定詞のまま（<span class="fr">êtrai, avoirai</span>）にしない。</p>'+
+   '<table><tr><th>être</th><th>avoir</th><th>aller</th><th>faire</th></tr>'+
+   '<tr><td class="fr">je serai</td><td class="fr">j\'aurai</td><td class="fr">j\'irai</td><td class="fr">je ferai</td></tr>'+
+   '<tr><td class="fr">tu seras</td><td class="fr">tu auras</td><td class="fr">tu iras</td><td class="fr">tu feras</td></tr>'+
+   '<tr><td class="fr">il / elle sera</td><td class="fr">il / elle aura</td><td class="fr">il / elle ira</td><td class="fr">il / elle fera</td></tr>'+
+   '<tr><td class="fr">nous serons</td><td class="fr">nous aurons</td><td class="fr">nous irons</td><td class="fr">nous ferons</td></tr>'+
+   '<tr><td class="fr">vous serez</td><td class="fr">vous aurez</td><td class="fr">vous irez</td><td class="fr">vous ferez</td></tr>'+
+   '<tr><td class="fr">ils / elles seront</td><td class="fr">ils / elles auront</td><td class="fr">ils / elles iront</td><td class="fr">ils / elles feront</td></tr>'+
+   '</table>'},
+  {k:"fs2",t:"単純未来 特訓 Ⅱ venir・voir・savoir",d:"12月10日まで・18問",c:"#8f9bd0",ci:"#6c78b3",cw:"#eff1f9",
+   memo:'<p>語幹：<span class="fr">venir → viendr-　voir → verr-（r が2つ）　savoir → saur-</span></p>'+
+   '<table><tr><th>venir</th><th>voir</th><th>savoir</th></tr>'+
+   '<tr><td class="fr">je viendrai</td><td class="fr">je verrai</td><td class="fr">je saurai</td></tr>'+
+   '<tr><td class="fr">tu viendras</td><td class="fr">tu verras</td><td class="fr">tu sauras</td></tr>'+
+   '<tr><td class="fr">il / elle viendra</td><td class="fr">il / elle verra</td><td class="fr">il / elle saura</td></tr>'+
+   '<tr><td class="fr">nous viendrons</td><td class="fr">nous verrons</td><td class="fr">nous saurons</td></tr>'+
+   '<tr><td class="fr">vous viendrez</td><td class="fr">vous verrez</td><td class="fr">vous saurez</td></tr>'+
+   '<tr><td class="fr">ils / elles viendront</td><td class="fr">ils / elles verront</td><td class="fr">ils / elles sauront</td></tr>'+
+   '</table>'});
+}
 
 /* ---------- 確認テスト 9-①（2026年12月3日）：単純未来 être・avoir・aller・faire ---------- */
 FROM("Q9A",0);
@@ -72,6 +98,53 @@ W("t9a2","Demain, il ___ beau à Nice.（faire）","fera","faire の単純未来
 W("t9a2","Qu'est-ce que tu ___ à Bordeaux ?（faire）","feras","faire の単純未来：tu feras。",{ja:"ボルドーで何をするの？"});
 W("t9a2","Nous ___ du ski à Chamonix.（faire）","ferons","faire の単純未来：nous ferons。",{ja:"私たちはシャモニーでスキーをします。"});
 W("t9a2","Je ___ des photos à Marseille.（faire）","ferai","faire の単純未来：je ferai。",{ja:"私はマルセイユで写真を撮ります。"});
+
+/* ---------- 単純未来 特訓の問題（FS_LIVE のときだけ。録音は audio/quiz/QFS-*.mp3） ---------- */
+if(FS_LIVE){
+FROM("QFS",0);
+C("fs1","Je ___ chez moi ce soir.（être・単純未来）","serai",["serai","suis","sera","êtrai"],"être の単純未来は語幹 ser-：je serai。　不定詞＋語尾（êtrai）にはならない。",{ja:"今晩、私は家にいます。"});
+C("fs1","Tu ___ content demain.（être・単純未来）","seras",["seras","es","serai","êtras"],"être の単純未来は語幹 ser-：tu seras。",{ja:"明日、きみは喜ぶでしょう。"});
+C("fs1","Elle ___ prête dans cinq minutes.（être・単純未来）","sera",["sera","est","serai","êtra"],"être の単純未来は語幹 ser-：elle sera。",{ja:"彼女は5分で準備ができるでしょう。"});
+C("fs1","Nous ___ libres samedi.（être・単純未来）","serons",["serons","sommes","serez","êtrons"],"être の単純未来は語幹 ser-：nous serons。",{ja:"私たちは土曜日、ひまです。"});
+C("fs1","Vous ___ fatigués ce soir.（être・単純未来）","serez",["serez","êtes","serons","êtrez"],"être の単純未来は語幹 ser-：vous serez。",{ja:"今晩、あなたたちは疲れているでしょう。"});
+C("fs1","Ils ___ contents de te voir.（être・単純未来）","seront",["seront","sont","sera","êtront"],"être の単純未来は語幹 ser-：ils seront。",{ja:"彼らはきみに会えて喜ぶでしょう。"});
+C("fs1","J'___ du temps demain.（avoir・単純未来）","aurai",["aurai","ai","aura","avoirai"],"avoir の単純未来は語幹 aur-：j'aurai。　不定詞＋語尾（avoirai）にはならない。",{ja:"明日は時間があります。"});
+C("fs1","Tu ___ froid sans manteau.（avoir・単純未来）","auras",["auras","as","aurai","avoiras"],"avoir の単純未来は語幹 aur-：tu auras。",{ja:"コートがないと寒いよ。"});
+C("fs1","Il y ___ beaucoup de monde.（avoir・単純未来）","aura",["aura","a","aurai","avoira"],"avoir の単純未来は語幹 aur-：il y aura。",{ja:"人がたくさんいるでしょう。"});
+C("fs1","Nous ___ cours lundi.（avoir・単純未来）","aurons",["aurons","avons","aurez","avoirons"],"avoir の単純未来は語幹 aur-：nous aurons。",{ja:"月曜日は授業があります。"});
+C("fs1","Vous ___ la réponse demain.（avoir・単純未来）","aurez",["aurez","avez","aurons","avoirez"],"avoir の単純未来は語幹 aur-：vous aurez。",{ja:"明日、答えがわかります。"});
+C("fs1","Elles ___ besoin de toi.（avoir・単純未来）","auront",["auront","ont","aura","avoiront"],"avoir の単純未来は語幹 aur-：elles auront。",{ja:"彼女たちはきみが必要になるでしょう。"});
+C("fs1","J'___ à Paris en mars.（aller・単純未来）","irai",["irai","vais","ira","allerai"],"aller の単純未来は語幹 ir-：j'irai。　不定詞＋語尾（allerai）にはならない。",{ja:"3月にパリへ行きます。"});
+C("fs1","Tu ___ chez le dentiste.（aller・単純未来）","iras",["iras","vas","irai","alleras"],"aller の単純未来は語幹 ir-：tu iras。",{ja:"きみは歯医者に行くことになるよ。"});
+C("fs1","Il ___ voir sa mère dimanche.（aller・単純未来）","ira",["ira","va","irai","allera"],"aller の単純未来は語幹 ir-：il ira。",{ja:"彼は日曜日、お母さんに会いに行きます。"});
+C("fs1","Nous ___ voir un film ce soir.（aller・単純未来）","irons",["irons","allons","irez","allerons"],"aller の単純未来は語幹 ir-：nous irons。",{ja:"今晩、私たちは映画を見に行きます。"});
+C("fs1","Vous ___ chez Léa demain.（aller・単純未来）","irez",["irez","allez","irons","allerez"],"aller の単純未来は語幹 ir-：vous irez。",{ja:"明日、あなたたちはレアの家に行きます。"});
+C("fs1","Ils ___ chez leurs grands-parents.（aller・単純未来）","iront",["iront","vont","ira","alleront"],"aller の単純未来は語幹 ir-：ils iront。",{ja:"彼らは祖父母の家に行きます。"});
+C("fs1","Je ___ la cuisine ce soir.（faire・単純未来）","ferai",["ferai","fais","fera","fairai"],"faire の単純未来は語幹 fer-：je ferai。　不定詞＋語尾（fairai）にはならない。",{ja:"今晩は私が料理をします。"});
+C("fs1","Tu ___ tes devoirs demain.（faire・単純未来）","feras",["feras","fais","ferai","fairas"],"faire の単純未来は語幹 fer-：tu feras。",{ja:"宿題は明日やってね。"});
+C("fs1","Il ___ beau demain.（faire・単純未来）","fera",["fera","fait","ferai","faira"],"faire の単純未来は語幹 fer-：il fera。",{ja:"明日は晴れるでしょう。"});
+C("fs1","Nous ___ du ski en janvier.（faire・単純未来）","ferons",["ferons","faisons","ferez","fairons"],"faire の単純未来は語幹 fer-：nous ferons。",{ja:"1月にスキーをします。"});
+C("fs1","Vous ___ les courses samedi.（faire・単純未来）","ferez",["ferez","faites","ferons","fairez"],"faire の単純未来は語幹 fer-：vous ferez。",{ja:"土曜日に買い物をしてください。"});
+C("fs1","Elles ___ la vaisselle.（faire・単純未来）","feront",["feront","font","fera","fairont"],"faire の単純未来は語幹 fer-：elles feront。",{ja:"彼女たちが皿洗いをします。"});
+C("fs2","Je ___ te chercher à la gare.（venir・単純未来）","viendrai",["viendrai","viens","viendra","venirai"],"venir の単純未来は語幹 viendr-：je viendrai。　不定詞＋語尾（venirai）にはならない。",{ja:"駅までむかえに行くね。"});
+C("fs2","Tu ___ avec nous ?（venir・単純未来）","viendras",["viendras","viens","viendrai","veniras"],"venir の単純未来は語幹 viendr-：tu viendras。",{ja:"いっしょに来る？"});
+C("fs2","Elle ___ demain matin.（venir・単純未来）","viendra",["viendra","vient","viendrai","venira"],"venir の単純未来は語幹 viendr-：elle viendra。",{ja:"彼女は明日の朝来ます。"});
+C("fs2","Nous ___ vers midi.（venir・単純未来）","viendrons",["viendrons","venons","viendrez","venirons"],"venir の単純未来は語幹 viendr-：nous viendrons。",{ja:"お昼ごろ行きます。"});
+C("fs2","Vous ___ dîner chez nous ?（venir・単純未来）","viendrez",["viendrez","venez","viendrons","venirez"],"venir の単純未来は語幹 viendr-：vous viendrez。",{ja:"うちに夕食を食べに来ませんか。"});
+C("fs2","Ils ___ samedi soir.（venir・単純未来）","viendront",["viendront","viennent","viendra","veniront"],"venir の単純未来は語幹 viendr-：ils viendront。",{ja:"彼らは土曜日の夜に来ます。"});
+C("fs2","Je ___ mes amis dimanche.（voir・単純未来）","verrai",["verrai","vois","verra","voirai"],"voir の単純未来は語幹 verr-：je verrai。　不定詞＋語尾（voirai）にはならない。",{ja:"日曜日に友だちに会います。"});
+C("fs2","Tu ___ , c'est facile.（voir・単純未来）","verras",["verras","vois","verrai","voiras"],"voir の単純未来は語幹 verr-：tu verras。",{ja:"今にわかるよ、かんたんだから。"});
+C("fs2","Il ___ la mer pour la première fois.（voir・単純未来）","verra",["verra","voit","verrai","voira"],"voir の単純未来は語幹 verr-：il verra。",{ja:"彼ははじめて海を見るでしょう。"});
+C("fs2","Nous ___ ce film ce soir.（voir・単純未来）","verrons",["verrons","voyons","verrez","voirons"],"voir の単純未来は語幹 verr-：nous verrons。",{ja:"今晩、この映画を見ます。"});
+C("fs2","Vous ___ la tour Eiffel de votre chambre.（voir・単純未来）","verrez",["verrez","voyez","verrons","voirez"],"voir の単純未来は語幹 verr-：vous verrez。",{ja:"部屋からエッフェル塔が見えますよ。"});
+C("fs2","Elles ___ leurs cousines samedi.（voir・単純未来）","verront",["verront","voient","verra","voiront"],"voir の単純未来は語幹 verr-：elles verront。",{ja:"彼女たちは土曜日にいとこに会います。"});
+C("fs2","Je ___ la réponse demain.（savoir・単純未来）","saurai",["saurai","sais","saura","savoirai"],"savoir の単純未来は語幹 saur-：je saurai。　不定詞＋語尾（savoirai）にはならない。",{ja:"明日、答えがわかります。"});
+C("fs2","Tu ___ bientôt la vérité.（savoir・単純未来）","sauras",["sauras","sais","saurai","savoiras"],"savoir の単純未来は語幹 saur-：tu sauras。",{ja:"まもなく本当のことがわかるよ。"});
+C("fs2","Il ___ quoi faire.（savoir・単純未来）","saura",["saura","sait","saurai","savoira"],"savoir の単純未来は語幹 saur-：il saura。",{ja:"彼ならどうすればいいかわかるでしょう。"});
+C("fs2","Nous ___ les résultats vendredi.（savoir・単純未来）","saurons",["saurons","savons","saurez","savoirons"],"savoir の単純未来は語幹 saur-：nous saurons。",{ja:"金曜日に結果がわかります。"});
+C("fs2","Vous ___ nager dans un mois.（savoir・単純未来）","saurez",["saurez","savez","saurons","savoirez"],"savoir の単純未来は語幹 saur-：vous saurez。",{ja:"1か月後には泳げるようになっていますよ。"});
+C("fs2","Ils ___ parler français.（savoir・単純未来）","sauront",["sauront","savent","saura","savoiront"],"savoir の単純未来は語幹 saur-：ils sauront。",{ja:"彼らはフランス語を話せるようになるでしょう。"});
+}
 </script>
 </body>
 </html>

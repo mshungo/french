@@ -139,7 +139,7 @@ a.tdy-sub:hover{text-decoration:underline;}
       </a>
       <a class="card quiz" href="quiz.html">
         <div class="ico"><svg width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17.5" rx="2"/><path d="M9 3.5h6v2.5H9z"/><path d="M8.5 11l1.6 1.6 3-3.2"/><path d="M8.5 16.5h7"/></svg></div>
-        <div class="tx"><div class="ti">小テスト練習<span class="newtag" data-until="2026-12-17">New!</span></div><div class="de">確認テストと同じ問題で練習</div></div>
+        <div class="tx"><div class="ti">小テスト練習<span class="newtag" data-until="2026-12-17">New!</span></div><div class="de" id="quizDe">確認テストと同じ問題で練習</div></div>
         <div class="st" id="stQuiz"></div>
       </a>
       <a class="card grammar" href="grammar.html">
@@ -294,6 +294,7 @@ a.tdy-sub:hover{text-decoration:underline;}
     /* いろいろな動詞（動詞活用ページ）。サーバーには文法練習として記録されるので、合計の比べ合わせに含める */
     /* 小テスト練習も、サーバーには文法練習として記録される */
     var qz=J("quizTest_v1_"+who)||{};addTot(qz);
+    if($("quizDe")&&Q.todayJST()<="2026-12-10")$("quizDe").textContent="単純未来 特訓（12/10まで）";   // 期間限定の練習（quiz.html の FS_UNTIL と同じ日）
     $("stQuiz").innerHTML=qz.tries?(qz.sum&&qz.sum.p!=null?qz.sum.p+"%<small>達成率</small>":qz.tries+"回"):"";
     var vT=(vq.tries||0)+(qz.tries||0),vt=(vq.timeMs||0)+(qz.timeMs||0);addTot(vq);
     var sg=SV.grammar;if(u&&sg&&sg.tries>gT+vT){tot.time+=(sg.timeMs||0)-gt-vt;tot.tries+=sg.tries-gT-vT;tot.ans+=sg.answered-gA-(vq.answered||0)-(qz.answered||0);tot.cor+=sg.correct-gC-(vq.correct||0)-(qz.correct||0);gT=sg.tries-vT;gt=Math.max(0,(sg.timeMs||0)-vt);}
