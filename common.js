@@ -668,23 +668,25 @@
 })();
 
 /* ============================================================
-   放置で不正解：問題が出たまま30秒、何も操作がなければ「時間切れ」で不正解にする
+   放置で不正解：問題が出たまま45秒（並べかえは75秒）、何も操作がなければ「時間切れ」で不正解にする
    NLIdle.start(onTimeout, isPending)
      onTimeout … 時間切れのときに呼ぶ（その問題を不正解にする処理）
      isPending … まだ答えていない・その問題の画面が出ているあいだ true を返す
-   操作（タップ・キー入力・文字入力・スクロール）があるたびに30秒をはかりなおす。
-   残り時間は画面に出さない。時間切れのときだけ「長時間操作がなかったので不正解としました」と出す（NLIdle.miss / NLIdle.MSG）
+   NLIdle.start(onTimeout, isPending, {limit: ミリ秒, onHint: 関数, hintAt: ミリ秒}) … 3つめは省ける。
+     limit … その問題だけ制限を変える／onHint … 操作がないまま hintAt たったら1回呼ぶ（ヒントを出す。操作すると、またはかりなおす）
+   操作（タップ・キー入力・文字入力・スクロール）があるたびに、時間をはかりなおす。
+   残り10秒からは、画面の下に「あと n 秒」と出す。時間切れのときは「長時間操作がなかったので不正解としました」と出す（NLIdle.miss / NLIdle.MSG）
    勉強時間の数え方は下の NLStudy（ページを開いているあいだ、操作と操作のあいだが60秒未満なら数える）
    ============================================================ */
 (function () {
   "use strict";
-  var LIMIT = 30000, WARN = 10000;
+  var LIMIT = 45000, WARN = 10000;
   var cur = null, last = 0, timer = 0, chip = null;
   /* 勉強時間（NLStudy）：操作と操作のあいだの時間を足していく。60秒以上なにもしなかったあいだは数えない。
      問題・解説・結果・メニューなど、どの画面でも同じ。1回分を終えたときに take() で受け取り、0から数えなおす */
   var GAP = 60000, sAcc = 0, sLast = Date.now();
   function studyTick(now) { var g = now - sLast; if (g > 0 && g < GAP) sAcc += g; sLast = now; }
-  function touch() { var now = Date.now(); studyTick(now); last = now; if (chip) chip.classList.remove("on"); }
+  function touch() { var now = Date.now(); studyTick(now); last = now; if (chip) chip.classList.remove("on"); if (cur) cur.hinted = false; }
   document.addEventListener("visibilitychange", function () { studyTick(Date.now()); });   // 別のタブに移ったところで区切る（戻ってきたとき、あいだが60秒以上なら数えない）
   window.NLStudy = {
     GAP: GAP,
@@ -711,7 +713,13 @@
     if (!cur) return stop();
     var pend = false; try { pend = cur.isPending(); } catch (e) {}
     if (!pend) return stop();
-    if (Date.now() - last >= LIMIT) { var f = cur.onTimeout; stop(); try { f(); } catch (e) {} }
+    var idle = Date.now() - last, lim = cur.limit || LIMIT;
+    if (idle >= lim) { var f = cur.onTimeout; stop(); try { f(); } catch (e) {} return; }
+    if (lim - idle <= WARN) {   // カウントダウン
+      var c = ensureChip(), n = Math.ceil((lim - idle) / 1000);
+      c.innerHTML = "⏱ あと<b>" + n + "</b>秒　<span style=\"opacity:.8\">画面にふれると延びます</span>"; c.classList.add("on");
+    } else if (chip) chip.classList.remove("on");
+    if (cur.onHint && !cur.hinted && idle >= (cur.hintAt || 25000)) { cur.hinted = true; try { cur.onHint(); } catch (e) {} }
   }
   var TAG = "（時間切れ）", MSG = "長時間操作がなかったので不正解としました";
   function escH(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -720,7 +728,7 @@
     idleMs: function () { return Math.max(0, Date.now() - last); },   // 最後に操作してからの時間
     /* まちがえた答えの表示：ふつうは取り消し線、時間切れなら「時間切れ」 */
     miss: function (s) { ensureChip(); return s === TAG ? '<span class="nl-tout">⏱ ' + MSG + '</span>' : "<s>" + escH(s) + "</s>"; },
-    start: function (onTimeout, isPending) { stop(); cur = { onTimeout: onTimeout, isPending: isPending }; touch(); timer = setInterval(tick, 500); },
+    start: function (onTimeout, isPending, o) { stop(); o = o || {}; cur = { onTimeout: onTimeout, isPending: isPending, limit: o.limit, onHint: o.onHint, hintAt: o.hintAt }; touch(); timer = setInterval(tick, 250); },
     stop: stop
   };
 })();

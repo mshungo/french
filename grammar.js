@@ -414,6 +414,32 @@ function posMap(it){
   if(s){m={};s.split("|").forEach(x=>{const i=x.lastIndexOf(":");if(i>0)m[x.slice(0,i)]=x.slice(i+1);});}
   return POS_CACHE[k]=m;
 }
+/* 札を減らす：並べる札（まぎらわしい語もふくむ）が MAX_TILES 枚をこえるときは、文の前後を「はじめから置いてある語」（q.pre・q.suf）にして、
+   まん中の一部（q.words）だけを並べる。まん中には、その問題の要点の語をかならず入れる。
+   要点の語＝まぎらわしい語（extra）と同じ品詞で、つづりがいちばん近い語。書きかえ（T）では、もとの文に無い語 */
+const MAX_TILES=6,MIN_PLACE=3;
+function trimTiles(q,it){
+  const all=q.words,n=all.length,ex=(it.extra||[]).map(lowTile),keep=Math.max(MIN_PLACE,MAX_TILES-ex.length);
+  q.pre=[];q.suf=[];
+  if(n<=keep)return;
+  const low=w=>String(w).toLowerCase(),pos=w=>q.pos?q.pos[low(w)]||"":"";
+  const pre=(a,b)=>{a=low(a);b=low(b);let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;return i;};
+  let key=[];
+  ex.forEach(e=>{
+    let c=all.map((w,i)=>i).filter(i=>q.pos?pos(all[i])===pos(e):true);
+    if(!c.length)c=all.map((w,i)=>i);
+    const best=Math.max(...c.map(i=>pre(all[i],e)));
+    c.filter(i=>pre(all[i],e)===best).forEach(i=>{if(key.indexOf(i)<0)key.push(i);});
+  });
+  if(it.t==="t"&&it.src){const src=tiles(it.src).words.map(low);all.forEach((w,i)=>{if(src.indexOf(low(w))<0&&key.indexOf(i)<0)key.push(i);});}
+  if(!key.length)key=[Math.floor(n/2)];
+  let lo=Math.min(...key),hi=Math.max(...key);
+  for(let side=0;hi-lo+1<keep;side++){   // 要点の前後を、左右かわるがわるに広げる
+    if((side%2===0&&lo>0)||hi===n-1)lo--;else hi++;
+  }
+  if(hi-lo+1>=n)return;
+  q.pre=all.slice(0,lo);q.suf=all.slice(hi+1);q.words=all.slice(lo,hi+1);
+}
 function makeQ(it){
   const q={it,ok:null};
   if(it.t==="c")q.kind=(curMode==="write"&&it.cw!==false)?"w":"c";
@@ -429,6 +455,7 @@ function makeQ(it){
   }
   if(q.kind==="b"){
     const m=tiles(it.a[0],it.cap);q.words=chunkTiles(m.words,it.ch);q.end=m.end;q.pos=posMap(it);
+    trimTiles(q,it);
     q.tiles=shuffle(q.words.concat((it.extra||[]).map(lowTile)).map((w,i)=>({w,id:i})));
     if(q.tiles.length>1&&q.tiles.map(t=>t.w).join(" ")===q.words.join(" "))q.tiles.reverse();
   }
@@ -508,7 +535,7 @@ function render(){
   }else if(q.kind==="s"){
     stg.innerHTML=tagsHTML(it)+'<div class="prompt-ja">'+jaHTML(it.ja)+'</div>'+
       '<div class="s-bank"><span class="s-bl">使う語</span>'+q.bank.map(w=>{const pc=window.NLTiles&&NLTiles.posOf?NLTiles.posOf(q.pos,w):"";return '<span class="s-w'+(pc?' pos-k pos-'+pc:'')+'">'+esc(w)+'</span>';}).join("")+'</div>'+
-      (q.pos&&window.NLTiles&&NLTiles.legendHTML?'<div class="pos-leg">'+NLTiles.legendHTML()+'</div>':'')+
+      (q.pos&&window.NLTiles&&NLTiles.legendHTML&&NLTiles.legendHTML()?'<div class="pos-leg">'+NLTiles.legendHTML()+'</div>':'')+
       '<div class="s-note">使わない語もまじっています。文全体を書きましょう（大文字・小文字、コンマはどちらでも可）</div>'+
       '<div class="write-box col"><textarea id="writeInput" class="write-input long" rows="2" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="文全体を書く"></textarea>'+
       '<button class="write-btn" id="writeBtn">解答</button></div>';
@@ -516,15 +543,16 @@ function render(){
   }else if(q.kind==="b"){
     stg.innerHTML=(it.t==="t"?'<div class="inst">'+esc(it.inst)+'</div><div class="src">'+esc(it.src)+'</div>':
       tagsHTML(it)+'<div class="prompt-ja">'+jaHTML(it.ja)+'</div>')+
-      '<div class="tile-note">タップで入れる・もどす／ドラッグで並べかえ<br>※ 固有名詞のほかは、文頭の語も小文字</div><div class="tray" id="tray"></div><div class="bank" id="bank"></div>'+
+      '<div class="tile-note">タップで入れる・もどす／ドラッグで並べかえ<br>'+((q.pre&&q.pre.length)||(q.suf&&q.suf.length)?'※ うすい字の語は、はじめから置いてあります。あいだに入る語だけを並べます':'※ 固有名詞のほかは、文頭の語も小文字')+'</div><div class="tray" id="tray"></div><div class="bank" id="bank"></div>'+
       '<div class="build-ctl"><button class="mini ic-only" id="undoBtn" aria-label="1つ戻す" title="1つ戻す">'+NLI.svg("undo",17)+'</button><button class="mini ic-only" id="clearBtn" aria-label="やり直す" title="やり直す">'+NLI.svg("clear",17)+'</button></div>';
     q.picked=[];drawTiles(q);
     $("undoBtn").onclick=()=>{if(locked)return;q.picked.pop();drawTiles(q);};
     $("clearBtn").onclick=()=>{if(locked)return;q.picked=[];drawTiles(q);};
     hint.textContent="";
   }
-  /* 30秒なにも操作しなければ「時間切れ」で不正解（common.js の NLIdle） */
-  if(window.NLIdle)NLIdle.start(()=>timeUp(q),()=>questions[idx]===q&&q.ok===null&&!locked&&!quizScreen.classList.contains("hidden"));
+  /* 45秒（並べかえは75秒）なにも操作しなければ「時間切れ」で不正解（common.js の NLIdle）。並べかえは、25秒たつと、つぎの札が点滅する */
+  if(window.NLIdle)NLIdle.start(()=>timeUp(q),()=>questions[idx]===q&&q.ok===null&&!locked&&!quizScreen.classList.contains("hidden"),
+    q.kind==="b"?{limit:75000,hintAt:25000,onHint:()=>{if($("tray"))NLTiles.hint(q,{tray:$("tray"),bank:$("bank"),locked:()=>locked});}}:q.kind==="s"||q.kind==="t"?{limit:75000}:null);
 }
 function timeUp(q){
   if(locked||q.ok!==null||questions[idx]!==q)return;
@@ -567,10 +595,10 @@ function chunkTiles(words,ch){
 /* 並べかえの判定：正解（別解もふくむ）と、語のならびが同じなら正解。大文字・小文字とコンマは見ない */
 function buildKey(ws){return ws.join(" ").toLowerCase().replace(/\s+/g," ").trim();}
 function checkBuild(q){
-  const got=buildKey(q.picked.map(t=>t.w));
+  const all=(q.pre||[]).concat(q.picked.map(t=>t.w),q.suf||[]),got=buildKey(all);
   const ok=q.it.a.some(a=>buildKey(tiles(a).words)===got);
   $("tray").classList.add(ok?"ok":"no");
-  grade(ok?2:0,joinTiles(q.picked.map(t=>t.w))+(q.end?(/[?!]/.test(q.end)?" ":"")+q.end:""));
+  grade(ok?2:0,joinTiles(all)+(q.end?(/[?!]/.test(q.end)?" ":"")+q.end:""));
 }
 
 /* ---------- 採点・解説 ---------- */

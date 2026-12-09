@@ -446,7 +446,7 @@ function render(){
     inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();e.stopPropagation();if(!locked)checkWrite();}});
     setTimeout(()=>{try{inp.focus({preventScroll:true});}catch(e){}},40);
   }
-  /* 30秒なにも操作しなければ「時間切れ」で不正解（common.js の NLIdle）。レベルチェックでは「わからない」と同じ扱い */
+  /* 45秒なにも操作しなければ「時間切れ」で不正解（common.js の NLIdle）。レベルチェックでは「わからない」と同じ扱い */
   if(window.NLIdle){const me=cur;NLIdle.start(()=>timeUp(me),()=>cur===me&&me.ok==null&&!locked&&!quizScreen.classList.contains("hidden"));}
 }
 function timeUp(me){
