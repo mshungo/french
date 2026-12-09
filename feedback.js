@@ -1,5 +1,5 @@
 /* 問題の報告コーナー（各ページの一番下）。common.js のあとに読み込む。
-   種類をタップ →（ひとこと）→ 送る、でスプレッドシート「フィードバック」に1行追加される。ログイン画面ではIDなしで送る。
+   種類をタップ →（ひとこと）→ 送る、でスプレッドシート「フィードバック」に1行追加される。匿名：ログイン中でもIDをつけずに送る（common.js の feedback）。
    そのとき画面に出ていた問題の文も自動で添える。 */
 (function () {
   "use strict";
@@ -39,6 +39,7 @@
     '.nlfb-t{font-size:13.5px;font-weight:500;color:#4a4048;}' +
     '.nlfb-x{border:none;background:none;color:#b6acb1;font-size:20px;line-height:1;cursor:pointer;padding:2px 6px;}' +
     '.nlfb-sub{font-size:11.5px;color:#8c8088;line-height:1.6;margin-bottom:10px;}' +
+    '.nlfb-an{font-weight:700;color:#5d8a6c;}' +
     '.nlfb-kinds{display:flex;flex-wrap:wrap;gap:7px;}' +
     '.nlfb-k{padding:9px 13px;border:1px solid #e6dad2;border-radius:20px;background:#fff;color:#4a4048;font:inherit;font-size:13px;cursor:pointer;}' +
     '.nlfb-k[aria-pressed="true"]{border-color:#8f667f;background:#8f667f;color:#fff;}' +
@@ -66,7 +67,7 @@
   var root, kind = "", ctxText = "", qs = [], qSel = -1;
 
   function closed() {
-    root.innerHTML = '<button class="nlfb-open" type="button">' + ICON + 'ひとことポスト　感想・アイデア・不具合など、気軽にどうぞ</button>';
+    root.innerHTML = '<button class="nlfb-open" type="button">' + ICON + 'ひとことポスト（匿名）　感想・アイデア・不具合など、気軽にどうぞ</button>';
     root.querySelector(".nlfb-open").onclick = openBox;
   }
   function openBox() {
@@ -76,7 +77,7 @@
     qSel = qs.length ? 0 : -1;
     root.innerHTML = '<div class="nlfb-box">' +
       '<div class="nlfb-h"><span class="nlfb-t">ひとことポスト</span><button class="nlfb-x" type="button" aria-label="閉じる">×</button></div>' +
-      '<div class="nlfb-sub">感想、「こうなったらいいな」というアイデア、おかしなところの報告、なんでも気軽にどうぞ。タップだけでも送れます。</div>' +
+      '<div class="nlfb-sub"><b class="nlfb-an">匿名で届きます。</b>名前もIDも送られないので、だれが書いたかは先生にも分かりません。感想、「こうなったらいいな」というアイデア、おかしなところの報告、なんでも気軽にどうぞ。タップだけでも送れます。</div>' +
       '<div class="nlfb-kinds">' + (anon ? KINDS_ANON : KINDS).map(function (k) { return '<button class="nlfb-k" type="button" aria-pressed="false">' + esc(k) + '</button>'; }).join("") + '</div>' +
       (qs.length ?
         '<div class="nlfb-qh">どの問題？<small>（このラウンドで出た問題・新しい順）</small></div><div class="nlfb-qs">' +

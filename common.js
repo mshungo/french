@@ -312,11 +312,11 @@
     } catch (e) { return "error"; }
   }
 
-  /* 問題の報告（練習用IDからも送れる）。戻り値: "ok" | "rate" | "auth" | "error" | "noauth" */
+  /* ひとことポスト。だれが送ったか分からないように、ログイン中でもIDをつけずに送る（サーバーは「ログイン前」と同じ扱いで受ける）。戻り値: "ok" | "rate" | "auth" | "error" | "noauth" */
   async function feedback(fb) {
     if (!SYNC_ON) return "noauth";
     try {
-      var res = await call(user || { id: "", pw: "" }, "feedback", { feedback: fb });   // ログイン前はIDなしで送る
+      var res = await call({ id: "", pw: "" }, "feedback", { feedback: fb });   // 匿名：IDもパスワードも送らない
       if (res.ok) return "ok";
       return res.error === "rate" ? "rate" : (res.error === "auth" || res.error === "locked") ? "auth" : "error";
     } catch (e) { return "error"; }
