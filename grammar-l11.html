@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leçon 11 分詞・条件法 — Naralingo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22%239a7b45%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11.5%209.5C9.6%207.3%209.2%205.1%2010%202.8M10.2%205.9%207.4%204.6M12.6%209.2c-.6-1.8-.1-3.4%201-4.6%22/%3E%3Cpath%20d%3D%22M20.5%209.5c1.9-2.2%202.3-4.4%201.5-6.7M21.8%205.9l2.8-1.3M19.4%209.2c.6-1.8.1-3.4-1-4.6%22/%3E%3Cpath%20d%3D%22M11.4%2011.6%206.6%2010.4c.9%201.9%202.6%203%204.9%203.1%22/%3E%3Cpath%20d%3D%22M20.6%2011.6l4.8-1.2c-.9%201.9-2.6%203-4.9%203.1%22/%3E%3Cpath%20d%3D%22M11.3%2011.2c.3-1.4%202.2-2.1%204.7-2.1s4.4.7%204.7%202.1l-1.1%208.2c-.5%203.6-1.9%206.4-3.6%206.4s-3.1-2.8-3.6-6.4z%22/%3E%3Ccircle%20cx%3D%2213.9%22%20cy%3D%2214.8%22%20r%3D%22.7%22%20fill%3D%22%239a7b45%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2218.1%22%20cy%3D%2214.8%22%20r%3D%22.7%22%20fill%3D%22%239a7b45%22%20stroke%3D%22none%22/%3E%3Cpath%20d%3D%22M15%2024.3h2%22/%3E%3C/svg%3E">
+<script src="config.js?v=4"></script>
+<script src="common.js?v=46"></script>
+<script src="streak.js?v=5"></script>
+<script src="feedback.js?v=3"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="grammar.css?v=16">
+<script src="sound.js?v=1"></script>
+<script src="badge.js?v=3"></script>
+<script src="tiles.js?v=8"></script>
+<script src="pos-data.js?v=1"></script>
+<script src="grammar.js?v=39"></script>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== Leçon 11：現在分詞、ジェロンディフ、条件法現在、条件法過去、過去分詞の形容詞的用法、過去未来（テキスト p.66-71） ===== */
+window.LESSON={no:11,title:"分詞・条件法",sub:"participe présent・gérondif・conditionnel",
+  lead:"現在分詞とジェロンディフ、条件法現在・条件法過去を練習します。過去分詞で名詞を修飾する言い方と、条件法の「過去未来」の用法もあつかいます。",
+  sections:[
+  {k:"pp",t:"現在分詞",d:"作り方、名詞を修飾する、原因などを表す（Grammaire 1）",c:"#7fa7c9",ci:"#5c86aa",cw:"#edf3f8",
+   memo:`<p>作り方：直説法現在 <b>nous</b> の活用形から <b>-ons</b> をとって <b>-ant</b> をつける。</p>
+<p><span class="fr">marcher → nous march<s>ons</s> → <b>marchant</b>　finir → nous finiss<s>ons</s> → <b>finissant</b>　prendre → nous pren<s>ons</s> → <b>prenant</b></span></p>
+<p>つづりに注意：<span class="fr">manger → mangeant　commencer → commençant</span></p>
+<p>例外は3つ：<span class="fr">être → <b>étant</b>　avoir → <b>ayant</b>　savoir → <b>sachant</b></span></p>
+<p>① <b>名詞のあとに置いて、名詞を修飾する</b>（～している…）。名詞の性・数で<b>形は変わらない</b>。<br><span class="fr">une étudiante <b>parlant</b> japonais</span>（＝ qui parle japonais）</p>
+<p>② <b>主語と同格に置いて、原因・同時性・条件などを表す</b>。おもに書きことば。<br><span class="fr"><b>Étant</b> malade, il reste au lit.</span>（病気なので）</p>
+<p>複合形（<span class="fr">ayant / étant</span>＋過去分詞）は、主節より前に終わったことを表す：<span class="fr"><b>Ayant fini</b> son travail, elle est sortie.</span></p>`},
+  {k:"ger",t:"ジェロンディフ",d:"en＋現在分詞：～しながら・～すれば（Grammaire 2）",c:"#8db79b",ci:"#6c9a7f",cw:"#eef5f0",
+   memo:`<p>作り方：<b>en＋現在分詞</b>。現在分詞より話しことば的。意味のうえの主語は、主節の主語と同じ。</p>
+<p>① <b>同時性</b>（～しながら）：<span class="fr">Il travaille <b>en écoutant</b> de la musique.</span></p>
+<p>② <b>手段</b>（～することで）：<span class="fr">On apprend une langue <b>en parlant</b>.</span></p>
+<p>③ <b>時</b>（～したとき）：<span class="fr">J'ai vu Léa <b>en sortant</b> de la gare.</span></p>
+<p>④ <b>条件</b>（～すれば）：<span class="fr"><b>En prenant</b> ce bus, tu arriveras à l'heure.</span></p>
+<p>代名動詞は、再帰代名詞を主語に合わせる：<span class="fr">en <b>me</b> promenant, en <b>se</b> promenant</span></p>
+<p><b>tout</b> en ～ は、対立・譲歩（～なのに、～しながらも）：<span class="fr"><b>Tout en sachant</b> la vérité, il n'a rien dit.</span></p>`},
+  {k:"cp",t:"条件法現在の活用",d:"単純未来の語幹＋-ais, -ais, -ait, -ions, -iez, -aient（Grammaire 3）",c:"#cf8aa0",ci:"#b16880",cw:"#faeef2",
+   memo:`<p>作り方：<b>単純未来と同じ語幹</b>＋<b>半過去と同じ語尾</b> <span class="fr">-ais, -ais, -ait, -ions, -iez, -aient</span></p>
+<table><tr><td class="fr">j'aimerais</td><td class="fr">nous aimerions</td></tr><tr><td class="fr">tu aimerais</td><td class="fr">vous aimeriez</td></tr><tr><td class="fr">il / elle aimerait</td><td class="fr">ils / elles aimeraient</td></tr></table>
+<p>特別な語幹も単純未来と同じ：<span class="fr">avoir → j'aurais　être → je serais　aller → j'irais　faire → je ferais　venir → je viendrais　voir → je verrais　savoir → je saurais　pouvoir → je pourrais　vouloir → je voudrais　devoir → je devrais　falloir → il faudrait</span></p>
+<p>見分け方：<span class="fr">je parler<b>ai</b></span>（単純未来）／<span class="fr">je parl<b>ais</b></span>（半過去）／<span class="fr">je parler<b>ais</b></span>（条件法現在：r があって、語尾は半過去）</p>`},
+  {k:"si",t:"条件法現在の用法",d:"Si＋半過去, 条件法現在／ていねいな言い方・伝聞（Grammaire 3）",c:"#d6a96f",ci:"#b88a4f",cw:"#faf2e7",
+   memo:`<p>① <b>現在の事実に反する仮定</b>（もし～なら、…なのに）</p>
+<p><b>Si＋半過去, 条件法現在</b>：<span class="fr">Si j'<b>étais</b> libre, j'<b>irais</b> au cinéma.</span></p>
+<p>si のあとには条件法を置かない（× <span class="fr">si j'aurais</span>）。</p>
+<p>si を使わずに、仮定を表すこともある：<span class="fr"><b>À ta place</b>, je refuserais.　<b>Sans toi</b>, je ne pourrais rien faire.</span></p>
+<p>② <b>ていねいに言う・頼む・助言する</b>：<span class="fr">Je <b>voudrais</b> un café.　<b>Pourriez</b>-vous m'aider ?　Tu <b>devrais</b> te reposer.</span></p>
+<p>③ <b>伝聞・推測</b>（～らしい）：<span class="fr">Cet acteur <b>serait</b> malade.</span></p>
+<p>くらべる：実現しそうなことは <b>Si＋現在, 単純未来</b>（<span class="fr">S'il fait beau, je sortirai.</span>）</p>`},
+  {k:"cpa",t:"条件法過去",d:"助動詞の条件法現在＋過去分詞／Si＋大過去, 条件法過去（Grammaire 4）",c:"#9b8fc4",ci:"#7a6da6",cw:"#f1eff8",
+   memo:`<p>作り方：助動詞（avoir / être）の<b>条件法現在</b>＋過去分詞。avoir か être かの選び方と、過去分詞の一致は複合過去と同じ。</p>
+<table><tr><td class="fr">j'aurais marché</td><td class="fr">nous aurions marché</td></tr><tr><td class="fr">tu aurais marché</td><td class="fr">vous auriez marché</td></tr><tr><td class="fr">il aurait marché</td><td class="fr">ils auraient marché</td></tr></table>
+<table><tr><td class="fr">je serais allé(e)</td><td class="fr">nous serions allé(e)s</td></tr><tr><td class="fr">tu serais allé(e)</td><td class="fr">vous seriez allé(e)(s)</td></tr><tr><td class="fr">il serait allé / elle serait allée</td><td class="fr">ils seraient allés / elles seraient allées</td></tr></table>
+<p>① <b>過去の事実に反する仮定</b>（もし～だったら、…だったのに）</p>
+<p><b>Si＋大過去, 条件法過去</b>：<span class="fr">Si j'<b>avais eu</b> le temps, je <b>serais venu</b>.</span></p>
+<p>② <b>後悔・非難</b>：<span class="fr">J'<b>aurais dû</b> partir plus tôt.</span>（～すべきだった）　<span class="fr">Tu <b>aurais pu</b> m'appeler !</span>（～してくれてもよかったのに）</p>
+<p>③ <b>過去のことの伝聞・推測</b>：<span class="fr">La police <b>aurait arrêté</b> le voleur.</span>（逮捕したらしい）</p>`},
+  {k:"ppa",t:"過去分詞で名詞を修飾する",d:"～された…：名詞の性・数に一致（En plus… 1）",c:"#6fb0ad",ci:"#4c8e8b",cw:"#ebf5f4",
+   memo:`<p>過去分詞も、名詞のあとに置いて名詞を修飾できる。意味は<b>受け身・完了</b>（～された…）。</p>
+<p>現在分詞とちがって、<b>名詞の性・数に一致</b>する。</p>
+<p><span class="fr">une lettre <b>écrite</b> par Léa</span>（＝ qui est écrite / qui a été écrite）　<span class="fr">des livres <b>publiés</b> en France</span></p>
+<table><tr><td>現在分詞</td><td>～している（能動）・形は変わらない</td><td class="fr">une fille <b>parlant</b> français</td></tr>
+<tr><td>過去分詞</td><td>～された（受け身）・性数一致</td><td class="fr">une langue <b>parlée</b> au Canada</td></tr></table>`},
+  {k:"fp",t:"過去未来",d:"主節が過去のとき、que のあとの未来は条件法現在（En plus… 2）",c:"#c99b6a",ci:"#a57a48",cw:"#f9f1e8",
+   memo:`<p>主節の動詞が<b>過去</b>のとき、que に続く節の「そのあとのこと」は、単純未来ではなく<b>条件法現在</b>で表す（過去から見た未来）。</p>
+<table><tr><td class="fr">Je <b>crois</b> qu'il <b>réussira</b>.</td><td>合格すると思う。</td></tr>
+<tr><td class="fr">Je <b>croyais</b> qu'il <b>réussirait</b>.</td><td>合格すると思っていた。</td></tr></table>
+<p><span class="fr">Elle a dit qu'elle <b>viendrait</b>.</span>（来ると言った）　<span class="fr">Je ne savais pas qu'il <b>serait</b> là.</span>（いるとは知らなかった）</p>
+<p>この条件法は仮定ではなく、時制を合わせているだけ。</p>`}
+]};
+
+/* ---------- 現在分詞 ---------- */
+FROM(11,0);
+C("pp","finir の現在分詞 → ___","finissant",["finissant","finant","finissent"],"nous finissons → finiss- ＋ -ant。",{cw:false});
+C("pp","prendre の現在分詞 → ___","prenant",["prenant","prendant","prennant"],"nous prenons → pren- ＋ -ant。");
+C("pp","être の現在分詞 → ___","étant",["étant","soyant","êtant"],"être は例外：étant。");
+C("pp","avoir の現在分詞 → ___","ayant",["ayant","avant","aiant"],"avoir は例外：ayant。");
+C("pp","savoir の現在分詞 → ___","sachant",["sachant","savant","sachent"],"savoir は例外：sachant。");
+C("pp","faire の現在分詞 → ___","faisant",["faisant","fesant","faitant"],"nous faisons → fais- ＋ -ant。");
+C("pp","manger の現在分詞 → ___","mangeant",["mangeant","mangant","mangent"],"nous mangeons → mange- ＋ -ant。e を残す。");
+C("pp","commencer の現在分詞 → ___","commençant",["commençant","commencant","commencent"],"nous commençons → commenç- ＋ -ant。ç を残す。");
+C("pp","voir の現在分詞 → ___","voyant",["voyant","voiant","vuant"],"nous voyons → voy- ＋ -ant。");
+C("pp","lire の現在分詞 → ___","lisant",["lisant","lirant","lient"],"nous lisons → lis- ＋ -ant。");
+C("pp","Je cherche un étudiant ___ bien japonais.（parler）","parlant",["parlant","parle","parlé"],"名詞（un étudiant）をうしろから修飾する現在分詞。qui parle と同じ意味。",{ja:"日本語を上手に話す学生をさがしています。"});
+C("pp","Léa a une chambre ___ sur le jardin.（donner）","donnant",["donnant","donnée","donne"],"donner sur ～「～に面している」。現在分詞は、女性名詞のあとでも形が変わらない。",{ja:"レアの部屋は庭に面している。"});
+C("pp","Les étudiantes ___ à Nara viennent à pied.（habiter）","habitant",["habitant","habitantes","habitants"],"現在分詞は性・数で変化しない。",{ja:"奈良に住んでいる学生たちは歩いて来る。"});
+C("pp","___ très fatigué, Hugo est rentré tôt.（être）","Étant",["Étant","Été","Est"],"原因を表す現在分詞。être → étant。",{ja:"とても疲れていたので、ユゴーは早く帰った。"});
+C("pp","___ beaucoup de travail, elle ne sort pas ce soir.（avoir）","Ayant",["Ayant","Avoir","Eu"],"原因を表す現在分詞。avoir → ayant。",{ja:"仕事がたくさんあるので、彼女は今晩出かけない。"});
+C("pp","N'___ pas d'argent, il est resté à la maison.（avoir）","ayant",["ayant","avant","a"],"否定は ne ＋現在分詞＋ pas：n'ayant pas。",{ja:"お金がなかったので、彼は家にいた。"});
+C("pp","___ fini ses devoirs, Yui est sortie.","Ayant",["Ayant","Étant","Avoir"],"複合形（～し終えて）。finir の助動詞は avoir → ayant fini。",{ja:"宿題を終えて、ゆいは出かけた。"});
+C("pp","___ arrivée en retard, Léa n'a pas vu le début du film.","Étant",["Étant","Ayant","Être"],"複合形。arriver の助動詞は être → étant arrivée。",{ja:"遅れて着いたので、レアは映画のはじめを見なかった。"});
+T("pp","下線にあたる部分（qui ～）を現在分詞に","C'est un train qui va à Lyon.",["C'est un train allant à Lyon."],"qui va → allant（nous allons → all- ＋ -ant）。",{extra:["va","allé"],ch:["à Lyon"]});
+T("pp","qui ～ を現在分詞に","Je connais une fille qui parle trois langues.",["Je connais une fille parlant trois langues."],"qui parle → parlant。une fille のあとでも形は変わらない。",{extra:["parle","parlée"],ch:["trois langues"]});
+T("pp","comme ～ を現在分詞に","Comme il est malade, il reste au lit.",["Étant malade, il reste au lit."],"原因を表す現在分詞。主語は主節と同じ（il）。",{extra:["est","été"],ch:["au lit"]});
+B("pp","京都へ行く乗客は、ここで乗りかえる。","Les voyageurs allant à Kyoto changent de train ici.",["vont","allés"],"allant à Kyoto が les voyageurs を修飾する。",{ch:["Les voyageurs","à Kyoto","de train"]});
+B("pp","お金がなかったので、彼は何も買わなかった。","N'ayant pas d'argent, il n'a rien acheté.",["étant","avoir"],"n'ayant pas ～：原因を表す現在分詞の否定。",{ch:["d'argent"]});
+
+/* ---------- ジェロンディフ ---------- */
+C("ger","Ma sœur travaille ___ de la musique.（écouter）","en écoutant",["en écoutant","en écouter","à écoutant"],"ジェロンディフ＝ en ＋現在分詞。同時にしていること。",{ja:"姉は音楽を聞きながら勉強する。"});
+C("ger","Hugo est tombé ___ l'escalier.（descendre）","en descendant",["en descendant","en descendu","descendre"],"nous descendons → descendant。「～しているときに」。",{ja:"ユゴーは階段をおりるときに転んだ。"});
+C("ger","On apprend le français ___ des films.（regarder）","en regardant",["en regardant","en regarder","regardé"],"手段（～することで）を表すジェロンディフ。",{ja:"映画を見ることでフランス語が身につく。"});
+C("ger","___ ce bus, tu arriveras à l'heure.（prendre）","En prenant",["En prenant","En prendant","Prendre"],"条件（～すれば）を表すジェロンディフ。prendre → prenant。",{ja:"このバスに乗れば、時間どおりに着くよ。"});
+C("ger","Ne parle pas ___ !（manger）","en mangeant",["en mangeant","en mangant","à manger"],"manger → mangeant（e を残す）。",{ja:"食べながら話さないで！"});
+C("ger","Elle s'est fait mal ___ la cuisine.（faire）","en faisant",["en faisant","en fait","à faire"],"faire → faisant。",{ja:"彼女は料理をしていてけがをした。"});
+C("ger","Il lit le journal ___ son café.（boire）","en buvant",["en buvant","en boivant","en bu"],"nous buvons → buvant。",{ja:"彼はコーヒーを飲みながら新聞を読む。"});
+C("ger","J'ai rencontré Léa ___ du cinéma.（sortir）","en sortant",["en sortant","en sorti","sortie"],"「映画館を出たときに」。ジェロンディフの主語は主節の主語（je）。",{ja:"映画館を出たところでレアに会った。"});
+C("ger","Yui réfléchit ___ dans le parc.（se promener）","en se promenant",["en se promenant","en promenant se","se en promenant"],"代名動詞は en ＋再帰代名詞＋現在分詞。",{ja:"ゆいは公園を散歩しながら考える。"});
+C("ger","Vous trouverez la gare ___ à droite.（tourner）","en tournant",["en tournant","en tourné","tournez"],"条件・手段：右に曲がれば。",{ja:"右に曲がれば、駅が見つかります。"});
+C("ger","___ en sachant qu'il pleuvait, il est sorti sans parapluie.","Tout",["Tout","Très","Trop"],"tout en ～ は対立・譲歩（～と知りながら）。",{ja:"雨だと知っていながら、彼は傘を持たずに出かけた。"});
+T("ger","quand ～ をジェロンディフに","Il chante quand il travaille.",["Il chante en travaillant."],"同時にしていること → en travaillant。",{extra:["travaille","travaillé"]});
+T("ger","si ～ をジェロンディフに","Si tu cherches bien, tu trouveras tes clés.",["En cherchant bien, tu trouveras tes clés."],"条件（～すれば）→ en cherchant。",{extra:["cherches","si"],ch:["tes clés"]});
+T("ger","quand ～ をジェロンディフに","Elle a souri quand elle m'a vu.",["Elle a souri en me voyant."],"voir → voyant。目的語の代名詞 me は現在分詞の前。",{extra:["vu","m'a"]});
+T("ger","quand ～ をジェロンディフに","Quand je suis sorti de la gare, j'ai vu Hugo.",["En sortant de la gare, j'ai vu Hugo.","J'ai vu Hugo en sortant de la gare."],"sortir → sortant。主語は主節と同じ je。",{extra:["sorti","suis"],ch:["de la gare"]});
+B("ger","歩きながら電話しないで。","Ne téléphone pas en marchant.",["marche","à"],"en marchant「歩きながら」。");
+B("ger","彼は音楽を聞きながら勉強する。","Il étudie en écoutant de la musique.",["écoute","écouté"],"en écoutant「聞きながら」。",{ch:["de la musique"]});
+B("ger","走れば、電車に間に合うよ。","En courant, tu auras ton train.",["cours","couru"],"courir → courant。条件を表すジェロンディフ。",{ch:["ton train"]});
+
+/* ---------- 条件法現在の活用 ---------- */
+C("cp","aimer（条件法現在）：j'___","aimerais",["aimerais","aimerai","aimais"],"語幹は単純未来と同じ（aimer-）、語尾は半過去と同じ（-ais）。");
+C("cp","finir（条件法現在）：nous ___","finirions",["finirions","finirons","finissions"],"finir- ＋ -ions。finirons は単純未来、finissions は半過去。");
+C("cp","être（条件法現在）：tu ___","serais",["serais","seras","étais"],"語幹 ser- ＋ -ais。");
+C("cp","avoir（条件法現在）：ils ___","auraient",["auraient","auront","avaient"],"語幹 aur- ＋ -aient。");
+C("cp","aller（条件法現在）：elle ___","irait",["irait","ira","allait"],"語幹 ir- ＋ -ait。");
+C("cp","faire（条件法現在）：vous ___","feriez",["feriez","ferez","faisiez"],"語幹 fer- ＋ -iez。");
+C("cp","pouvoir（条件法現在）：je ___","pourrais",["pourrais","pourrai","pouvais"],"語幹 pourr- ＋ -ais。");
+C("cp","vouloir（条件法現在）：nous ___","voudrions",["voudrions","voudrons","voulions"],"語幹 voudr- ＋ -ions。");
+C("cp","venir（条件法現在）：tu ___","viendrais",["viendrais","viendras","venais"],"語幹 viendr- ＋ -ais。");
+C("cp","devoir（条件法現在）：il ___","devrait",["devrait","devra","devait"],"語幹 devr- ＋ -ait。");
+C("cp","voir（条件法現在）：elles ___","verraient",["verraient","verront","voyaient"],"語幹 verr- ＋ -aient。");
+C("cp","savoir（条件法現在）：je ___","saurais",["saurais","saurai","savais"],"語幹 saur- ＋ -ais。");
+C("cp","prendre（条件法現在）：vous ___","prendriez",["prendriez","prendrez","preniez"],"語幹 prendr- ＋ -iez。");
+C("cp","acheter（条件法現在）：j'___","achèterais",["achèterais","acheterais","achetais"],"単純未来と同じく è になる：j'achèterais。");
+C("cp","falloir（条件法現在）：il ___","faudrait",["faudrait","faudra","fallait"],"語幹 faudr- ＋ -ait。「～しなければならないだろう」。");
+
+/* ---------- 条件法現在の用法 ---------- */
+C("si","Si j'avais le temps, je ___ avec toi.（venir）","viendrais",["viendrais","viendrai","venais"],"Si ＋半過去, 条件法現在：現在の事実に反する仮定。",{ja:"時間があれば、きみと行くのに。"});
+C("si","Si j'___ riche, j'achèterais une maison à Nara.（être）","étais",["étais","serais","suis"],"si のあとは半過去。条件法は置かない。",{ja:"お金持ちなら、奈良に家を買うのに。"});
+C("si","S'il ___ beau, nous irions à la mer.（faire）","faisait",["faisait","ferait","fait"],"si のあとは半過去：s'il faisait beau。",{ja:"天気がよければ、海に行くのに。"});
+C("si","Si tu habitais à Lyon, tu ___ Léa tous les jours.（voir）","verrais",["verrais","verras","voyais"],"帰結は条件法現在：tu verrais。",{ja:"リヨンに住んでいたら、毎日レアに会えるのに。"});
+C("si","Si nous avions une voiture, nous ___ partir ce soir.（pouvoir）","pourrions",["pourrions","pourrons","pouvions"],"帰結は条件法現在：nous pourrions。",{ja:"車があれば、今晩出発できるのに。"});
+C("si","Si elle ___ plus, elle réussirait.（travailler）","travaillait",["travaillait","travaillerait","travaille"],"si のあとは半過去。",{ja:"彼女はもっと勉強すれば、うまくいくのに。"});
+C("si","Si vous ___ à ma place, que feriez-vous ?（être）","étiez",["étiez","seriez","êtes"],"si のあとは半過去：si vous étiez。",{ja:"あなたが私の立場なら、どうしますか？"});
+C("si","À ta place, je ne ___ pas ça.（faire）","ferais",["ferais","ferai","faisais"],"à ta place（きみの立場なら）が仮定を表す → 条件法現在。",{ja:"私がきみなら、そんなことはしない。"});
+C("si","Sans toi, je ne ___ rien faire.（pouvoir）","pourrais",["pourrais","pourrai","pouvais"],"sans toi（きみがいなければ）が仮定を表す → 条件法現在。",{ja:"きみがいなければ、何もできないよ。"});
+C("si","Je ___ un café, s'il vous plaît.（vouloir）","voudrais",["voudrais","voudrai","voulais"],"ていねいに希望を伝える je voudrais。",{ja:"コーヒーをお願いします。"});
+C("si","___-vous m'aider, s'il vous plaît ?（pouvoir）","Pourriez",["Pourriez","Pourrez","Pouviez"],"ていねいな依頼：Pourriez-vous ～ ?",{ja:"手伝っていただけますか？"});
+C("si","J'___ parler à Madame Martin.（aimer）","aimerais",["aimerais","aimerai","aimais"],"j'aimerais ＋不定詞「～したいのですが」。",{ja:"マルタン先生とお話ししたいのですが。"});
+C("si","Tu ___ te reposer un peu.（devoir）","devrais",["devrais","devras","devais"],"tu devrais ～「～したほうがいいよ」（助言）。",{ja:"少し休んだほうがいいよ。"});
+C("si","D'après le journal, le ministre ___ malade.（être）","serait",["serait","sera","était"],"伝聞・推測（～らしい）を表す条件法。",{ja:"新聞によると、大臣は病気らしい。"});
+T("si","条件法現在を使った文に（例：S'il fait beau, je sortirai. → S'il faisait beau, je sortirais.）","Si j'ai de l'argent, j'achèterai ce vélo.",["Si j'avais de l'argent, j'achèterais ce vélo."],"Si ＋半過去（avais）, 条件法現在（achèterais）。",{extra:["ai","achèterai"],ch:["de l'argent","ce vélo"]});
+T("si","条件法現在を使った文に","Si tu viens, nous serons contents.",["Si tu venais, nous serions contents."],"Si ＋半過去（venais）, 条件法現在（serions）。",{extra:["viens","serons"]});
+T("si","条件法現在を使った文に","S'il pleut, je resterai à la maison.",["S'il pleuvait, je resterais à la maison."],"Si ＋半過去（pleuvait）, 条件法現在（resterais）。",{extra:["pleut","resterai"],ch:["à la maison"]});
+T("si","ていねいな言い方に","Je veux un thé.",["Je voudrais un thé."],"je veux → je voudrais。",{extra:["veux","voudrai"]});
+T("si","ていねいな言い方に","Pouvez-vous fermer la porte ?",["Pourriez-vous fermer la porte ?"],"pouvez-vous → pourriez-vous。",{extra:["pouvez","pourrez"],ch:["la porte"]});
+B("si","ひまなら、きみと映画に行くのに。","Si j'étais libre, j'irais au cinéma avec toi.",["serais","irai"],"Si ＋半過去, 条件法現在。",{ch:["au cinéma","avec toi"]});
+B("si","私があなたの立場なら、断るでしょう。","À votre place, je refuserais.",["refuserai","refusais"],"à votre place が仮定を表す。",{ch:["À votre place"]});
+B("si","質問をしたいのですが。","Je voudrais poser une question.",["voudrai","veux"],"je voudrais ＋不定詞。",{ch:["une question"]});
+B("si","もっと時間があれば、フランス語を勉強するのに。","Si j'avais plus de temps, j'étudierais le français.",["aurais","étudierai"],"Si ＋半過去（avais）, 条件法現在（étudierais）。",{ch:["plus de temps","le français"]});
+
+/* ---------- 条件法過去 ---------- */
+C("cpa","manger（条件法過去）：j'___ mangé","aurais",["aurais","aurai","avais"],"助動詞 avoir の条件法現在＋過去分詞。");
+C("cpa","aller（条件法過去）：elle ___ allée","serait",["serait","aurait","sera"],"aller の助動詞は être：elle serait allée。");
+C("cpa","partir（条件法過去）：nous ___ partis","serions",["serions","aurions","serons"],"partir の助動詞は être：nous serions partis。");
+C("cpa","finir（条件法過去）：ils ___ fini","auraient",["auraient","seraient","auront"],"finir の助動詞は avoir：ils auraient fini。");
+C("cpa","se lever（条件法過去）：je me ___ levé","serais",["serais","aurais","suis"],"代名動詞の助動詞は être：je me serais levé。");
+C("cpa","Si j'avais eu le temps, je ___ venu.","serais",["serais","aurais","serai"],"Si ＋大過去, 条件法過去。venir の助動詞は être。",{ja:"時間があったら、行ったのに。"});
+C("cpa","Si tu m'avais appelé, je t'___ aidé.","aurais",["aurais","aurai","avais"],"Si ＋大過去, 条件法過去：je t'aurais aidé。",{ja:"電話してくれていたら、手伝ったのに。"});
+C("cpa","Si j'___ su, je ne serais pas venu.","avais",["avais","aurais","ai"],"si のあとは大過去：si j'avais su。条件法は置かない。",{ja:"知っていたら、来なかったのに。"});
+C("cpa","S'il avait fait beau, nous ___ allés à la mer.","serions",["serions","aurions","étions"],"帰結は条件法過去：nous serions allés。",{ja:"天気がよかったら、海に行ったのに。"});
+C("cpa","Si elle ___ partie plus tôt, elle aurait eu son train.","était",["était","serait","avait"],"si のあとは大過去。partir の助動詞は être：elle était partie。",{ja:"もっと早く出ていたら、彼女は電車に間に合ったのに。"});
+C("cpa","J'___ dû te le dire plus tôt.","aurais",["aurais","avais","aurai"],"j'aurais dû ＋不定詞「～すべきだった」（後悔）。",{ja:"もっと早くきみに言うべきだった。"});
+C("cpa","Tu ___ pu me téléphoner !","aurais",["aurais","auras","as"],"tu aurais pu ＋不定詞「～してくれてもよかったのに」（非難）。",{ja:"電話してくれてもよかったのに！"});
+C("cpa","Nous ___ voulu rester plus longtemps.","aurions",["aurions","aurons","avions"],"nous aurions voulu ＋不定詞「～したかったのに」。",{ja:"もっと長くいたかったのに。"});
+C("cpa","Sans ton aide, je n'___ pas réussi.","aurais",["aurais","aurai","ai"],"sans ton aide（きみの助けがなかったら）が仮定を表す → 条件法過去。",{ja:"きみの助けがなかったら、うまくいかなかった。"});
+C("cpa","D'après la radio, il y ___ eu un accident.","aurait",["aurait","aura","avait"],"過去のことの伝聞（～があったらしい）。",{ja:"ラジオによると、事故があったらしい。"});
+T("cpa","下線の動詞（dois）を条件法過去に","Je dois partir plus tôt.",["J'aurais dû partir plus tôt."],"devoir の条件法過去：j'aurais dû「～すべきだった」。",{extra:["dois","aurai"],ch:["plus tôt"]});
+T("cpa","動詞（peux）を条件法過去に","Tu peux m'écrire.",["Tu aurais pu m'écrire."],"pouvoir の条件法過去：tu aurais pu「～できたのに」。",{extra:["peux","auras"]});
+T("cpa","動詞（veut）を条件法過去に","Elle veut devenir médecin.",["Elle aurait voulu devenir médecin."],"vouloir の条件法過去：elle aurait voulu「～したかったのに」。",{extra:["veut","serait"]});
+T("cpa","動詞（venons）を条件法過去に","Nous venons avec plaisir.",["Nous serions venus avec plaisir.","Nous serions venues avec plaisir."],"venir の助動詞は être：nous serions venu(e)s。",{extra:["aurions","venons"],ch:["avec plaisir"]});
+B("cpa","彼に本当のことを言うべきだったなあ。","J'aurais dû lui dire la vérité.",["devais","aurai"],"j'aurais dû ＋不定詞。lui は不定詞 dire の前。",{ch:["la vérité"]});
+B("cpa","知っていたら、きみに言ったのに。","Si j'avais su, je te l'aurais dit.",["savais","dirais"],"Si ＋大過去（avais su）, 条件法過去（aurais dit）。");
+B("cpa","もっとお金があったら、あの家を買えたのに。","Si j'avais été plus riche, j'aurais pu acheter cette maison.",["étais","aurai"],"Si ＋大過去（avais été）, 条件法過去（aurais pu）。",{ch:["plus riche","cette maison"]});
+
+/* ---------- 過去分詞で名詞を修飾する ---------- */
+C("ppa","C'est une lettre ___ par Léa.（écrire）","écrite",["écrite","écrit","écrivant"],"「レアによって書かれた手紙」。過去分詞は une lettre（女性・単数）に一致。",{ja:"これはレアが書いた手紙だ。"});
+C("ppa","Voici des livres ___ en France.（publier）","publiés",["publiés","publié","publiant"],"des livres（男性・複数）に一致：publiés。",{ja:"これはフランスで出版された本です。"});
+C("ppa","J'aime les gâteaux ___ par ma mère.（faire）","faits",["faits","fait","faisant"],"les gâteaux（男性・複数）に一致：faits。",{ja:"母の作ったケーキが好きだ。"});
+C("ppa","C'est une maison ___ en 1900.（construire）","construite",["construite","construit","construisant"],"une maison（女性・単数）に一致：construite。",{ja:"これは1900年に建てられた家だ。"});
+C("ppa","Regarde les photos ___ à Nara.（prendre）","prises",["prises","pris","prenant"],"les photos（女性・複数）に一致：prises。",{ja:"奈良で撮った写真を見て。"});
+C("ppa","Il y a une fenêtre ___.（ouvrir）","ouverte",["ouverte","ouvert","ouvrant"],"une fenêtre（女性・単数）に一致：ouverte。",{ja:"開いている窓がある。"});
+C("ppa","C'est une chanson ___ de tout le monde.（connaître）","connue",["connue","connu","connaissant"],"「みんなに知られている歌」。une chanson に一致：connue。",{ja:"これはみんなが知っている歌だ。"});
+C("ppa","Les langues ___ au Canada sont l'anglais et le français.（parler）","parlées",["parlées","parlant","parlé"],"「話されている言語」は受け身 → 過去分詞。les langues（女性・複数）に一致。",{ja:"カナダで話されている言語は英語とフランス語だ。"});
+C("ppa","Je cherche une personne ___ l'anglais.（parler）","parlant",["parlant","parlée","parlé"],"「英語を話す人」は能動 → 現在分詞。形は変わらない。",{ja:"英語を話す人をさがしています。"});
+C("ppa","Les étudiants ___ à Nara sont nombreux.（habiter）","habitant",["habitant","habités","habitants"],"「住んでいる」は能動 → 現在分詞。複数でも s はつかない。",{ja:"奈良に住んでいる学生は多い。"});
+T("ppa","qui ～ を過去分詞に","Voici un roman qui est écrit en français.",["Voici un roman écrit en français."],"qui est をとって、過去分詞だけを残す。",{extra:["écrivant","écrite"],ch:["en français"]});
+T("ppa","qui ～ を過去分詞に","Ce sont des fleurs qui sont vendues au marché.",["Ce sont des fleurs vendues au marché."],"des fleurs（女性・複数）に一致したまま：vendues。",{extra:["vendant","vendu"],ch:["au marché"]});
+T("ppa","qui ～ を現在分詞に","Je vois des enfants qui jouent dans le parc.",["Je vois des enfants jouant dans le parc."],"「遊んでいる」は能動 → 現在分詞 jouant。",{extra:["joués","jouent"],ch:["dans le parc"]});
+B("ppa","これはみんなに愛されている映画だ。","C'est un film aimé de tout le monde.",["aimant","aimée"],"un film（男性・単数）に一致：aimé。",{ch:["tout le monde"]});
+B("ppa","これは母が作ったケーキです。","C'est un gâteau fait par ma mère.",["faisant","faite"],"un gâteau（男性・単数）に一致：fait。",{ch:["ma mère"]});
+
+/* ---------- 過去未来 ---------- */
+C("fp","Je croyais qu'il ___ à l'heure.（arriver）","arriverait",["arriverait","arrivera","arrive"],"主節が過去（croyais）→ que のあとの未来は条件法現在。",{ja:"彼は時間どおりに着くと思っていた。"});
+C("fp","Elle a dit qu'elle ___ demain.（venir）","viendrait",["viendrait","viendra","vient"],"主節が過去（a dit）→ 条件法現在。",{ja:"彼女は明日来ると言った。"});
+C("fp","Je ne savais pas que tu ___ là.（être）","serais",["serais","seras","es"],"主節が過去（savais）→ 条件法現在。",{ja:"きみがいるとは知らなかった。"});
+C("fp","Hugo pensait qu'il ___ beau.（faire）","ferait",["ferait","fera","fait"],"主節が過去（pensait）→ 条件法現在。",{ja:"ユゴーは天気がよくなると思っていた。"});
+C("fp","Ils ont promis qu'ils ___ avant midi.（rentrer）","rentreraient",["rentreraient","rentreront","rentrent"],"主節が過去（ont promis）→ 条件法現在。",{ja:"彼らは正午までに帰ると約束した。"});
+C("fp","Je savais que vous ___.（réussir）","réussiriez",["réussiriez","réussirez","réussissez"],"主節が過去（savais）→ 条件法現在。",{ja:"あなたがうまくいくとわかっていました。"});
+C("fp","La météo a annoncé qu'il ___.（neiger）","neigerait",["neigerait","neigera","neige"],"主節が過去（a annoncé）→ 条件法現在。",{ja:"天気予報は雪が降ると伝えた。"});
+C("fp","Léa m'a écrit qu'elle ___ à Nara en avril.（aller）","irait",["irait","ira","va"],"主節が過去（a écrit）→ 条件法現在。",{ja:"レアは4月に奈良へ行くと書いてきた。"});
+C("fp","Je crois qu'il ___ demain.（venir）","viendra",["viendra","viendrait","venait"],"主節が現在（crois）なら、単純未来のまま。",{ja:"彼は明日来ると思う。"});
+C("fp","Elle dit qu'elle ___ en retard.（être）","sera",["sera","serait","était"],"主節が現在（dit）なら、単純未来のまま。",{ja:"彼女は遅れると言っている。"});
+T("fp","主節の動詞を半過去にして、全体を書きかえ","Je crois qu'il réussira.",["Je croyais qu'il réussirait."],"crois → croyais。réussira → réussirait（過去未来）。",{extra:["réussira","crois"]});
+T("fp","主節の動詞を複合過去にして、全体を書きかえ","Elle dit qu'elle reviendra jeudi.",["Elle a dit qu'elle reviendrait jeudi."],"dit → a dit。reviendra → reviendrait（過去未来）。",{extra:["reviendra","disait"]});
+T("fp","主節の動詞を半過去にして、全体を書きかえ","Je sais que tu viendras.",["Je savais que tu viendrais."],"sais → savais。viendras → viendrais（過去未来）。",{extra:["viendras","sais"]});
+B("fp","彼女が来るとは知らなかった。","Je ne savais pas qu'elle viendrait.",["viendra","vient"],"主節が過去 → 条件法現在（過去未来）。");
+B("fp","いつかまた彼に会えると思っていた。","Je pensais que je le reverrais un jour.",["reverrai","revois"],"revoir の条件法現在：je reverrais。",{ch:["un jour"]});
+</script>
+</body>
+</html>

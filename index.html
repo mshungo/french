@@ -240,7 +240,7 @@ a.tdy-sub:hover{text-decoration:underline;}
   }
   /* 今日の1回：文法（Leçon 1〜10）と「いろいろな動詞」から、いま進めている課で10問（復習の日が来た問題を先に出す）。
      何日か空いたあとは「おかえり」。前に正解できた問題を5問だけ。 */
-  var GRAM_MAX=10;   // 文法の課の数（課を足したら、ここも増やす）
+  var GRAM_MAX=11;   // 文法の課の数（課を足したら、ここも増やす）
   var TDY_IC={go:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
     done:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     back:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/></svg>'};
@@ -300,7 +300,7 @@ a.tdy-sub:hover{text-decoration:underline;}
       $("stTalk").innerHTML=t.tries+"回"+bTag(bN(t));}else{$("stTalk").innerHTML="";}
     // 文法練習（Leçon 1〜10）
     var gT=0,clr=0,gt=0,gb=0,gA=0,gC=0;
-    for(var n=1;n<=10;n++){var g=J("gramQuiz_L"+n+"_v1_"+who);addTot(g);gb+=bN(g);if(g&&g.tries){gT+=g.tries;gt+=g.timeMs||0;gA+=g.answered||0;gC+=g.correct||0;if(g.answered>=300)clr++;}}
+    for(var n=1;n<=GRAM_MAX;n++){var g=J("gramQuiz_L"+n+"_v1_"+who);addTot(g);gb+=bN(g);if(g&&g.tries){gT+=g.tries;gt+=g.timeMs||0;gA+=g.answered||0;gC+=g.correct||0;if(g.answered>=300)clr++;}}
     /* いろいろな動詞（動詞活用ページ）。サーバーには文法練習として記録されるので、合計の比べ合わせに含める */
     /* 小テスト練習も、サーバーには文法練習として記録される */
     var qz=J("quizTest_v1_"+who)||{};addTot(qz);
@@ -497,7 +497,7 @@ a.tdy-sub:hover{text-decoration:underline;}
     var b=this;if(b.classList.contains("rolling"))return;
     var c=[];["être","aller","avoir","faire","mix"].forEach(function(v){c.push("conjugation.html#play:"+encodeURIComponent(v));});
     ["er","ea","ir","v4","v5","v6","v7","v8","v9","v10","pc","imp","pq","fs","fa","mix"].forEach(function(k){c.push("verbs.html#"+k);});
-    for(var n=1;n<=10;n++)c.push("grammar-l"+n+".html#mix");
+    for(var n=1;n<=11;n++)c.push("grammar-l"+n+".html#mix");
     c.push("vocab.html#today");
     try{if(vocabDue(JSON.parse(localStorage.getItem("vocabQuiz_v1_"+((Q.user()||{}).id||"guest")))))c.push("vocab.html#today","vocab.html#today");}catch(e){}   /* 単語の復習がたまっている日は、出やすく */
     var to=c[Math.floor(Math.random()*c.length)];
