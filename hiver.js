@@ -125,19 +125,17 @@ function open(n){cur.k=n;var r=cur.r,z=part(),left=z.id.filter(function(i){retur
   if(window.NLStudy)NLStudy.take();r.st=1;r.tp[n]=r.tp[n]||0;save();
   if(!left.length)finish();else show(left.indexOf(r.i)>=0?r.i:left[0]);}
 
-/* ---- 開始画面：区切りごとのスタートと、本番でののぞみ方 ---- */
+/* ---- 開始画面：区切りごとのスタートと、実際の試験の案内 ---- */
 function intro(){var d=cur.d,j=d.lv!=="3級",r=cur.r,first=true;clk.on=false;cur.k=null;
-  var tips=["<b>満点はいりません。</b>6割"+(j?"ほど":"")+"で合格です。わからない問題で止まらず、先へ進みましょう。",
-      "<b>時間の配分を決めておきます。</b>"+(j?"大問1〜4に30分、長文と会話文（5〜7）に35分":"大問1〜7に30分、長文と会話文（8・9）に20分")+"、見直しに10分が目安です。",
-      "<b>空欄は残しません。</b>迷ったら、ありえないものを消して、1つに決めます。",
-      "<b>聞き取りは、先に"+(j?"設問":"選択肢")+"を読みます。</b>音声が流れる前に、何を聞かれるのかをつかんでおきましょう。"];
+  var tips=["6割"+(j?"ほど":"")+"取れれば合格なので、満点を目指す必要はありません。わからない問題があったら、あまり悩まずに次へ進みましょう。"+(j?"大問1〜4を30分、長文と会話文（大問5〜7）を35分":"大問1〜7を30分、長文と会話文（大問8・9）を20分")+"くらいで解くと、見直しの時間が10分取れます。",
+      "迷ったときも、とりあえずどれかを選んで、空欄を残さないようにしてください。聞き取りは、音声が流れる前に"+(j?"設問":"選択肢")+"を読んでおくと、かなり聞きやすくなります。"];
   app.innerHTML='<main class="hv hv-in"><div class="hv-top"><button type="button" class="hv-x" aria-label="目次へ">×</button></div><h1>'+title(d)+'</h1>'+
     '<div class="pts">'+parts().map(function(z){var dn=r.dn[z.n],on=!dn&&z.id.some(function(i){return r.g[i]||(r.m[i]||[]).length;}),t=tally(z.id),pri=!dn&&first;if(pri)first=false;
       return '<div class="pt'+(dn?" dn":"")+'"><div><b>'+z.t+'</b>'+(dn?'<span class="sc">'+t.pt+'<small> / '+t.max+'点</small></span>':z.m?'<span class="sc">'+z.m+'<small>分</small></span>':"")+'</div>'+
         '<button type="button" class="hv-go'+(pri?"":" sub")+'" data-n="'+z.n+'">'+(dn?"見直す":on?"つづき":"スタート")+'</button></div>';}).join("")+'</div>'+
-    '<p class="nb">時計が計るのは筆記だけです。答え合わせのあいだは止まります。'+(r.ear?"":"この端末にはフランス語の音声がないため、"+(j?"書き取りと聞き取り":"聞き取り")+"は出ません。")+'</p>'+
-    '<h2>本番では</h2><dl><dt>筆記</dt><dd>'+d.lim+'分</dd><dt>'+(j?"書き取り・聞き取り":"聞き取り")+'</dt><dd>約'+(j?25:15)+'分</dd><dt>合格基準点</dt><dd>'+(j?"春62点・秋57点":"春・秋とも60点")+'<small>（2025年度、100点満点）</small></dd>'+(j?"<dt>2次試験</dt><dd>約5分の面接</dd>":"")+'</dl>'+
-    '<ol>'+tips.map(function(t){return "<li>"+t+"</li>";}).join("")+'</ol><p class="nb">つづりを書く問題もありますが、ここではすべて選択式です。</p></main>';
+    '<p class="nb">筆記だけ時間を計ります。答え合わせのあいだは時計が止まるので、解説はゆっくり読んでください。'+(r.ear?"":"なお、お使いの端末にフランス語の音声が入っていないため、"+(j?"書き取りと聞き取り":"聞き取り")+"は省いています。")+'</p>'+
+    '<h2>実際の試験</h2><dl><dt>筆記</dt><dd>'+d.lim+'分</dd><dt>'+(j?"書き取り・聞き取り":"聞き取り")+'</dt><dd>約'+(j?25:15)+'分</dd><dt>合格基準点</dt><dd>'+(j?"春62点・秋57点":"春・秋とも60点")+'<small>（2025年度、100点満点）</small></dd>'+(j?"<dt>2次試験</dt><dd>約5分の面接</dd>":"")+'</dl>'+
+    '<div class="ad">'+tips.map(function(t){return "<p>"+t+"</p>";}).join("")+'</div><p class="nb">実際の試験にはつづりを書く問題もありますが、ここではすべて選択式にしてあります。</p></main>';
   $(".hv-x").onclick=home;window.scrollTo(0,0);
   $$("[data-n]").forEach(function(b){b.onclick=function(){open(+b.dataset.n);};});}
 

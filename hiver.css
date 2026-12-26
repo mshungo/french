@@ -152,7 +152,7 @@ html body::before,html body::after{display:none;}
 .hv-in dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0 0 30px;}
 .hv-in dt{font-weight:700;}.hv-in dd{margin:0;}.hv-in dd small{display:block;font-size:13px;line-height:1.5;color:var(--g);}
 .hv-in h2{margin:0 0 10px;font-size:21px;}
-.hv-in ol{margin:0 0 20px;padding:0 0 0 1.5em;}.hv-in li{margin:0 0 12px;}.hv-in li b{display:block;}
+.hv-in .ad p{margin:0 0 12px;}
 .hv-in .nb{margin:0 0 24px;font-size:14px;color:var(--g);}
 /* 結果 */
 .hv-res{padding-bottom:40px;}
