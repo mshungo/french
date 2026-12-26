@@ -17,9 +17,9 @@ var HA=[
   ["« Excusez-moi, dit une dame. C'est Biscotte. Il adore les trains, mais il n'a pas de billet. »","「ごめんなさい」と女の人が言う。「ビスコットっていうの。電車が大好きなんだけど、切符は持っていないのよ。」"],
   ["Hana rit. Le voyage commence bien.","ハナは笑ってしまう。楽しい旅になりそうだ。"]],
   gl:[["la gare de Lyon","リヨン駅（パリにある駅の名前）"],["passer","過ごす"],["le quai","ホーム"],["court","走る（courir）"],["lourd(e)","重い"],["le siège","座席"],["roux","赤茶色の"],["un billet","切符"],["rit","笑う（rire）"]]},
- {k:"c",q:"ハナはどこで冬休みを過ごしますか。",o:["リヨン","パリ","奈良"],ex:"パリの駅からリヨンへ向かいます。la gare de Lyon は、名前に Lyon とつきますが、パリにある駅です。"},
- {k:"c",q:"電車はあと何分で出ますか。",o:["3分","5分","13分"],ex:"dans trois minutes で「3分後に」です。cinq はホームの番号でした。"},
- {k:"tf",q:"Biscotte a un billet.",a:0,ex:"「切符を持っていない」と言っています。否定文なので、un billet が de billet に変わります。"},
+ {k:"c",q:"ハナはどこで冬休みを過ごしますか。",o:["リヨン","パリ","奈良"],ex:"la gare de Lyon は、パリにある駅の名前です。"},
+ {k:"c",q:"電車はあと何分で出ますか。",o:["3分","5分","13分"],ex:"dans trois minutes で「3分後に」です。"},
+ {k:"tf",q:"Biscotte a un billet.",a:0,ex:"il n'a pas de billet と言っています。"},
  {k:"g",t:"切符売り場で"},
  {k:"dlg",t:"Au guichet",turns:[
   {p:"Bonjour, je peux vous aider ?",pj:"こんにちは、ご用件は？",o:["Bonjour. Un billet pour Lyon, s'il vous plaît.","Je suis un billet pour Lyon.","Merci, au revoir."],j:"こんにちは。リヨンまで1枚お願いします。",h:"買いたいものを言って、最後に s'il vous plaît をつけます。"},
@@ -29,8 +29,8 @@ var HA=[
   {p:"Ça fait quarante-deux euros. Vous payez comment ?",pj:"42ユーロです。お支払いは？",o:["Par carte, s'il vous plaît.","C'est combien ?","Très bien, et vous ?"],j:"カードでお願いします。",h:"comment は「どうやって」なので、支払い方を答えます。"},
   {p:"Voilà votre billet. Bon voyage !",pj:"切符です。よいご旅行を！",o:["Merci, au revoir !","Bonjour, enchantée.","Je voudrais dormir."],j:"ありがとうございます。さようなら！",h:"切符を受け取って、別れるところです。"}]},
  {k:"acc",t:"Lecture 4 A",p:87,d:"À un guichet de la gare de l'Est",n:2},
- {k:"c",q:"お客は、どうして始発の TGV に乗れないのですか。",o:["席が売り切れたから","時間に間に合わないから","値段が高いから"],ex:"最後の席が売れたばかりでした。venir de のあとに不定詞を置くと、「〜したばかりだ」となります。"},
- {k:"c",q:"お客は何で支払いますか。",o:["現金","カード","小切手"],ex:"en liquide は「現金で」という意味です。"}]},
+ {k:"c",q:"お客は、どうして始発の TGV に乗れないのですか。",o:["席が売り切れたから","時間に間に合わないから","値段が高いから"],ex:"最後の席が売れたばかりでした。"},
+ {k:"c",q:"お客は何で支払いますか。",o:["現金","カード","小切手"],ex:"en liquide は「現金で」です。"}]},
 
 {id:"a2",no:2,t:"リヨンからの絵はがき",steps:[
  {k:"g",t:"ハナの冬休み ②"},
@@ -48,9 +48,9 @@ var HA=[
   ["Je t'embrasse,","それじゃあまた。"],
   ["Hana","ハナ"]],
   gl:[["même","同じ"],["le jambon","ハム"],["le Vieux Lyon","リヨンの旧市街"],["rapporter","持って帰る"],["un cerf","鹿"],["Je t'embrasse","親しい人への手紙の結び"]]},
- {k:"c",q:"je lui donne un peu de jambon の lui はだれのことですか。",o:["Biscotte","Juliette","Mai"],ex:"窓に来る il と同じで、ビスコットのことです。donner à なので、lui を使います。"},
- {k:"c",q:"ジュリエットはハナに何語で答えますか。",o:["日本語","フランス語","英語"],ex:"en japonais と書いてあります。「〜語で」は en で表します。"},
- {k:"tf",q:"La dame du train habite loin de chez Mme Rolland.",a:0,ex:"同じ通りに住んでいるので、近所です。loin de は「〜から遠くに」という意味です。"},
+ {k:"c",q:"je lui donne un peu de jambon の lui はだれのことですか。",o:["Biscotte","Juliette","Mai"],ex:"窓に来るビスコットのことです。"},
+ {k:"c",q:"ジュリエットはハナに何語で答えますか。",o:["日本語","フランス語","英語"],ex:"en japonais は「日本語で」です。"},
+ {k:"tf",q:"La dame du train habite loin de chez Mme Rolland.",a:0,ex:"同じ通りに住んでいます。"},
  {k:"g",t:"パン屋で"},
  {k:"dlg",t:"À la boulangerie",turns:[
   {p:"Bonjour, vous désirez ?",pj:"いらっしゃいませ。何にしましょう？",o:["Je voudrais deux croissants, s'il vous plaît.","Je vais bien, merci.","Je suis deux croissants."],j:"クロワッサンを2つください。",h:"vous désirez ? は、店員さんが注文を聞くときの言い方です。"},
@@ -60,9 +60,9 @@ var HA=[
   {p:"Ça fait douze euros cinquante.",pj:"12ユーロ50です。",o:["Voilà.","Il est midi et demi.","Nous sommes douze."],j:"はい、どうぞ。",h:"お金をわたすところです。"},
   {p:"Merci, bonne journée !",pj:"ありがとうございます。よい一日を！",o:["Merci, vous aussi !","Bonne nuit !","Enchantée !"],j:"ありがとう、あなたも！",h:"「あなたもよい一日を」と返します。"}]},
  {k:"acc",t:"Lecture 5 B",p:88,d:"フランスを旅行中のジョンの葉書",n:3},
- {k:"c",q:"ジョンはだれと旅行していますか。",o:["両親","友だち","ひとり"],ex:"mes parents と書いてあります。les emmener の les も両親のことです。"},
- {k:"c",q:"ジョンがフランス語で話しかけると、人々はどうしますか。",o:["英語で答える","フランス語で答える","何も言わない"],ex:"en anglais で「英語で」です。ハナとジュリエットの話と似ていますね。"},
- {k:"c",q:"フランスの次はどこの国へ行きますか。",o:["ベルギー","イギリス","スイス"],ex:"la Belgique（ベルギー）です。partir pour で「〜へ出発する」となります。"}]},
+ {k:"c",q:"ジョンはだれと旅行していますか。",o:["両親","友だち","ひとり"],ex:"mes parents と書いてあります。"},
+ {k:"c",q:"ジョンがフランス語で話しかけると、人々はどうしますか。",o:["英語で答える","フランス語で答える","何も言わない"],ex:"en anglais は「英語で」です。"},
+ {k:"c",q:"フランスの次はどこの国へ行きますか。",o:["ベルギー","イギリス","スイス"],ex:"la Belgique はベルギーです。"}]},
 
 {id:"a3",no:3,t:"パン屋さんの一日",steps:[
  {k:"g",t:"ハナの冬休み ③"},
@@ -80,8 +80,8 @@ var HA=[
   ["« L'histoire d'un chat qui aime le pain », répond-il.","「パンの好きな猫の話だよ」と彼は答える。"],
   ["Il se couche à neuf heures. Biscotte, lui, ne se couche pas : il se promène sur les toits.","彼は9時に寝るが、ビスコットは寝ないで屋根の上を散歩している。"]],
   gl:[["s'installer","陣取る、落ち着く"],["le four","オーブン"],["se remettre à ＋不定詞","また〜し始める"],["le toit","屋根"]]},
- {k:"c",q:"プティさんは朝4時に何をしますか。",o:["パンを作る","コーヒーを飲む","お客さんをむかえる"],ex:"3時に起きてコーヒーを飲み、4時に店へ下りてパンを作ります。最初のお客さんが来るのは7時です。"},
- {k:"c",q:"Pourquoi est-ce que Biscotte s'installe près du four ?",o:["Il a froid.","Il a faim.","Il a sommeil."],ex:"parce qu'il a toujours froid と書いてあります。avoir froid は「寒い」です。"},
+ {k:"c",q:"プティさんは朝4時に何をしますか。",o:["パンを作る","コーヒーを飲む","お客さんをむかえる"],ex:"起きるのは3時で、4時にパンを作ります。"},
+ {k:"c",q:"Pourquoi est-ce que Biscotte s'installe près du four ?",o:["Il a froid.","Il a faim.","Il a sommeil."],ex:"avoir froid は「寒い」です。"},
  {k:"tf",q:"Le soir, Monsieur Petit regarde la télévision.",a:0,ex:"テレビは見ないで、猫の話を書いています。"},
  {k:"g",t:"友だちと"},
  {k:"dlg",t:"Pendant les vacances",turns:[
@@ -92,9 +92,9 @@ var HA=[
   {p:"Devant la boulangerie, à six heures. Habille-toi bien !",pj:"パン屋さんの前で、6時に。あたたかくしてきてね！",o:["D'accord, je vais mettre un manteau.","D'accord, je vais me coucher.","Non, je n'ai pas faim."],j:"わかった、コートを着ていくね。",h:"寒いので、しっかり着てきてねと言っています。s'habiller は「服を着る」です。"},
   {p:"À tout à l'heure !",pj:"またあとでね！",o:["À tout à l'heure !","Bon appétit !","Enchantée !"],j:"またあとで！",h:"同じ言葉で返せます。"}]},
  {k:"acc",t:"Lecture 6 A",p:89,d:"Une journée d'écrivaine",n:3},
- {k:"c",q:"マチルドはいつ仕事を始めますか。",o:["午後2時から","朝起きてすぐ","真夜中から"],ex:"午後2時まで待ってから仕事にとりかかります。avant de のあとに不定詞を置くと「〜する前に」です。"},
- {k:"c",q:"マチルドは子どもたちに何と言いますか。",o:["じゃまをしないように","早く寝るように","新聞を読むように"],ex:"dire à 人 de ne pas のあとに不定詞を置くと、「〜しないように言う」となります。"},
- {k:"tf",q:"Mathilde se couche toujours avant minuit.",a:0,ex:"真夜中より前に寝ることは決してありません。ne ... jamais で「決して〜ない」です。"},
+ {k:"c",q:"マチルドはいつ仕事を始めますか。",o:["午後2時から","朝起きてすぐ","真夜中から"],ex:"午後2時まで待ってから始めます。"},
+ {k:"c",q:"マチルドは子どもたちに何と言いますか。",o:["じゃまをしないように","早く寝るように","新聞を読むように"],ex:"dire de ne pas で「〜しないように言う」です。"},
+ {k:"tf",q:"Mathilde se couche toujours avant minuit.",a:0,ex:"ne ... jamais で「決して〜ない」です。"},
  {k:"g",t:"ラ・フォンテーヌの寓話から"},
  {k:"read",t:"Le Corbeau et le Renard",tj:"カラスとキツネ",lines:[
   ["Un corbeau est sur un arbre. Il tient un fromage dans son bec.","カラスがくちばしにチーズをくわえて、木にとまっている。"],
@@ -108,7 +108,7 @@ var HA=[
   ["Cette leçon vaut bien un fromage ! »","この教えには、チーズ1個分の値打ちがありますよ！」"]],
   gl:[["un corbeau","カラス"],["un renard","キツネ"],["tient","持っている（tenir）"],["le bec","くちばし"],["la voix","声"],["un compliment","ほめことば"],["vaut","値打ちがある（valoir）"]],
   src:"ラ・フォンテーヌ『寓話』（1668年）第1巻2をやさしく書き直したもの。"},
- {k:"c",q:"カラスは、なぜチーズを落としたのですか。",o:["声を聞かせようとして、口を開けたから","キツネがこわかったから","チーズがきらいだから"],ex:"美しい声を聞かせようとして、くちばしを開いてしまいました。"}]},
+ {k:"c",q:"カラスは、なぜチーズを落としたのですか。",o:["声を聞かせようとして、口を開けたから","キツネがこわかったから","チーズがきらいだから"],ex:"声を聞かせようとして、くちばしを開きました。"}]},
 
 {id:"a4",no:4,t:"ジュリエットと1冊のマンガ",steps:[
  {k:"g",t:"ハナの冬休み ④"},
@@ -125,9 +125,9 @@ var HA=[
   ["« Et tu as retrouvé ce manga ? »","「それで、そのマンガは見つかった？」"],
   ["« Oui, l'année dernière. Ma fin était meilleure ! »","「うん、去年ね。私がかいた結末のほうがよかった！」"]],
   gl:[["souri","ほほえんだ（sourire）"],["timide","内気な"],["le lendemain","次の日"],["disparu","消えた（disparaître）"],["la suite","つづき"],["la fin","終わり、結末"]]},
- {k:"c",q:"マンガは、なぜ図書館の机の上にあったのですか。",o:["だれかが置き忘れたから","ジュリエットが借りたから","図書館が買ったから"],ex:"だれかが置き忘れていました。ジュリエットが見つけるより前のことなので、大過去の avait oublié を使っています。"},
- {k:"c",q:"次の日、マンガがなくなっていたので、ジュリエットはどうしましたか。",o:["つづきを自分でかいた","新しいマンガを買った","泣いて帰った"],ex:"つづきを自分でかきました。moi-même は「私自身で」という意味です。"},
- {k:"tf",q:"À dix ans, Juliette avait beaucoup d'amis.",a:0,ex:"友だちは多くなかったと言っています。そのころの状態なので半過去です。"},
+ {k:"c",q:"マンガは、なぜ図書館の机の上にあったのですか。",o:["だれかが置き忘れたから","ジュリエットが借りたから","図書館が買ったから"],ex:"だれかが置き忘れていました。"},
+ {k:"c",q:"次の日、マンガがなくなっていたので、ジュリエットはどうしましたか。",o:["つづきを自分でかいた","新しいマンガを買った","泣いて帰った"],ex:"moi-même は「自分で」です。"},
+ {k:"tf",q:"À dix ans, Juliette avait beaucoup d'amis.",a:0,ex:"友だちは多くなかったと言っています。"},
  {k:"g",t:"昨日のこと"},
  {k:"dlg",t:"Qu'est-ce que tu as fait hier ?",turns:[
   {p:"Qu'est-ce que tu as fait hier ?",pj:"昨日は何をしたの？",o:["Je suis allée au marché.","J'ai allée au marché.","Je vais aller au marché."],j:"市場に行ったよ。",h:"aller の複合過去は、助動詞に être を使います。"},
@@ -138,8 +138,8 @@ var HA=[
   {p:"Oui, très. Mais j'ai enfin fini mes examens !",pj:"うん、すごく。でも、やっと試験が終わったの！",o:["Bravo ! Repose-toi bien.","Dommage ! Lève-toi vite.","Bon anniversaire !"],j:"おつかれさま！ ゆっくり休んでね。",h:"enfin fini は「やっと終わった」なので、いいニュースです。"}]},
  {k:"acc",t:"Lecture 8 A",p:91,d:"Pourquoi Nao a choisi d'étudier le français",n:3},
  {k:"c",q:"ナオは将来どこで暮らして働きたいですか。",o:["ヨーロッパ","アメリカ","日本"],ex:"en Europe と書いてあります。"},
- {k:"c",q:"ナオはリヨンの家庭にどのくらいいましたか。",o:["2週間","2か月","4年"],ex:"pendant deux semaines なので2週間です。4年というのは、フランス語を勉強してきた期間でした。"},
- {k:"c",q:"8月にどこの町へフランス語を勉強しに行きますか。",o:["ニース","リヨン","パリ"],ex:"à Nice en août と書いてあります。décider de のあとに不定詞を置くと「〜することに決める」です。"}]},
+ {k:"c",q:"ナオはリヨンの家庭にどのくらいいましたか。",o:["2週間","2か月","4年"],ex:"pendant deux semaines は「2週間」です。"},
+ {k:"c",q:"8月にどこの町へフランス語を勉強しに行きますか。",o:["ニース","リヨン","パリ"],ex:"à Nice en août と書いてあります。"}]},
 
 {id:"a5",no:5,t:"ケーキどろぼうを探せ",steps:[
  {k:"g",t:"ハナの冬休み ⑤"},
@@ -155,9 +155,9 @@ var HA=[
   ["Juliette ouvre la porte. Elle trouve la bûche... et Biscotte, dont les moustaches sont toutes blanches !","ジュリエットが扉を開けると、ビュッシュといっしょに、ひげがまっ白になったビスコットがいた！"],
   ["« Voilà le voleur dont tout le quartier parle ! »","「町じゅうでうわさのどろぼうは、この子ね！」"]],
   gl:[["une bûche","ビュッシュ（薪の形のケーキ）"],["le marron","栗"],["voler","盗む"],["un indice","手がかり"],["donner sur","〜に面する"],["le tapis","じゅうたん"],["un voleur","どろぼう"],["gourmand(e)","食いしんぼうの"],["le placard","戸棚"],["les moustaches","ひげ"]]},
- {k:"c",q:"ビュッシュはだれが作りましたか。",o:["Monsieur Petit","Mme Rolland","Juliette"],ex:"elle avait été faite par Monsieur Petit と受動態で書いてあります。par が「〜によって」です。"},
- {k:"c",q:"Biscotte, dont les moustaches sont toutes blanches は、どういう意味ですか。",o:["ひげがまっ白なビスコット","まっ白な猫のビスコット","ひげのないビスコット"],ex:"les moustaches de Biscotte の de が dont になっています。ひげにクリームがついて、まっ白になっていました。"},
- {k:"tf",q:"Le tapis a été nettoyé ce matin.",a:1,ex:"「ロランさんが今朝きれいにしたじゅうたん」を、受動態で言いかえています。"},
+ {k:"c",q:"ビュッシュはだれが作りましたか。",o:["Monsieur Petit","Mme Rolland","Juliette"],ex:"par Monsieur Petit で「プティさんによって」です。"},
+ {k:"c",q:"Biscotte, dont les moustaches sont toutes blanches は、どういう意味ですか。",o:["ひげがまっ白なビスコット","まっ白な猫のビスコット","ひげのないビスコット"],ex:"dont は「ビスコットの」にあたります。"},
+ {k:"tf",q:"Le tapis a été nettoyé ce matin.",a:1,ex:"本文を受動態で言いかえています。"},
  {k:"g",t:"服屋で"},
  {k:"dlg",t:"Au magasin de vêtements",turns:[
   {p:"Bonjour, je peux vous aider ?",pj:"こんにちは、何かお探しですか。",o:["Oui, je cherche un pull.","Oui, je suis un pull.","Non, je m'appelle Hana."],j:"はい、セーターを探しています。",h:"chercher は「探す」です。"},
@@ -167,9 +167,9 @@ var HA=[
   {p:"Oui, voilà. C'est le pull que nos clients préfèrent.",pj:"はい、どうぞ。お客さまにいちばん人気のセーターです。",o:["Parfait, je le prends.","Parfait, je la prends.","Parfait, je lui prends."],j:"ぴったりです、これにします。",h:"le pull は男性名詞で、prendre の直接目的語になります。"},
   {p:"Vous avez besoin d'un sac ?",pj:"袋はご入り用ですか。",o:["Non, merci. J'en ai un.","Non, merci. J'y suis.","Non, merci. Je l'est."],j:"いいえ、けっこうです。1枚持っています。",h:"un sac の「un」を残して言うときは、en を使います。"}]},
  {k:"acc",t:"Lecture 9 A",p:92,d:"Enquête de police",n:3,gl:[["mince(s)","わずかな"],["le véhicule","車"],["le butin","盗んだ品物"]]},
- {k:"c",q:"どろぼうはどこに入りましたか。",o:["宝石店","銀行","美術館"],ex:"une bijouterie は宝石店です。la place Vendôme は、高級宝石店が並んでいるパリの広場です。"},
- {k:"c",q:"監視カメラの映像から何がわかりましたか。",o:["何もわからなかった","犯人の顔","車の番号"],ex:"ne ... rien（何も〜ない）が使われているので、手がかりはなかったことになります。"},
- {k:"c",q:"犯人は何人でしたか。",o:["3人","2人","24人"],ex:"trois individus と書いてあります。vingt-quatre は「24時間」の24です。"},
+ {k:"c",q:"どろぼうはどこに入りましたか。",o:["宝石店","銀行","美術館"],ex:"une bijouterie は「宝石店」です。"},
+ {k:"c",q:"監視カメラの映像から何がわかりましたか。",o:["何もわからなかった","犯人の顔","車の番号"],ex:"ne ... rien で「何も〜ない」です。"},
+ {k:"c",q:"犯人は何人でしたか。",o:["3人","2人","24人"],ex:"trois individus と書いてあります。"},
  {k:"g",t:"ユゴー『レ・ミゼラブル』から"},
  {k:"read",t:"Cosette et la poupée",tj:"コゼットと人形",lines:[
   ["Cosette avait huit ans. Elle habitait chez les Thénardier, qui avaient une auberge.","コゼットは8歳で、宿屋をしているテナルディエの家に住んでいた。"],
@@ -186,7 +186,7 @@ var HA=[
   ["Cet homme s'appelait Jean Valjean.","この男の名は、ジャン・ヴァルジャンといった。"]],
   gl:[["une auberge","宿屋"],["ne ... ni A ni B","AもBも〜ない"],["un jouet","おもちゃ"],["un seau","桶"],["une poupée","人形"],["a rempli","いっぱいにした（remplir）"],["soudain","とつぜん"]],
   src:"ヴィクトル・ユゴー『レ・ミゼラブル』（1862年）第2部第3編をやさしく書き直したもの。"},
- {k:"c",q:"男は宿屋に何を持って帰ってきましたか。",o:["コゼットが店で見た人形","新しい桶","クリスマスのケーキ"],ex:"la poupée と la がついているので、コゼットが店で見ていた「あの人形」だとわかります。"}]},
+ {k:"c",q:"男は宿屋に何を持って帰ってきましたか。",o:["コゼットが店で見た人形","新しい桶","クリスマスのケーキ"],ex:"la poupée は、店で見たあの人形のことです。"}]},
 
 {id:"a6",no:6,t:"明日は1月1日",steps:[
  {k:"g",t:"ハナの冬休み ⑥"},
@@ -202,9 +202,9 @@ var HA=[
   ["Pendant la nuit, le sac bouge un peu.","夜のあいだに、袋が少し動く。"],
   ["Demain, il y aura un voyageur de plus.","明日は、旅のなかまが1人ふえそうだ。"]],
   gl:[["le sommet","頂上"],["faire un vœu","願いごとをする"],["ajouter","つけ加える"],["bouger","動く"],["de plus","もう1つ、さらに"]]},
- {k:"c",q:"パンとチーズはいつ食べますか。",o:["頂上に着いたあと","電車の中","日の出を見る前の晩"],ex:"先に頂上に着いて、それから食べます。先に終わるほうを、前未来の nous serons arrivées で表しています。"},
- {k:"c",q:"Vous y trouverez du pain の y は何を指していますか。",o:["dans le sac","au sommet","dans le train"],ex:"プティさんがわたした袋のことです。"},
- {k:"tf",q:"Hana et Juliette prendront le dernier train.",a:0,ex:"le premier train なので始発に乗ります。dernier は「最後の」です。"},
+ {k:"c",q:"パンとチーズはいつ食べますか。",o:["頂上に着いたあと","電車の中","日の出を見る前の晩"],ex:"前未来なので、着くほうが先です。"},
+ {k:"c",q:"Vous y trouverez du pain の y は何を指していますか。",o:["dans le sac","au sommet","dans le train"],ex:"袋の中のことです。"},
+ {k:"tf",q:"Hana et Juliette prendront le dernier train.",a:0,ex:"le premier train は「始発」です。"},
  {k:"g",t:"休みの予定"},
  {k:"dlg",t:"Qu'est-ce que tu feras demain ?",turns:[
   {p:"Qu'est-ce que tu feras demain ?",pj:"明日は何をするの？",o:["Je verrai mes grands-parents.","J'ai vu mes grands-parents.","Je voyais mes grands-parents."],j:"祖父母に会うよ。",h:"明日のことなので、単純未来を使います。"},
@@ -214,9 +214,9 @@ var HA=[
   {p:"Et après les vacances, tu auras des examens ?",pj:"休みが終わったら、試験があるの？",o:["Oui, j'en aurai trois.","Oui, j'y aurai trois.","Oui, je les aurai trois."],j:"うん、3つある。",h:"数のついた名詞は en で受けて、trois だけを後ろに残します。"},
   {p:"Courage ! Et bonne année !",pj:"がんばって！ それから、よいお年を！",o:["Merci, bonne année à toi aussi !","Merci, bon anniversaire !","Merci, bon appétit !"],j:"ありがとう、よいお年を！",h:"新年の挨拶を返します。"}]},
  {k:"acc",t:"Lecture 10 A",p:93,d:"Cézanne peint",n:3},
- {k:"c",q:"画家はいつ道具を置きますか。",o:["合う場所に着いたあと","家を出る前","描き終わったあと"],ex:"先に場所に着いて（aura atteint、前未来）、そのあとで道具を置きます（posera、単純未来）。"},
- {k:"tf",q:"Paul peint dehors même quand il pleut.",a:1,ex:"風も雨もこわがらずに描いています。même quand は「〜のときでも」です。"},
- {k:"c",q:"夜、アトリエで何をしますか。",o:["絵の細かいところを直す","新しい絵を描き始める","道具を片づける"],ex:"retravailler は「手を加える」、corriger は「直す」という意味です。"}]},
+ {k:"c",q:"画家はいつ道具を置きますか。",o:["合う場所に着いたあと","家を出る前","描き終わったあと"],ex:"前未来なので、場所に着くほうが先です。"},
+ {k:"tf",q:"Paul peint dehors même quand il pleut.",a:1,ex:"風も雨もこわがらずに描いています。"},
+ {k:"c",q:"夜、アトリエで何をしますか。",o:["絵の細かいところを直す","新しい絵を描き始める","道具を片づける"],ex:"corriger は「直す」です。"}]},
 
 {id:"a7",no:7,t:"もしも猫が話せたら",steps:[
  {k:"g",t:"ハナの冬休み ⑦"},
@@ -233,9 +233,9 @@ var HA=[
   ["Dans le train du retour, Hana écrit à Mai :","帰りの電車で、ハナはマイに書く。"],
   ["« Je reviendrai à Lyon. Et la prochaine fois, tu viendras avec moi. »","「私はまたリヨンに来るよ。次はいっしょに来ようね。」"]],
   gl:[["dirait","言うだろう（dire の条件法現在）"],["en riant","笑いながら（rire）"],["drôle","おもしろい、ゆかいな"],["le ciel","空"],["le retour","帰り"]]},
- {k:"c",q:"袋の中のパンとチーズは、どうしてなくなったのだと思いますか。",o:["ビスコットが食べたから","プティさんが入れ忘れたから","電車に置いてきたから"],ex:"はっきりとは書いてありませんが、「チーズのおかわり」と言わせているので、ビスコットが食べたと考えられます。"},
- {k:"c",q:"プティさんは何を後悔していますか。",o:["袋を閉めておかなかったこと","山に行かなかったこと","猫を飼ったこと"],ex:"J'aurais dû のあとに不定詞を置くと「〜すればよかった」となります。実際には袋を閉めていませんでした。"},
- {k:"tf",q:"Hana est un chat.",a:0,ex:"「もし私が猫だったら」と仮定して話しているだけで、ハナは猫ではありません。"},
+ {k:"c",q:"袋の中のパンとチーズは、どうしてなくなったのだと思いますか。",o:["ビスコットが食べたから","プティさんが入れ忘れたから","電車に置いてきたから"],ex:"「チーズのおかわり」と言わせているのがヒントです。"},
+ {k:"c",q:"プティさんは何を後悔していますか。",o:["袋を閉めておかなかったこと","山に行かなかったこと","猫を飼ったこと"],ex:"J'aurais dû で「〜すればよかった」です。"},
+ {k:"tf",q:"Hana est un chat.",a:0,ex:"「もし猫だったら」と仮定しているだけです。"},
  {k:"g",t:"カフェで（店員、つぎに友だち）"},
  {k:"dlg",t:"Au café",turns:[
   {p:"Bonjour, vous désirez ?",pj:"いらっしゃいませ、ご注文は？",o:["Je voudrais un chocolat chaud, s'il vous plaît.","Je voulais un chocolat chaud demain.","Je viendrai un chocolat chaud."],j:"ホットチョコレートをお願いします。",h:"ていねいに頼むときは、vouloir の条件法現在を使います。"},
@@ -245,8 +245,8 @@ var HA=[
   {p:"Moi aussi ! Ah, j'aurais dû prendre un gâteau...",pj:"私も！ ああ、ケーキも頼めばよかった……。",o:["On en prend un ?","On y prend un ?","On le prend un ?"],j:"ひとつ頼む？",h:"un を残して「ケーキをひとつ」と言うときは、en を使います。"},
   {p:"Bonne idée ! Merci, c'était super.",pj:"いいね！ ありがとう、楽しかった。",o:["Avec plaisir ! À bientôt !","Enchantée ! Je m'appelle Hana.","Bonjour, ça va ?"],j:"こちらこそ！ またね！",h:"別れるときの挨拶です。"}]},
  {k:"acc",t:"Lecture 11 A",p:94,d:"古い家の改装",n:2,gl:[["se retrouver seul(e)","ひとりになる"],["se prélasser","のんびりくつろぐ"],["un match de foot","サッカーの試合"]]},
- {k:"c",q:"カミーユは、なぜ壁を取り壊したいのですか。",o:["台所でひとりきりにならずにすむから","テレビを大きくしたいから","音がうるさいから"],ex:"台所と居間がつながれば、ひとりにならずにすみます。"},
- {k:"c",q:"アントワーヌは小さな部屋を何にしたいですか。",o:["仕事部屋","衣装部屋","台所"],ex:"en faire mon bureau（それを私の仕事部屋にする）と書いてあります。カミーユは衣装部屋にしたいと思っています。"},
+ {k:"c",q:"カミーユは、なぜ壁を取り壊したいのですか。",o:["台所でひとりきりにならずにすむから","テレビを大きくしたいから","音がうるさいから"],ex:"台所と居間がつながれば、ひとりになりません。"},
+ {k:"c",q:"アントワーヌは小さな部屋を何にしたいですか。",o:["仕事部屋","衣装部屋","台所"],ex:"衣装部屋にしたいのはカミーユです。"},
  {k:"g",t:"ペローの昔話から"},
  {k:"read",t:"Le Chat botté",tj:"長靴をはいた猫",lines:[
   ["Un jeune homme était très pauvre. Il avait seulement un chat.","猫を1匹しか持っていない、とても貧しい若者がいた。"],
@@ -261,5 +261,5 @@ var HA=[
   ["Le jeune homme a eu le château. Et le chat ? Il ne court plus après les souris, sauf pour s'amuser.","若者は城を手に入れた。猫のほうは、遊びのとき以外、もうネズミを追いかけなくなったそうだ。"]],
   gl:[["des bottes","長靴"],["un lapin","ウサギ"],["le maître","主人"],["un marquis","侯爵"],["un ogre","人食い鬼"],["se changer en","〜に変身する"],["une souris","ハツカネズミ"],["sauf","〜をのぞいて"]],
   src:"シャルル・ペロー「長靴をはいた猫」（1697年）をやさしく書き直したもの。"},
- {k:"c",q:"猫はどうやって人食い鬼を退治しましたか。",o:["ネズミに変身させて食べた","袋に入れて川に落とした","王さまに頼んだ"],ex:"鬼がネズミに変身したところを食べてしまいました。l' は la souris のことなので、過去分詞が mangée になっています。"}]}
+ {k:"c",q:"猫はどうやって人食い鬼を退治しましたか。",o:["ネズミに変身させて食べた","袋に入れて川に落とした","王さまに頼んだ"],ex:"ネズミに変身した鬼を食べてしまいました。"}]}
 ];
