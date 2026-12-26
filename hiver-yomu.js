@@ -190,7 +190,7 @@ var HA=[
   src:"ヴィクトル・ユゴー『レ・ミゼラブル』（1862年）第2部第3編をやさしく書き直したもの。"},
  {k:"c",q:"男は宿屋に何を持って帰ってきましたか。",o:["コゼットが店で見た人形","新しい桶","クリスマスのケーキ"],ex:"la poupée は、店で見たあの人形のことです。"}]},
 
-{id:"a6",no:6,t:"明日は1月1日",steps:[
+{id:"a6",no:6,t:"世界の新年のあいさつ",vid1:1,steps:[
  {k:"g",t:"ハナの冬休み ⑥"},
  {k:"read",t:"Demain, le 1er janvier",lines:[
   ["Demain, ce sera le premier jour de l'année. Juliette a une idée.","明日は一年の最初の日なので、ジュリエットはあることを思いついた。"],
@@ -222,7 +222,7 @@ var HA=[
  {k:"c",q:"デンマークの人たちは何をしますか。",o:["近所の家のドアをたたく","近所の人に手紙を書く","海で泳ぐ"],ex:"les portes des voisins は「近所の家のドア」です。"},
  {k:"c",q:"ベルギーの人たちは、皿の下に何を置きますか。",o:["硬貨","手紙","チョコレート"],ex:"お金に恵まれるように、une pièce de monnaie を置きます。"}]},
 
-{id:"a7",no:7,t:"もしも猫が話せたら",steps:[
+{id:"a7",no:7,t:"ガレットを食べるわけ",vid1:1,steps:[
  {k:"g",t:"ハナの冬休み ⑦"},
  {k:"read",t:"Si Biscotte parlait...",lines:[
   ["Au sommet, Hana ouvre le sac : pas de pain, pas de fromage, mais un gros chat roux !","頂上でハナが袋を開けると、パンもチーズもなく、大きな茶トラの猫が入っていた！"],

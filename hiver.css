@@ -43,6 +43,7 @@ html body::before,html body::after{display:none;}
 .hv-no small{display:block;height:26px;font-size:14px;line-height:26px;font-weight:700;white-space:nowrap;}
 .hv-list button{display:flex;gap:14px;align-items:baseline;width:100%;padding:12px 0;border-bottom:1.5px solid #cfe3da;font-size:18px;font-weight:700;}
 .hv-list span{width:16px;color:#1d7f5f;font-size:22px;font-weight:900;}
+.hv-list em{font-style:normal;font-size:13px;font-weight:700;color:#c4302b;}
 .hv-list small{margin-left:auto;font-size:14px;color:#1d7f5f;white-space:nowrap;}
 .hv-home footer{text-align:center;padding-top:14px;padding-bottom:44px;}
 .hv-home footer p{margin:0 0 26px;font-size:20px;font-weight:700;line-height:1.8;color:#2a6db0;}

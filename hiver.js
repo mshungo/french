@@ -9,8 +9,12 @@ function esc(s){return String(s==null?"":s).replace(/ (?=[?!:;»])/g,"\u00a0").r
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){S={};}
   /* 12/26 に Lecture を入れかえた回は、そのページの古い答えだけを消す */
-  HA.forEach(function(d){var r=S[d.id],n=-1;if(!r||r.vr===2||d.no===3||d.no===4)return;r.vr=2;
-    d.steps.forEach(function(x){if(/^(read|dlg|acc|vid)$/.test(x.k))n++;if(x.k==="acc"||x.k==="vid"){if(r.g&&n in r.g){delete r.g[n];r.i=n;r.done=false;}if(r.m)delete r.m[n];if(r.rd)delete r.rd[n];}});});}
+  HA.forEach(function(d){var r=S[d.id],n=-1;if(!r||r.vr>=2||d.no===3||d.no===4)return;r.vr=2;
+    d.steps.forEach(function(x){if(/^(read|dlg|acc|vid)$/.test(x.k))n++;if(x.k==="acc"||x.k==="vid"){if(r.g&&n in r.g){delete r.g[n];r.i=n;r.done=false;}if(r.m)delete r.m[n];if(r.rd)delete r.rd[n];}});});
+  /* 12/27 に動画を先頭へ移した回は、記録のページ番号も合わせる（0,1,2 → 1,2,0） */
+  HA.forEach(function(d){var r=S[d.id];if(!d.vid1||!r||r.vr>=3)return;r.vr=3;
+    function mv(o){var z={};Object.keys(o).forEach(function(k){z[k<2?+k+1:+k===2?0:k]=o[k];});return z;}
+    ["g","m","rd","dl"].forEach(function(k){if(r[k])r[k]=mv(r[k]);});r.i=!r.g||!r.g[0]?0:r.i<2?r.i+1:r.i===2?0:r.i;});}
 function isFr(s){return !/[぀-ヿ㐀-鿿]/.test(s);}
 /* 選択肢はランダムに並べる。種（r.s）は「もう一度」のたびに変わり、途中で閉じても並びは変わらない */
 var seed=1;
@@ -64,7 +68,7 @@ function pages(d,sd,ear){seed=sd||(S[d.id]&&S[d.id].s)||1;
 function layout(p){var m=0;p.q.forEach(function(q){q.o.forEach(function(o){m=Math.max(m,o.length*(isFr(o)?1:2));});});
   p.col=p.q.length&&p.q.every(function(q){return q.tf;})?"c2":p.q.some(function(q){return q.tf;})?"c1":m<=8?"c3":p.bank&&m<=13||p.k==="d5"?"c2":"c1";return p;}
 /* やり直すとき、選択肢をもう一度並べかえる（n 回目の並びはいつも同じ） */
-function again(i,k){var b=cur.base[i],n=((cur.r.rd||{})[i]||0)+(k||0);return n?shuffle(b,(cur.r.s+i*7919+n*104729)%2147483647):b;}
+function again(i,k){var b=cur.base[i],n=((cur.r.rd||{})[i]||0)+(k||0);return n?shuffle(b,(cur.r.s+(b.i0==null?i:b.i0)*7919+n*104729)%2147483647):b;}
 function shuffle(b,sd){var p=Object.assign({},b);seed=sd;if(b.bank)p.bank=mix(b.bank);
   p.q=b.q.map(function(q){if(q.tf)return q;var o=b.bank?p.bank:mix(q.o);return Object.assign({},q,{o:o,a:o.indexOf(q.o[q.a])});});return p;}
 /* 設問 → {h:問題文, o:[選択肢], a:正解の番号, j:訳, ev:根拠, e:解説, f:完成した文} */
@@ -97,7 +101,10 @@ function pagesA(d){var out=[],g="",p=null;
     if(x.k==="read"||x.k==="dlg"||x.k==="acc"||x.k==="vid"){p={k:x.k,g:g,x:x,q:[],pt:1};out.push(p);return;}
     var t=x.k==="tf",o=t?["一致する","一致しない"]:mix(x.o);
     p.q.push({h:esc(x.q),o:o,a:t?(x.a?0:1):o.indexOf(x.o[0]),e:x.ex,tf:t,ja:!isFr(x.q)});});
-  return out.map(layout);}
+  out=out.map(layout);
+  /* 動画の回は動画から始める（並べかえは選択肢の並びを決めたあと） */
+  if(d.vid1){out.forEach(function(p,i){p.i0=i;});out.sort(function(a,b){return (b.k==="vid")-(a.k==="vid")||a.i0-b.i0;});}
+  return out;}
 
 /* ---- 目次 ---- */
 function home(){stop();drop();clk.on=false;save();cur=null;
@@ -106,7 +113,7 @@ function home(){stop();drop();clk.on=false;save();cur=null;
   app.innerHTML='<main class="hv hv-home"><header><p lang="fr">Bonnes vacances !</p><h1>冬休みの自習</h1></header>'+
     '<section class="ex"><h2>仏検</h2><p>毎年、春と秋に1回ずつ実施されます。皆さんのレベルなら、3級以上は確実です。実際の雰囲気を味わいつつ、チャレンジしてみましょう！</p>'+ovals("3級")+ovals("準2級")+'</section>'+
     '<section class="rd"><h2>読み物</h2><p>年明けからは、長文読解を通じて文法を復習しつつ、残りの単元も学んでいきます。と言っても、いつも解いている一行の文章をつなげただけですから、一行一行ていねいに読んでいけば簡単です！　今のうちに目をならしておきましょう。</p>'+
-    '<div class="hv-list">'+HA.map(function(d){return '<button type="button" data-id="'+d.id+'"><span>'+d.no+'</span>'+esc(d.t)+'<small>'+st(d.id)+'</small></button>';}).join("")+'</div></section>'+
+    '<div class="hv-list">'+HA.map(function(d){return '<button type="button" data-id="'+d.id+'"><span>'+d.no+'</span>'+esc(d.t)+(d.vid1?'<em>YouTube</em>':'')+'<small>'+st(d.id)+'</small></button>';}).join("")+'</div></section>'+
     '<footer><p>今年も大変お世話になりました！<br>よいお年をお迎えください。</p><a class="hv-home-link" href="index.html" aria-label="メニュー">'+NLI.svg("home",24)+'</a></footer></main>';
   $$("[data-id]").forEach(function(b){b.onclick=function(){start(b.dataset.id);};});window.scrollTo(0,0);}
 function find(id){return ALL.concat(HA).filter(function(d){return d.id===id;})[0];}
@@ -121,7 +128,7 @@ function ids(){return cur.d.steps?cur.p.map(function(p,i){return i;}):part().id;
 function shut(){return cur.d.steps?!!cur.r.done:!!cur.r.dn[cur.k];}
 function start(id){var d=find(id),r=S[id],sd=(r&&r.s)||1+Math.floor(Math.random()*2e9),
     ear=r?(r.ear!=null?r.ear:r.len>9):canSay(),p=pages(d,sd,ear);
-  if(!r||r.len!==p.length)r=S[id]={vr:2,i:0,len:p.length,s:sd,ear:ear,m:{},g:{}};
+  if(!r||r.len!==p.length)r=S[id]={vr:3,i:0,len:p.length,s:sd,ear:ear,m:{},g:{}};
   cur={d:d,p:p,base:p,r:r,k:null,re:null};cur.p=p.map(function(x,i){return again(i);});
   if(d.steps){if(window.NLStudy)NLStudy.take();return r.done?result():show(r.i||0);}
   r.ear=ear;r.tp=r.tp||{};if(!r.dn){r.dn={};if(r.done)parts().forEach(function(z){r.dn[z.n]=1;});}
