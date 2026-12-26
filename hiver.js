@@ -1,5 +1,5 @@
 /* 冬休みの自習：仏検形式（3級 5回＝hiver-toku.js・解説 hiver-kai.js、準2級 2回＝hiver-jun2.js）と、読み物（hiver-yomu.js）7回。
-   仏検は開始画面から時間を計って解く。1画面＝大問1つで、全部に答えてから採点する。答え合わせのあいだ、時計は止まる。
+   仏検の1回は15分ほどの区切りに分け（PARTS）、開始画面から時間を計って解く。1画面＝大問1つで、全部に答えてから採点する。答え合わせのあいだ、時計は止まる。
    記録はこの端末（nlHiver_v3_<ID>）、結果は文法練習としてサーバーにも送る */
 (function(){
 "use strict";
@@ -103,50 +103,61 @@ function home(){stop();clk.on=false;save();cur=null;
   $$("[data-id]").forEach(function(b){b.onclick=function(){start(b.dataset.id);};});window.scrollTo(0,0);}
 function find(id){return ALL.concat(HA).filter(function(d){return d.id===id;})[0];}
 function title(d){return d.steps?d.t:"仏検"+d.lv+"　第"+d.no+"回";}
+/* 仏検の1回は、続けて15分ほどで終わる長さに区切る（m＝筆記の制限時間・分） */
+var PARTS={"3級":[{t:"大問1〜6",k:"d1 d2 d3 d4 d5 d6",m:12},{t:"大問7〜9",u:"・聞き取り",k:"d7 d8 d9 l1 l3",m:10}],
+ "準2級":[{t:"大問1〜4",k:"e1 e2 e3 e4",m:10},{t:"大問5〜7",k:"e5 e6 e7",m:15},{t:"書き取り・聞き取り",k:"w1 w2 w3",m:0}]};
+function parts(){return PARTS[cur.d.lv].map(function(z,n){var id=[];cur.p.forEach(function(p,i){if((" "+z.k+" ").indexOf(" "+p.k+" ")>=0)id.push(i);});
+    return {n:n,t:z.t+(z.u&&cur.r.ear?z.u:""),m:z.m,id:id};}).filter(function(z){return z.id.length;});}
+function part(){return parts().filter(function(z){return z.n===cur.k;})[0];}
+function ids(){return cur.d.steps?cur.p.map(function(p,i){return i;}):part().id;}
+function shut(){return cur.d.steps?!!cur.r.done:!!cur.r.dn[cur.k];}
 function start(id){var d=find(id),r=S[id],sd=(r&&r.s)||1+Math.floor(Math.random()*2e9),
     ear=r?(r.ear!=null?r.ear:r.len>9):canSay(),p=pages(d,sd,ear);
-  if(window.NLStudy)NLStudy.take();
   if(!r||r.len!==p.length)r=S[id]={i:0,len:p.length,s:sd,ear:ear,m:{},g:{}};
-  cur={d:d,p:p,r:r};
-  if(r.done)result();else if(!d.steps&&!r.st)intro();else show(r.i||0);}
+  cur={d:d,p:p,r:r,k:null};
+  if(d.steps){if(window.NLStudy)NLStudy.take();return r.done?result():show(r.i||0);}
+  r.ear=ear;r.tp=r.tp||{};if(!r.dn){r.dn={};if(r.done)parts().forEach(function(z){r.dn[z.n]=1;});}
+  if(r.done)result();else intro();}
 function restart(){var d=cur.d;delete S[d.id];save();start(d.id);}
+/* 区切りを始める（途中なら、採点していない大問から） */
+function open(n){cur.k=n;var r=cur.r,z=part(),left=z.id.filter(function(i){return !r.g[i];});
+  if(r.dn[n])return result();
+  if(window.NLStudy)NLStudy.take();r.st=1;r.tp[n]=r.tp[n]||0;save();
+  if(!left.length)finish();else show(left.indexOf(r.i)>=0?r.i:left[0]);}
 
-/* ---- 開始画面：本番の時間と、のぞみ方 ---- */
-function intro(){var d=cur.d,j=d.lv!=="3級",r=cur.r;clk.on=false;
-  var tips=j?["<b>満点はいりません。</b>6割ほどで合格です。わからない問題で止まらず、先へ進みましょう。",
-      "<b>時間の配分を決めておきます。</b>大問1〜4に30分、長文と会話文（5〜7）に35分、見直しに10分が目安です。",
+/* ---- 開始画面：区切りごとのスタートと、本番でののぞみ方 ---- */
+function intro(){var d=cur.d,j=d.lv!=="3級",r=cur.r,first=true;clk.on=false;cur.k=null;
+  var tips=["<b>満点はいりません。</b>6割"+(j?"ほど":"")+"で合格です。わからない問題で止まらず、先へ進みましょう。",
+      "<b>時間の配分を決めておきます。</b>"+(j?"大問1〜4に30分、長文と会話文（5〜7）に35分":"大問1〜7に30分、長文と会話文（8・9）に20分")+"、見直しに10分が目安です。",
       "<b>空欄は残しません。</b>迷ったら、ありえないものを消して、1つに決めます。",
-      "<b>聞き取りは、先に設問を読みます。</b>音声が流れる前に、何を聞かれるのかをつかんでおきましょう。"]
-    :["<b>満点はいりません。</b>6割で合格です。わからない問題で止まらず、先へ進みましょう。",
-      "<b>時間の配分を決めておきます。</b>大問1〜7に30分、長文と会話文（8・9）に20分、見直しに10分が目安です。",
-      "<b>空欄は残しません。</b>迷ったら、ありえないものを消して、1つに決めます。",
-      "<b>聞き取りは、先に選択肢を読みます。</b>音声が流れる前に、何を聞かれるのかをつかんでおきましょう。"];
+      "<b>聞き取りは、先に"+(j?"設問":"選択肢")+"を読みます。</b>音声が流れる前に、何を聞かれるのかをつかんでおきましょう。"];
   app.innerHTML='<main class="hv hv-in"><div class="hv-top"><button type="button" class="hv-x" aria-label="目次へ">×</button></div><h1>'+title(d)+'</h1>'+
-    '<div class="lim"><small>筆記</small>'+d.lim+'<small>分</small></div>'+
-    '<dl><dt>'+(j?"書き取り・聞き取り":"聞き取り")+'</dt><dd>約'+(j?25:15)+'分</dd><dt>合格基準点</dt><dd>'+(j?"春62点・秋57点":"春・秋とも60点")+'<small>（2025年度、100点満点）</small></dd>'+(j?"<dt>2次試験</dt><dd>約5分の面接</dd>":"")+'</dl>'+
-    '<h2>本番では</h2><ol>'+tips.map(function(t){return "<li>"+t+"</li>";}).join("")+'</ol>'+
-    '<p class="nb">実際の試験にはつづりを書く問題もありますが、ここではすべて選択式です。'+(r.ear?"":"この端末にはフランス語の音声がないため、"+(j?"書き取りと聞き取り":"聞き取り")+"は出ません。")+'</p>'+
-    '<div class="hv-dock"><div class="bar"><span>時計は、答え合わせのあいだ止まります。</span><button type="button" class="hv-go" id="go">スタート</button></div></div></main>';
+    '<div class="pts">'+parts().map(function(z){var dn=r.dn[z.n],on=!dn&&z.id.some(function(i){return r.g[i]||(r.m[i]||[]).length;}),t=tally(z.id),pri=!dn&&first;if(pri)first=false;
+      return '<div class="pt'+(dn?" dn":"")+'"><div><b>'+z.t+'</b>'+(dn?'<span class="sc">'+t.pt+'<small> / '+t.max+'点</small></span>':z.m?'<span class="sc">'+z.m+'<small>分</small></span>':"")+'</div>'+
+        '<button type="button" class="hv-go'+(pri?"":" sub")+'" data-n="'+z.n+'">'+(dn?"見直す":on?"つづき":"スタート")+'</button></div>';}).join("")+'</div>'+
+    '<p class="nb">時計が計るのは筆記だけです。答え合わせのあいだは止まります。'+(r.ear?"":"この端末にはフランス語の音声がないため、"+(j?"書き取りと聞き取り":"聞き取り")+"は出ません。")+'</p>'+
+    '<h2>本番では</h2><dl><dt>筆記</dt><dd>'+d.lim+'分</dd><dt>'+(j?"書き取り・聞き取り":"聞き取り")+'</dt><dd>約'+(j?25:15)+'分</dd><dt>合格基準点</dt><dd>'+(j?"春62点・秋57点":"春・秋とも60点")+'<small>（2025年度、100点満点）</small></dd>'+(j?"<dt>2次試験</dt><dd>約5分の面接</dd>":"")+'</dl>'+
+    '<ol>'+tips.map(function(t){return "<li>"+t+"</li>";}).join("")+'</ol><p class="nb">つづりを書く問題もありますが、ここではすべて選択式です。</p></main>';
   $(".hv-x").onclick=home;window.scrollTo(0,0);
-  $("#go").onclick=function(){r.st=1;r.t=r.t||0;save();show(r.i||0);};}
+  $$("[data-n]").forEach(function(b){b.onclick=function(){open(+b.dataset.n);};});}
 
 /* ---- 時計：筆記を解いているあいだだけ進む ---- */
 var clk={on:false,last:0,n:0};
 function mmss(ms){var s=Math.floor(Math.abs(ms)/1000);return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
-function drawClk(){var e=app&&$("#clk");if(!e||!cur)return;var left=cur.d.lim*60000-(cur.r.t||0);
+function drawClk(){var e=app&&$("#clk");if(!e||!cur)return;var z=part(),left=z.m*60000-(cur.r.tp[z.n]||0);
   e.textContent=left>=0?"残り "+mmss(left+999):"超過 "+mmss(left);e.classList.toggle("over",left<0);e.classList.toggle("off",!clk.on);}
 setInterval(function(){var now=Date.now();
-  if(clk.on&&cur&&!document.hidden){cur.r.t=(cur.r.t||0)+Math.min(now-clk.last,2000);if(++clk.n%10===0)save();}
+  if(clk.on&&cur&&!document.hidden){cur.r.tp[cur.k]=(cur.r.tp[cur.k]||0)+Math.min(now-clk.last,2000);if(++clk.n%10===0)save();}
   clk.last=now;drawClk();},500);
 document.addEventListener("visibilitychange",function(){if(document.hidden&&cur)save();});
 
 /* ---- ページ ---- */
 function right(p,i,r){return (r.g[i]?p.q.filter(function(q,j){return (r.m[i]||[])[j]===q.a;}).length:0);}
 function mark(ok){return '<span class="mk '+(ok?"ok":"ng")+'" aria-label="'+(ok?"正解":"まちがい")+'">'+(ok?"○":"×")+'</span>';}
-function show(i){stop();var p=cur.p[i],r=cur.r,ex=!cur.d.steps;cur.i=i;if(!r.done){r.i=i;save();}
+function show(i){stop();var p=cur.p[i],r=cur.r,ex=!cur.d.steps,dn=shut();cur.i=i;if(!dn){r.i=i;save();}
   if(p.k==="dlg"&&!r.g[i])return dlg(p,i);
   var m=r.m[i]||(r.m[i]=[]),g=!!r.g[i],h="",x=p.x,act=0,bank=!!p.bank;
-  clk.on=ex&&!p.ear&&!g&&!r.done;clk.last=Date.now();
+  clk.on=ex&&!p.ear&&!g&&!dn;clk.last=Date.now();
   while(bank&&act<p.q.length-1&&m[act]!=null)act++;
   /* 本文 */
   if(p.k==="read")h+=readHTML(x);
@@ -163,7 +174,7 @@ function show(i){stop();var p=cur.p[i],r=cur.r,ex=!cur.d.steps;cur.i=i;if(!r.don
       (g?note(q):"")+'</li>';}).join("")+'</ol>';
   var last=ex?next(i)<0:i===cur.p.length-1;
   h+='<div class="hv-dock">'+(bank&&!g?'<div class="hv-bank '+p.col+'">'+p.bank.map(function(o,n){return '<button type="button" class="o fr"><span class="ov">'+(n+1)+'</span><span class="w">'+esc(o)+'</span></button>';}).join("")+'</div>':"")+
-    '<div class="bar"><span id="cnt"></span><button type="button" class="hv-go" id="go">'+(g?(r.done?"結果へ":last?"結果を見る":"次へ"):"答え合わせ")+'</button></div></div>';
+    '<div class="bar"><span id="cnt"></span><button type="button" class="hv-go" id="go">'+(g?(dn?"結果へ":last?"結果を見る":"次へ"):"答え合わせ")+'</button></div></div>';
   frame(p,i,h,g&&p.q.length?banner(p,m):"");
   if(p.k==="read")wireRead(x);
   if(p.ear)wirePlay(x.l.map(function(l){return [l[0],l[1].replace(/\{([^|}]+)[^}]*\}/g,"$1")];}));
@@ -189,13 +200,13 @@ function show(i){stop();var p=cur.p[i],r=cur.r,ex=!cur.d.steps;cur.i=i;if(!r.don
     }else $$(".hv-qs li").forEach(function(li,j){[].forEach.call(li.querySelectorAll(".o"),function(b,n){b.onclick=function(){m[j]=n;save();paint();};});});
   }
   $("#go").onclick=function(){
-    if(g){if(r.done)return result();if(last)return finish();return show(ex?next(i):i+1);}
+    if(g){if(dn)return result();if(last)return finish();return show(ex?next(i):i+1);}
     for(var j=0;j<p.q.length;j++)if(m[j]==null){act=j;paint();var e=p.k==="d9"?G[j]:$$(".hv-qs li")[j];if(e)e.scrollIntoView({block:"center",behavior:"smooth"});return;}
     r.g[i]=1;save();show(i);};
   if($("#sk"))$("#sk").onclick=function(){r.m[i]=[];r.g[i]=0;save();last?finish():show(i+1);};
 }
 /* まだ採点していない、次の大問（なければ -1） */
-function next(i){for(var k=1;k<cur.p.length;k++){var j=(i+k)%cur.p.length;if(!cur.r.g[j])return j;}return -1;}
+function next(i){var L=ids(),n=L.indexOf(i);for(var k=1;k<L.length;k++){var j=L[(n+k)%L.length];if(!cur.r.g[j])return j;}return -1;}
 /* 採点の結果：何問中何問正解か */
 function banner(p,m){var ok=p.q.filter(function(q,j){return m[j]===q.a;}).length;
   return '<div class="hv-mark" data-ok="'+ok+'" data-n="'+p.q.length+'"><div class="big">'+p.q.length+'問中 <b>'+ok+'</b>問 正解'+(ok===p.q.length?'<em>全問正解！</em>':"")+'</div>'+
@@ -209,12 +220,14 @@ function script(L,tr){var n=0;
   return '<div class="hv-sc'+(L[0][0]?"":cur.p[cur.i].ear?" pl":" nn")+'">'+L.map(function(l){
     var t=esc(l[1]).replace(/_|\{[^}]+\}/g,function(){return gap(String(++n));});
     return '<div class="l">'+(l[0]?'<b class="w">'+esc(l[0])+'</b>':'')+'<div>'+t+(tr?'<div class="ja hv-tr">'+esc(l[2])+'</div>':"")+(l[3]?'<div class="ja hv-h">'+esc(l[3])+'</div>':"")+'</div></div>';}).join("")+'</div>';}
+/* × は、仏検なら開始画面へ、読み物なら目次へ */
+function back(){stop();clk.on=false;save();if(cur.r.done)home();else intro();}
 function frame(p,i,h,bn){var ex=!cur.d.steps,r=cur.r;
-  app.innerHTML='<main class="hv"><div class="hv-top"><button type="button" class="hv-x" aria-label="目次へ">×</button><span>'+esc(title(cur.d))+'</span>'+(ex?(p.ear||r.done?"":'<span class="clk" id="clk"></span>'):'<span class="clk">'+(i+1)+' / '+cur.p.length+'</span>')+'</div>'+
-    (ex?'<nav class="hv-nav">'+cur.p.map(function(q,j){return '<button type="button" class="'+(j===i?"now":"")+(r.g[j]?" fin":"")+'" aria-label="大問 '+q.no+'">'+q.no+'</button>';}).join("")+'</nav>':"")+
+  app.innerHTML='<main class="hv"><div class="hv-top"><button type="button" class="hv-x" aria-label="目次へ">×</button><span>'+esc(title(cur.d))+'</span>'+(ex?(p.ear||shut()?"":'<span class="clk" id="clk"></span>'):'<span class="clk">'+(i+1)+' / '+cur.p.length+'</span>')+'</div>'+
+    (ex?'<nav class="hv-nav">'+ids().map(function(j){var q=cur.p[j];return '<button type="button" data-i="'+j+'" class="'+(j===i?"now":"")+(r.g[j]?" fin":"")+'" aria-label="大問 '+q.no+'">'+q.no+'</button>';}).join("")+'</nav>':"")+
     bn+'<div class="hv-hd">'+(ex?'<span class="box">'+p.no+'</span><p>'+RULE[p.k]+'</p>':'<h2>'+(p.k==="acc"?"Lecture "+p.x.t.replace(/^Lecture /,""):esc(p.g))+'</h2>'+(p.k==="acc"&&!r.g[i]&&!r.done?'<button type="button" class="hv-tx-btn" id="sk">とばす</button>':""))+'</div>'+
     (p.ear?'<div class="hv-plays">'+playBtn()+(p.k==="w1"?playBtn(1):"")+'</div>':"")+h+'</main>';
-  $(".hv-x").onclick=home;$$(".hv-nav button").forEach(function(b,j){b.onclick=function(){show(j);};});drawClk();window.scrollTo(0,0);}
+  $(".hv-x").onclick=ex?back:home;$$(".hv-nav button").forEach(function(b){b.onclick=function(){show(+b.dataset.i);};});drawClk();window.scrollTo(0,0);}
 
 /* ---- 読みもの：文を押すと訳と音 ---- */
 function readHTML(x){return '<div class="hv-rd"><h3>'+esc(x.t)+(x.tj?'<small>'+esc(x.tj)+'</small>':"")+'</h3><div class="hv-plays">'+(canSay()?playBtn():"")+'<button type="button" class="hv-tx-btn" id="tr">全文の訳</button></div>'+
@@ -240,25 +253,32 @@ function dlg(p,i){var x=p.x,r=cur.r,n=0,miss=0,log=[];
   draw();if(canSay())utter(x.turns[0].p,.92,.8);}
 
 /* ---- 結果 ---- */
-function tally(){var ok=0,n=0,pt=0,max=0,rows=[];cur.p.forEach(function(p,i){var a,b;
+function tally(L){var ok=0,n=0,pt=0,max=0,rows=[];(L||cur.p.map(function(p,i){return i;})).forEach(function(i){var p=cur.p[i],a,b;
     if(p.k==="dlg"){b=p.x.turns.length;a=(cur.r.dl||{})[i]||0;}else{b=p.q.length;a=right(p,i,cur.r);}
-    if(cur.d.steps&&!cur.r.g[i]){rows.push([p,null]);return;}
-    ok+=a;n+=b;pt+=a*p.pt;max+=b*p.pt;rows.push([p,a,b]);});
+    if(cur.d.steps&&!cur.r.g[i]){rows.push([p,null,0,i]);return;}
+    ok+=a;n+=b;pt+=a*p.pt;max+=b*p.pt;rows.push([p,a,b,i]);});
   return {ok:ok,n:n,pt:pt,max:max,rows:rows};}
-function finish(){var r=cur.r,d=cur.d,t=tally();clk.on=false;r.done=true;r.score=t.pt;r.i=null;save();
+/* 区切り（読み物は1回）が終わったところ */
+function finish(){var r=cur.r,d=cur.d,ex=!d.steps,L=ids(),t=tally(L);clk.on=false;r.i=null;
+  if(ex){r.dn[cur.k]=1;r.done=parts().every(function(z){return r.dn[z.n];});}else r.done=true;
+  if(r.done)r.score=tally().pt;save();
   if(window.Quiz){var ms=[],time=window.NLStudy?NLStudy.take():0,k=t.n>50?50/t.n:1;
-    cur.p.forEach(function(p,i){if(p.k==="dlg"||!r.g[i])return;p.q.forEach(function(q,j){var v=(r.m[i]||[])[j];if(v!==q.a&&ms.length<50)ms.push({full:q.h.replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim()||p.no+" ("+(j+1)+")",verb:"冬"+d.no,chosen:q.o[v]||"",answer:q.o[q.a]});});});
-    Quiz.markToday();if(t.n)Quiz.submit("grammar",{section:"冬休み "+(d.steps?"読み物":"仏検"+d.lv+"形式")+" "+d.no,mode:"choice",durMs:Math.round(time),score:Math.round(t.ok*k),total:Math.round(t.n*k),timeAttack:false,timeMs:null,misses:ms});}
+    L.forEach(function(i){var p=cur.p[i];if(p.k==="dlg"||!r.g[i])return;p.q.forEach(function(q,j){var v=(r.m[i]||[])[j];if(v!==q.a&&ms.length<50)ms.push({full:q.h.replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim()||p.no+" ("+(j+1)+")",verb:"冬"+d.no,chosen:q.o[v]||"",answer:q.o[q.a]});});});
+    Quiz.markToday();if(t.n)Quiz.submit("grammar",{section:"冬休み "+(ex?"仏検"+d.lv+"形式 "+d.no+"-"+(cur.k+1):"読み物 "+d.no),mode:"choice",durMs:Math.round(time),score:Math.round(t.ok*k),total:Math.round(t.n*k),timeAttack:false,timeMs:null,misses:ms});}
   result();}
-function result(){stop();clk.on=false;var t=tally(),d=cur.d,r=cur.r,ex=!d.steps,line=Math.ceil(t.max*.6);
-  app.innerHTML='<main class="hv hv-res"><div class="hv-top"><button type="button" class="hv-x" aria-label="目次へ">×</button><span>'+esc(title(d))+'</span></div>'+
-    '<div class="big">'+t.pt+'<small> / '+t.max+'点</small></div>'+
-    (ex?'<p class="ps'+(t.pt>=line?" ok":"")+'">'+(t.pt>=line?"合格ラインをこえました！":"合格ラインまで、あと"+(line-t.pt)+"点")+'<small>6割＝'+line+'点</small></p>'+(r.t!=null?'<p class="tm">筆記の時間　<b>'+mmss(r.t)+'</b>　（本番は'+d.lim+'分）</p>':""):"")+
-    '<div class="tb">'+t.rows.map(function(w,i){var p=w[0];
-      return '<button type="button"'+(w[1]==null?" disabled":"")+'><span>'+(ex?'<i>'+p.no+'</i>'+NAME[p.k]:(p.k==="acc"?"Lecture "+p.x.t.replace(/^Lecture /,""):esc(p.g)))+'</span>'+(w[1]==null?"<b>―</b>":'<b class="'+(w[1]<w[2]?"x":"")+'">'+w[2]+'問中 '+w[1]+'問</b>')+'</button>';}).join("")+'</div>'+
-    '<button type="button" class="hv-go sub" id="again">もう一度</button></main>';
-  $(".hv-x").onclick=home;$("#again").onclick=restart;
-  $$(".tb button").forEach(function(b,i){b.onclick=function(){show(i);};});window.scrollTo(0,0);}
+/* 仏検は、区切りごとの結果。全部終わったら1回分の合計 */
+function result(){stop();clk.on=false;var d=cur.d,r=cur.r,ex=!d.steps,all=!ex||r.done,z=all?null:part(),t=tally(z?z.id:null),line=Math.ceil(t.max*.6),
+    nx=z&&parts().filter(function(y){return !r.dn[y.n];})[0],ms=0;
+  if(ex)parts().forEach(function(y){ms+=r.tp[y.n]||0;});
+  app.innerHTML='<main class="hv hv-res"><div class="hv-top"><button type="button" class="hv-x" aria-label="もどる">×</button><span>'+esc(title(d))+'</span></div>'+
+    (z?'<h1>'+z.t+'</h1>':"")+'<div class="big">'+t.pt+'<small> / '+t.max+'点</small></div>'+
+    (!ex?"":z?(z.m?'<p class="tm">時間　<b>'+mmss(r.tp[z.n]||0)+'</b> / '+z.m+'分</p>':""):
+      '<p class="ps'+(t.pt>=line?" ok":"")+'">'+(t.pt>=line?"合格ラインをこえました！":"合格ラインまで、あと"+(line-t.pt)+"点")+'<small>6割＝'+line+'点</small></p>'+(ms?'<p class="tm">筆記の時間　<b>'+mmss(ms)+'</b></p>':""))+
+    '<div class="tb">'+t.rows.map(function(w){var p=w[0];
+      return '<button type="button" data-i="'+w[3]+'"'+(w[1]==null?" disabled":"")+'><span>'+(ex?'<i>'+p.no+'</i>'+NAME[p.k]:(p.k==="acc"?"Lecture "+p.x.t.replace(/^Lecture /,""):esc(p.g)))+'</span>'+(w[1]==null?"<b>―</b>":'<b class="'+(w[1]<w[2]?"x":"")+'">'+w[2]+'問中 '+w[1]+'問</b>')+'</button>';}).join("")+'</div>'+
+    (nx?'<button type="button" class="hv-go nx" id="nx">'+nx.t+'へ</button>':all?'<button type="button" class="hv-go sub" id="again">もう一度</button>':"")+'</main>';
+  $(".hv-x").onclick=all?home:intro;if(nx)$("#nx").onclick=intro;if(all)$("#again").onclick=restart;
+  $$(".tb button").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(ex)cur.k=parts().filter(function(y){return y.id.indexOf(i)>=0;})[0].n;show(i);};});window.scrollTo(0,0);}
 
 document.addEventListener("DOMContentLoaded",function(){
   if(window.Quiz&&!Quiz.requireLogin())return;
