@@ -7,7 +7,10 @@ var app,KEY,S,cur=null;
 var $=function(q){return app.querySelector(q);},$$=function(q){return [].slice.call(app.querySelectorAll(q));};
 function esc(s){return String(s==null?"":s).replace(/ (?=[?!:;»])/g,"\u00a0").replace(/« /g,"«\u00a0").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-function load(){try{S=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){S={};}}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){S={};}
+  /* 12/26 に Lecture を入れかえた回は、そのページの古い答えだけを消す */
+  HA.forEach(function(d){var r=S[d.id],n=-1;if(!r||r.vr===2||d.no===3||d.no===4)return;r.vr=2;
+    d.steps.forEach(function(x){if(/^(read|dlg|acc|vid)$/.test(x.k))n++;if(x.k==="acc"||x.k==="vid"){if(r.g&&n in r.g){delete r.g[n];r.i=n;r.done=false;}if(r.m)delete r.m[n];if(r.rd)delete r.rd[n];}});});}
 function isFr(s){return !/[぀-ヿ㐀-鿿]/.test(s);}
 /* 選択肢はランダムに並べる。種（r.s）は「もう一度」のたびに変わり、途中で閉じても並びは変わらない */
 var seed=1;
@@ -91,7 +94,7 @@ function items(p){var x=p.x,k=p.k;
 function pagesA(d){var out=[],g="",p=null;
   d.steps.forEach(function(x){
     if(x.k==="g"){g=x.t;return;}
-    if(x.k==="read"||x.k==="dlg"||x.k==="acc"){p={k:x.k,g:g,x:x,q:[],pt:1};out.push(p);return;}
+    if(x.k==="read"||x.k==="dlg"||x.k==="acc"||x.k==="vid"){p={k:x.k,g:g,x:x,q:[],pt:1};out.push(p);return;}
     var t=x.k==="tf",o=t?["一致する","一致しない"]:mix(x.o);
     p.q.push({h:esc(x.q),o:o,a:t?(x.a?0:1):o.indexOf(x.o[0]),e:x.ex,tf:t,ja:!isFr(x.q)});});
   return out.map(layout);}
@@ -118,7 +121,7 @@ function ids(){return cur.d.steps?cur.p.map(function(p,i){return i;}):part().id;
 function shut(){return cur.d.steps?!!cur.r.done:!!cur.r.dn[cur.k];}
 function start(id){var d=find(id),r=S[id],sd=(r&&r.s)||1+Math.floor(Math.random()*2e9),
     ear=r?(r.ear!=null?r.ear:r.len>9):canSay(),p=pages(d,sd,ear);
-  if(!r||r.len!==p.length)r=S[id]={i:0,len:p.length,s:sd,ear:ear,m:{},g:{}};
+  if(!r||r.len!==p.length)r=S[id]={vr:2,i:0,len:p.length,s:sd,ear:ear,m:{},g:{}};
   cur={d:d,p:p,base:p,r:r,k:null,re:null};cur.p=p.map(function(x,i){return again(i);});
   if(d.steps){if(window.NLStudy)NLStudy.take();return r.done?result():show(r.i||0);}
   r.ear=ear;r.tp=r.tp||{};if(!r.dn){r.dn={};if(r.done)parts().forEach(function(z){r.dn[z.n]=1;});}
@@ -171,6 +174,8 @@ function show(i){stop();if(cur.re!==i)drop();var p=cur.p[i],r=cur.r,ex=!cur.d.st
   if(p.k==="read")h+=readHTML(x);
   if(p.k==="dlg")h+=script(x.turns.reduce(function(a,t){a.push(["",t.p,t.pj],["",t.o[0],t.j,t.h]);return a;},[]),true);
   if(p.k==="acc")h+='<p class="hv-ref">教科書 p. '+x.p+'<br><b>'+esc(x.d)+'</b></p>'+gloss(x.gl);
+  if(p.k==="vid")h+='<div class="hv-vid"><iframe src="https://www.youtube-nocookie.com/embed/'+x.v+'?rel=0&amp;playsinline=1&amp;cc_load_policy=1&amp;cc_lang_pref=fr&amp;hl=ja" title="'+esc(x.t)+'" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
+    '<p class="hv-ref"><b lang="fr">'+esc(x.t)+'</b><br><a href="https://www.youtube.com/watch?v='+x.v+'" target="_blank" rel="noopener">'+esc(x.by)+'（YouTube）</a></p>'+gloss(x.gl);
   if(p.k==="d8"||p.k==="e6"||p.k==="e5"){var n=0;h+='<div class="hv-tx">'+x.p.map(function(t,j){return '<p>'+esc(t).replace(/_/g,function(){return gap(String(++n));})+'</p>'+(g?'<p class="ja hv-tr">'+esc(x.j[j])+'</p>':"");}).join("")+'</div>'+gloss(x.gl,"* ");}
   if(p.k==="d9"||p.k==="l1"||p.k==="e7"||p.k==="w1")h+=script(x.l,g)+gloss(x.gl,"* ");
   if((p.k==="l3"||p.k==="w2"||p.k==="w3")&&g)h+=script(x.l,true);
@@ -239,7 +244,7 @@ function back(){stop();clk.on=false;save();if(cur.r.done)home();else intro();}
 function frame(p,i,h,bn){var ex=!cur.d.steps,r=cur.r;
   app.innerHTML='<main class="hv"><div class="hv-top"><button type="button" class="hv-x" aria-label="目次へ">×</button><span>'+esc(title(cur.d))+'</span>'+(ex?(p.ear||shut()?"":'<span class="clk" id="clk"></span>'):'<span class="clk">'+(i+1)+' / '+cur.p.length+'</span>')+'</div>'+
     (ex?'<nav class="hv-nav">'+ids().map(function(j){var q=cur.p[j];return '<button type="button" data-i="'+j+'" class="'+(j===i?"now":"")+(r.g[j]?" fin":"")+'" aria-label="大問 '+q.no+'">'+q.no+'</button>';}).join("")+'</nav>':"")+
-    bn+'<div class="hv-hd">'+(ex?'<span class="box">'+p.no+'</span><p>'+RULE[p.k]+'</p>':'<h2>'+(p.k==="acc"?"Lecture "+p.x.t.replace(/^Lecture /,""):esc(p.g))+'</h2>'+(p.k==="acc"&&!r.g[i]&&!r.done?'<button type="button" class="hv-tx-btn" id="sk">とばす</button>':""))+'</div>'+
+    bn+'<div class="hv-hd">'+(ex?'<span class="box">'+p.no+'</span><p>'+RULE[p.k]+'</p>':'<h2>'+(p.k==="acc"?"Lecture "+p.x.t.replace(/^Lecture /,""):esc(p.g))+'</h2>'+((p.k==="acc"||p.k==="vid")&&!r.g[i]&&!r.done?'<button type="button" class="hv-tx-btn" id="sk">とばす</button>':""))+'</div>'+
     (p.ear?'<div class="hv-plays">'+playBtn()+(p.k==="w1"?playBtn(1):"")+'</div>':"")+h+'</main>';
   $(".hv-x").onclick=ex?back:home;$$(".hv-nav button").forEach(function(b){b.onclick=function(){show(+b.dataset.i);};});drawClk();window.scrollTo(0,0);}
 

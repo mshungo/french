@@ -147,6 +147,7 @@ html body::before,html body::after{display:none;}
 .rl{margin:0 0 10px;cursor:pointer;}.rl .ja{display:none;color:var(--g);}
 .rl.open .ja,.all .rl .ja{display:block;}.rl.say{background:#ffe9a8;}
 .hv-src{font-size:13px;color:var(--g);}
+.hv-vid{position:relative;aspect-ratio:16/9;margin:0 0 14px;background:#000;}.hv-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}.hv-ref a{color:inherit;}
 .hv-ref{font-size:16px;margin:0 0 24px;}.hv-ref b{font-size:20px;}
 /* 開始画面 */
 .hv-in h1{margin:6px 0 0;font-size:24px;line-height:1.4;}

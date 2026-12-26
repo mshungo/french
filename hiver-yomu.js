@@ -1,5 +1,6 @@
 /* 読む・話す（7回）。読みものは新しく書いたもの。③⑤⑦のおまけは、著作権の切れた作品をやさしく書き直したもの。
-   教科書の Lecture は本文をのせず、ページと問いだけをのせる。
+   教科書の Lecture（授業で扱っていないものだけ）は本文をのせず、ページと問いだけをのせる。
+   vid：YouTube の埋め込み。せりふは書き起こさない。
    c：o[0] が正解／tf：a=1 が○／dlg：o[0] が正しい返事、h はまちがえたときの助言 */
 var HA=[
 {id:"a1",no:1,t:"駅で",steps:[
@@ -28,9 +29,10 @@ var HA=[
   {p:"Il y a un train à sept heures et un train à neuf heures.",pj:"7時と9時の電車があります。",o:["Je prends le train de neuf heures.","Il est neuf heures.","J'ai neuf ans."],j:"9時の電車にします。",h:"どちらの電車に乗るかを答えます。"},
   {p:"Ça fait quarante-deux euros. Vous payez comment ?",pj:"42ユーロです。お支払いは？",o:["Par carte, s'il vous plaît.","C'est combien ?","Très bien, et vous ?"],j:"カードでお願いします。",h:"comment は「どうやって」なので、支払い方を答えます。"},
   {p:"Voilà votre billet. Bon voyage !",pj:"切符です。よいご旅行を！",o:["Merci, au revoir !","Bonjour, enchantée.","Je voudrais dormir."],j:"ありがとうございます。さようなら！",h:"切符を受け取って、別れるところです。"}]},
- {k:"acc",t:"Lecture 4 A",p:87,d:"À un guichet de la gare de l'Est",n:2},
- {k:"c",q:"お客は、どうして始発の TGV に乗れないのですか。",o:["席が売り切れたから","時間に間に合わないから","値段が高いから"],ex:"最後の席が売れたばかりでした。"},
- {k:"c",q:"お客は何で支払いますか。",o:["現金","カード","小切手"],ex:"en liquide は「現金で」です。"}]},
+ {k:"acc",t:"Lecture 5 B",p:88,d:"フランスを旅行中のジョンの葉書",n:3},
+ {k:"c",q:"ジョンはだれと旅行していますか。",o:["両親","友だち","ひとり"],ex:"mes parents と書いてあります。"},
+ {k:"c",q:"ジョンがフランス語で話しかけると、人々はどうしますか。",o:["英語で答える","フランス語で答える","何も言わない"],ex:"en anglais は「英語で」です。"},
+ {k:"c",q:"フランスの次はどこの国へ行きますか。",o:["ベルギー","イギリス","スイス"],ex:"la Belgique はベルギーです。"}]},
 
 {id:"a2",no:2,t:"リヨンからの絵はがき",steps:[
  {k:"g",t:"ハナの冬休み ②"},
@@ -59,10 +61,10 @@ var HA=[
   {p:"C'est pour offrir ?",pj:"贈りものですか。",o:["Non, c'est pour moi.","Non, il est midi.","Oui, il fait froid."],j:"いいえ、自分用です。",h:"offrir は「贈る」です。だれのためのものかを答えます。"},
   {p:"Ça fait douze euros cinquante.",pj:"12ユーロ50です。",o:["Voilà.","Il est midi et demi.","Nous sommes douze."],j:"はい、どうぞ。",h:"お金をわたすところです。"},
   {p:"Merci, bonne journée !",pj:"ありがとうございます。よい一日を！",o:["Merci, vous aussi !","Bonne nuit !","Enchantée !"],j:"ありがとう、あなたも！",h:"「あなたもよい一日を」と返します。"}]},
- {k:"acc",t:"Lecture 5 B",p:88,d:"フランスを旅行中のジョンの葉書",n:3},
- {k:"c",q:"ジョンはだれと旅行していますか。",o:["両親","友だち","ひとり"],ex:"mes parents と書いてあります。"},
- {k:"c",q:"ジョンがフランス語で話しかけると、人々はどうしますか。",o:["英語で答える","フランス語で答える","何も言わない"],ex:"en anglais は「英語で」です。"},
- {k:"c",q:"フランスの次はどこの国へ行きますか。",o:["ベルギー","イギリス","スイス"],ex:"la Belgique はベルギーです。"}]},
+ {k:"acc",t:"Lecture 6 B",p:89,d:"エミリーが幼なじみのセシルにあてた手紙",n:3},
+ {k:"c",q:"エミリーは今、だれといっしょに住んでいますか。",o:["おばさんと猫","セシル","作家のエリック"],ex:"Maurice は猫の名前、ma tante は「おばさん」です。"},
+ {k:"c",q:"作家と会うのは何時ですか。",o:["17時","15時","19時"],ex:"15時は、セシルに来てほしい時間です。"},
+ {k:"c",q:"on y va の y はどこを指していますか。",o:["作家と会うカフェ","おばさんの家","ローマ"],ex:"y は「そこへ」で、待ち合わせのカフェのことです。"}]},
 
 {id:"a3",no:3,t:"パン屋さんの一日",steps:[
  {k:"g",t:"ハナの冬休み ③"},
@@ -166,10 +168,10 @@ var HA=[
   {p:"Alors, il vous va bien ?",pj:"いかがですか、お似合いですか。",o:["Il est trop grand. Vous avez plus petit ?","Je vais bien, merci.","Il va à la gare."],j:"大きすぎます。もっと小さいのはありますか。",h:"aller bien à は「〜に似合う、合う」という意味で、il はセーターを指しています。"},
   {p:"Oui, voilà. C'est le pull que nos clients préfèrent.",pj:"はい、どうぞ。お客さまにいちばん人気のセーターです。",o:["Parfait, je le prends.","Parfait, je la prends.","Parfait, je lui prends."],j:"ぴったりです、これにします。",h:"le pull は男性名詞で、prendre の直接目的語になります。"},
   {p:"Vous avez besoin d'un sac ?",pj:"袋はご入り用ですか。",o:["Non, merci. J'en ai un.","Non, merci. J'y suis.","Non, merci. Je l'est."],j:"いいえ、けっこうです。1枚持っています。",h:"un sac の「un」を残して言うときは、en を使います。"}]},
- {k:"acc",t:"Lecture 9 A",p:92,d:"Enquête de police",n:3,gl:[["mince(s)","わずかな"],["le véhicule","車"],["le butin","盗んだ品物"]]},
- {k:"c",q:"どろぼうはどこに入りましたか。",o:["宝石店","銀行","美術館"],ex:"une bijouterie は「宝石店」です。"},
- {k:"c",q:"監視カメラの映像から何がわかりましたか。",o:["何もわからなかった","犯人の顔","車の番号"],ex:"ne ... rien で「何も〜ない」です。"},
- {k:"c",q:"犯人は何人でしたか。",o:["3人","2人","24人"],ex:"trois individus と書いてあります。"},
+ {k:"acc",t:"Lecture 7 B",p:90,d:"エミリーとセシルが作家のエリックに会う",n:3},
+ {k:"c",q:"エミリーとセシルは、エリックをどのくらい待ちましたか。",o:["着いたばかりだった","1時間以上","30分"],ex:"「1時間以上」は冗談で、venir de は「〜したばかり」です。"},
+ {k:"c",q:"エミリーは、どうして夏にローマからパリへもどるのですか。",o:["ローマの夏は暑すぎるから","パリで働くから","猫がパリを好きだから"],ex:"trop chaud は「暑すぎる」です。"},
+ {k:"c",q:"セシルは週末、2人をどこへ招待しますか。",o:["祖母の家","自分のアパート","パリのレストラン"],ex:"オンフルールにある祖母の家です。"},
  {k:"g",t:"ユゴー『レ・ミゼラブル』から"},
  {k:"read",t:"Cosette et la poupée",tj:"コゼットと人形",lines:[
   ["Cosette avait huit ans. Elle habitait chez les Thénardier, qui avaient une auberge.","コゼットは8歳で、宿屋をしているテナルディエの家に住んでいた。"],
@@ -213,10 +215,12 @@ var HA=[
   {p:"Alors, prends le train ! Tu y seras à quelle heure ?",pj:"それなら電車にしなよ！ 向こうには何時に着く？",o:["J'y serai à midi.","J'en serai à midi.","Je le serai à midi."],j:"お昼には着いてるよ。",h:"「そこに」は y で表します。"},
   {p:"Et après les vacances, tu auras des examens ?",pj:"休みが終わったら、試験があるの？",o:["Oui, j'en aurai trois.","Oui, j'y aurai trois.","Oui, je les aurai trois."],j:"うん、3つある。",h:"数のついた名詞は en で受けて、trois だけを後ろに残します。"},
   {p:"Courage ! Et bonne année !",pj:"がんばって！ それから、よいお年を！",o:["Merci, bonne année à toi aussi !","Merci, bon anniversaire !","Merci, bon appétit !"],j:"ありがとう、よいお年を！",h:"新年の挨拶を返します。"}]},
- {k:"acc",t:"Lecture 10 A",p:93,d:"Cézanne peint",n:3},
- {k:"c",q:"画家はいつ道具を置きますか。",o:["合う場所に着いたあと","家を出る前","描き終わったあと"],ex:"前未来なので、場所に着くほうが先です。"},
- {k:"tf",q:"Paul peint dehors même quand il pleut.",a:1,ex:"風も雨もこわがらずに描いています。"},
- {k:"c",q:"夜、アトリエで何をしますか。",o:["絵の細かいところを直す","新しい絵を描き始める","道具を片づける"],ex:"corriger は「直す」です。"}]},
+ {k:"g",t:"動画を見る"},
+ {k:"vid",v:"zsHail1ZJ0M",t:"Comment se souhaite-t-on la bonne année dans le monde ?",by:"1 jour, 1 question",gl:[["vêtu(e) de","〜を着た"],["la vaisselle","食器"],["jeter","投げる"],["un voisin","近所の人"],["une pièce","硬貨"],["une assiette","皿"]]},
+ {k:"c",q:"ブラジルの人たちは、何色の服で新年を祝いますか。",o:["白","赤","黄色"],ex:"vêtus de blanc は「白い服を着て」です。"},
+ {k:"c",q:"南イタリアでは、窓から何を投げますか。",o:["古い食器","花","お菓子"],ex:"古いものを捨てて、去年に別れを告げます。"},
+ {k:"c",q:"デンマークの人たちは何をしますか。",o:["近所の家のドアをたたく","近所の人に手紙を書く","海で泳ぐ"],ex:"les portes des voisins は「近所の家のドア」です。"},
+ {k:"c",q:"ベルギーの人たちは、皿の下に何を置きますか。",o:["硬貨","手紙","チョコレート"],ex:"お金に恵まれるように、une pièce de monnaie を置きます。"}]},
 
 {id:"a7",no:7,t:"もしも猫が話せたら",steps:[
  {k:"g",t:"ハナの冬休み ⑦"},
@@ -244,9 +248,12 @@ var HA=[
   {p:"Et si tu étais un animal ?",pj:"じゃあ、もし動物だったら？",o:["Je serais un chat.","Si je serais un chat.","Je suis allée au zoo."],j:"猫かな。",h:"si のあとには条件法を使いません。答えのほうを条件法にします。"},
   {p:"Moi aussi ! Ah, j'aurais dû prendre un gâteau...",pj:"私も！ ああ、ケーキも頼めばよかった……。",o:["On en prend un ?","On y prend un ?","On le prend un ?"],j:"ひとつ頼む？",h:"un を残して「ケーキをひとつ」と言うときは、en を使います。"},
   {p:"Bonne idée ! Merci, c'était super.",pj:"いいね！ ありがとう、楽しかった。",o:["Avec plaisir ! À bientôt !","Enchantée ! Je m'appelle Hana.","Bonjour, ça va ?"],j:"こちらこそ！ またね！",h:"別れるときの挨拶です。"}]},
- {k:"acc",t:"Lecture 11 A",p:94,d:"古い家の改装",n:2,gl:[["se retrouver seul(e)","ひとりになる"],["se prélasser","のんびりくつろぐ"],["un match de foot","サッカーの試合"]]},
- {k:"c",q:"カミーユは、なぜ壁を取り壊したいのですか。",o:["台所でひとりきりにならずにすむから","テレビを大きくしたいから","音がうるさいから"],ex:"台所と居間がつながれば、ひとりになりません。"},
- {k:"c",q:"アントワーヌは小さな部屋を何にしたいですか。",o:["仕事部屋","衣装部屋","台所"],ex:"衣装部屋にしたいのはカミーユです。"},
+ {k:"g",t:"動画を見る"},
+ {k:"vid",v:"FumYvdQrVSg",t:"Pourquoi mange-t-on des galettes en janvier ?",by:"1 jour, 1 question",gl:[["une fève","フェーヴ（ガレットにかくす小さな人形）"],["caché(e)","かくされた"],["une couronne","冠"],["l'Épiphanie","公現祭"],["un haricot sec","干した豆"]]},
+ {k:"c",q:"ガレットを切り分けるとき、いちばん年下の人はどこに入りますか。",o:["テーブルの下","台所","カーテンのうしろ"],ex:"sous la table は「テーブルの下に」です。"},
+ {k:"c",q:"フェーヴを見つけた人は、何をもらえますか。",o:["冠","お金","もう1つのガレット"],ex:"冠をかぶって、王さまか女王さまになります。"},
+ {k:"c",q:"公現祭はいつごろですか。",o:["1月6日","12月25日","1月1日"],ex:"12月25日はイエスが生まれたとされる日です。"},
+ {k:"c",q:"古代ローマでは、菓子の中に何をかくしましたか。",o:["豆","指輪","硬貨"],ex:"fève はもともと「そら豆」という意味です。"},
  {k:"g",t:"ペローの昔話から"},
  {k:"read",t:"Le Chat botté",tj:"長靴をはいた猫",lines:[
   ["Un jeune homme était très pauvre. Il avait seulement un chat.","猫を1匹しか持っていない、とても貧しい若者がいた。"],
