@@ -6,20 +6,44 @@ html body::before,html body::after{display:none;}
 .hv button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 .hv .fr,.hv .hv-tx,.hv .hv-sc,.hv .rl{font-size:19px;line-height:1.55;}
 .hv .ja{font-size:15px;line-height:1.65;}
-/* 目次 */
-.hv-home{padding-top:44px;}
-.hv-home h1{font-size:17px;font-weight:400;margin:0 0 34px;}
-.hv-home h2{font-size:30px;font-weight:700;line-height:1.3;margin:0 0 18px;}
-.hv-no{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 0 58px;}
+/* 目次：冬の空と雪。色は空の青・仏検の朱・読み物の緑だけ */
+.hv.hv-home{max-width:none;padding:0;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;color:#1f2f46;}
+.hv-home header{position:relative;overflow:hidden;padding:64px 24px 84px;text-align:center;color:#fff;background:linear-gradient(#2a6db0 calc(100% - 6px),#fff 0);}
+.hv-home header::before{content:"";position:absolute;inset:-260px 0 0;background:
+  radial-gradient(circle at 18px 30px,#fff 3.0px,transparent 3.7px),
+  radial-gradient(circle at 96px 12px,#fff 1.8px,transparent 2.5px),
+  radial-gradient(circle at 171px 52px,#fff 4.2px,transparent 4.9px),
+  radial-gradient(circle at 228px 101px,#fff 2.2px,transparent 2.9px),
+  radial-gradient(circle at 57px 118px,#fff 2.0px,transparent 2.7px),
+  radial-gradient(circle at 133px 139px,#fff 3.2px,transparent 3.9px),
+  radial-gradient(circle at 24px 196px,#fff 4.0px,transparent 4.7px),
+  radial-gradient(circle at 201px 187px,#fff 1.8px,transparent 2.5px),
+  radial-gradient(circle at 88px 229px,#fff 2.6px,transparent 3.3px),
+  radial-gradient(circle at 247px 243px,#fff 3.4px,transparent 4.1px),
+  radial-gradient(circle at 155px 226px,#fff 1.6px,transparent 2.3px),
+  radial-gradient(circle at 262px 22px,#fff 2.4px,transparent 3.1px);
+  background-size:280px 260px;animation:hvsnow 16s linear infinite;}
+@keyframes hvsnow{to{transform:translateY(260px);}}
+@media(prefers-reduced-motion:reduce){.hv-home header::before{animation:none;}}
+.hv-home header::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-46px;height:84px;background:#fff;border-radius:50% 50% 0 0;}
+.hv-home header>*{position:relative;z-index:1;text-shadow:0 0 10px #2a6db0,0 0 5px #2a6db0;}
+.hv-home header p{margin:0 0 4px;font-size:20px;font-weight:700;}
+.hv-home h1{margin:0;font-size:42px;font-weight:900;line-height:1.3;}
+.hv-home section,.hv-home footer{max-width:600px;margin:0 auto;padding:26px 22px 34px;box-sizing:border-box;}
+.hv-home h2{margin:0 0 8px;font-size:34px;font-weight:900;line-height:1.3;}
+.ex h2{color:#d8432b;}.rd h2{color:#1d7f5f;}
+.hv-home section>p{text-wrap:pretty;word-break:auto-phrase;margin:0 0 22px;font-size:16px;line-height:1.85;}
+.hv-no{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
 .hv-no button{text-align:center;}
-.hv-no i{display:flex;align-items:center;justify-content:center;width:100%;max-width:40px;height:58px;margin:0 auto;border:1.5px solid var(--k);border-radius:50%;font-style:normal;font-size:23px;box-sizing:border-box;}
-.hv-no .done i{background:var(--k);color:#fff;}
-.hv-no small{display:block;height:24px;font-size:15px;line-height:24px;color:var(--red);}
-.hv-home h2+.hv-list{margin-top:-8px;}
-.hv-list button{display:flex;gap:14px;align-items:baseline;width:100%;padding:12px 0;border-bottom:1px solid var(--l);font-size:17px;}
-.hv-list span{width:14px;color:var(--g);}
-.hv-list small{margin-left:auto;font-size:15px;color:var(--red);}
-.hv-home-link{display:inline-block;margin-top:34px;color:var(--g);}
+.hv-no i{display:flex;align-items:center;justify-content:center;width:100%;max-width:58px;height:60px;margin:0 auto;border:2.5px solid #d8432b;border-radius:50%;color:#d8432b;font-style:normal;font-size:25px;font-weight:900;box-sizing:border-box;}
+.hv-no .done i{background:#d8432b;color:#fff;}
+.hv-no small{display:block;height:26px;font-size:14px;line-height:26px;font-weight:700;white-space:nowrap;}
+.hv-list button{display:flex;gap:14px;align-items:baseline;width:100%;padding:12px 0;border-bottom:1.5px solid #cfe3da;font-size:18px;font-weight:700;}
+.hv-list span{width:16px;color:#1d7f5f;font-size:22px;font-weight:900;}
+.hv-list small{margin-left:auto;font-size:14px;color:#1d7f5f;white-space:nowrap;}
+.hv-home footer{text-align:center;padding-top:14px;padding-bottom:44px;}
+.hv-home footer p{margin:0 0 26px;font-size:20px;font-weight:700;line-height:1.8;color:#2a6db0;}
+.hv-home-link{display:inline-block;color:#1f2f46;}
 /* ページの頭 */
 .hv-top{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--g);margin:0 0 18px;}
 .hv-top .pg{margin-left:auto;}

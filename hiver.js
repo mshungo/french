@@ -1,18 +1,18 @@
-/* 冬休みの自習：仏検3級形式（HB・hiver-toku.js）と、読む・話す（HA・hiver-yomu.js）。各7回。
+/* 冬休みの自習：仏検3級形式（HB・hiver-toku.js）と、読み物（HA・hiver-yomu.js）。各7回。
    1画面＝冊子の1ページ。全部に答えてから、そのページを採点する。
-   記録はこの端末（nlHiver_v2_<ID>）、結果は文法練習としてサーバーにも送る */
+   記録はこの端末（nlHiver_v3_<ID>）、結果は文法練習としてサーバーにも送る */
 (function(){
 "use strict";
-var app,KEY,S,cur=null,co=window.Intl?new Intl.Collator("fr"):null;
+var app,KEY,S,cur=null;
 var $=function(q){return app.querySelector(q);},$$=function(q){return [].slice.call(app.querySelectorAll(q));};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){S={};}}
-function abc(a){return a.slice().sort(co?co.compare:undefined);}
 function isFr(s){return !/[぀-ヿ㐀-鿿]/.test(s);}
-/* 日本語の選択肢は、いつも同じ（でも正解が先頭にかたよらない）順にする */
-function mix(a,seed){var h=0,i;for(i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;a=a.slice();for(i=a.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;var j=(h>>>8)%(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function opts(o,seed){return o.every(isFr)?abc(o):mix(o,seed);}
+/* 選択肢はランダムに並べる。種（r.s）は「もう一度」のたびに変わり、途中で閉じても並びは変わらない */
+var seed=1;
+function rnd(){seed=(seed+0x6D2B79F5)|0;var t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;}
+function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
 
 /* ---- 音声：端末のフランス語の声で読む ---- */
 var syn=window.speechSynthesis,FR=null,tok=0;
@@ -47,7 +47,7 @@ var RULE={
  l1:"会話を聞いて、（1）〜（5）に入るものを選んでください。",
  l3:"会話の内容に一致すれば①、しなければ②。"};
 var PT={d7:1,d8:1};
-function pages(d){
+function pages(d,sd){seed=sd||(S[d.id]&&S[d.id].s)||1;
   if(d.steps)return pagesA(d);
   var out=["d1","d2","d3","d4","d5","d6","d7","d8","d9"].map(function(k){return {k:k,no:k.charAt(1),x:d[k]};});
   if(canSay())out.push({k:"l1",no:"1",ear:1,x:d.l1},{k:"l3",no:"2",ear:1,x:d.l3});
@@ -56,38 +56,40 @@ function pages(d){
 function gap(t){return '<span class="gap">'+(t||"")+'</span>';}
 function items(p){var x=p.x,k=p.k;
   function it(h,o,a,j,e,f){return {h:h,o:o,a:o.indexOf(a),j:j,e:e,f:f};}
-  if(k==="d1")return x.map(function(q){return it('<div class="ja">'+esc(q[0])+'</div>'+esc(q[1]).replace("_",gap(esc(q[2].charAt(0)))),abc([q[2]].concat(q[3])),q[2]);});
-  if(k==="d2")return x.map(function(q){return it('<div class="ds">'+esc(q[0])+'</div><div class="ds">'+esc(q[1]).replace(/\{(.+)\}/,"(&nbsp;$1&nbsp;)")+'</div>',abc([q[2]].concat(q[3])),q[2],q[4],q[5]);});
-  if(k==="d3")return x.map(function(q){return it(esc(q[0]).replace("_",gap()),abc([q[1]].concat(q[2])),q[1],q[3],q[4]);});
-  if(k==="d5")return x.map(function(q){var w=q[1];return it(esc(q[0])+' <i class="sl">&nbsp;</i> <i class="sl">&nbsp;</i> <i class="sl">(　)</i> <i class="sl">&nbsp;</i> <i class="sl">&nbsp;</i>'+(q[2]==="."?".":" "+esc(q[2])),abc(w),w[2],q[3],q[4],esc(q[0]+" "+w.slice(0,2).join(" "))+" <b>"+esc(w[2])+"</b> "+esc(w.slice(3).join(" ")+(q[2]==="."?".":" "+q[2])));});
-  if(k==="d6")return x.map(function(q){return it('<div class="ab"><b>A</b>'+esc(q[0])+'</div><div class="ab"><b>B</b><i class="ln"></i></div><div class="ab"><b>A</b>'+esc(q[2])+'</div>',abc([q[1]].concat(q[3])),q[1],q[4]);});
-  if(k==="d4"||k==="d7"){p.bank=abc(x.q.map(function(q){return q[1];}).concat(x.x));return x.q.map(function(q){return it(esc(q[0]).replace("_",gap()),p.bank,q[1],q[2]);});}
-  if(k==="d9"){p.bank=abc(x.a.concat(x.x));return x.a.map(function(a){return it("",p.bank,a);});}
+  if(k==="d1")return x.map(function(q){return it('<div class="ja">'+esc(q[0])+'</div>'+esc(q[1]).replace("_",gap(esc(q[2].charAt(0)))),mix([q[2]].concat(q[3])),q[2]);});
+  if(k==="d2")return x.map(function(q){return it('<div class="ds">'+esc(q[0])+'</div><div class="ds">'+esc(q[1]).replace(/\{(.+)\}/,"(&nbsp;$1&nbsp;)")+'</div>',mix([q[2]].concat(q[3])),q[2],q[4],q[5]);});
+  if(k==="d3")return x.map(function(q){return it(esc(q[0]).replace("_",gap()),mix([q[1]].concat(q[2])),q[1],q[3],q[4]);});
+  if(k==="d5")return x.map(function(q){var w=q[1];return it(esc(q[0])+' <i class="sl">&nbsp;</i> <i class="sl">&nbsp;</i> <i class="sl">(　)</i> <i class="sl">&nbsp;</i> <i class="sl">&nbsp;</i>'+(q[2]==="."?".":" "+esc(q[2])),mix(w),w[2],q[3],q[4],esc(q[0]+" "+w.slice(0,2).join(" "))+" <b>"+esc(w[2])+"</b> "+esc(w.slice(3).join(" ")+(q[2]==="."?".":" "+q[2])));});
+  if(k==="d6")return x.map(function(q){return it('<div class="ab"><b>A</b>'+esc(q[0])+'</div><div class="ab"><b>B</b><i class="ln"></i></div><div class="ab"><b>A</b>'+esc(q[2])+'</div>',mix([q[1]].concat(q[3])),q[1],q[4]);});
+  if(k==="d4"||k==="d7"){p.bank=mix(x.q.map(function(q){return q[1];}).concat(x.x));return x.q.map(function(q){return it(esc(q[0]).replace("_",gap()),p.bank,q[1],q[2]);});}
+  if(k==="d9"){p.bank=mix(x.a.concat(x.x));return x.a.map(function(a){return it("",p.bank,a);});}
   if(k==="d8")return x.q.map(function(q){return it(esc(q[0]),["",""],"","",q[2]);}).map(function(z,i){z.a=x.q[i][1]?0:1;return z;});
   if(k==="l3")return x.q.map(function(q){var z=it(esc(q[0]),["",""],"");z.a=q[1]?0:1;return z;});
-  if(k==="l1"){var o=[];x.l.forEach(function(l){(l[1].match(/\{[^}]+\}/g)||[]).forEach(function(m){var a=m.slice(1,-1).split("|");o.push(it("",abc(a),a[0]));});});return o;}
+  if(k==="l1"){var o=[];x.l.forEach(function(l){(l[1].match(/\{[^}]+\}/g)||[]).forEach(function(m){var a=m.slice(1,-1).split("|");o.push(it("",mix(a),a[0]));});});return o;}
 }
 /* 読む・話す：読みもの・会話・教科書の Lecture を、問いといっしょに1ページにする */
 function pagesA(d){var out=[],g="",p=null;
   d.steps.forEach(function(x){
     if(x.k==="g"){g=x.t;return;}
     if(x.k==="read"||x.k==="dlg"||x.k==="acc"){p={k:x.k,g:g,x:x,q:[],pt:1};out.push(p);return;}
-    var o=x.k==="tf"?["",""]:opts(x.o,x.q);
+    var o=x.k==="tf"?["",""]:mix(x.o);
     p.q.push({h:esc(x.q),o:o,a:x.k==="tf"?(x.a?0:1):o.indexOf(x.o[0]),e:x.ex,lab:x.k==="tf"?["○","×"]:null});});
   return out;}
 
 /* ---- 目次 ---- */
 function home(){stop();cur=null;
-  function st(id){var r=S[id];return r&&r.done?r.score:r&&r.i!=null?"…":"";}
-  app.innerHTML='<main class="hv hv-home"><h1>冬休みの自習</h1>'+
-    '<h2>仏検3級形式</h2><div class="hv-no">'+HB.map(function(d){var s=S[d.id];return '<button type="button" data-id="'+d.id+'" aria-label="第'+d.no+'回"'+(s&&s.done?' class="done"':"")+'><i>'+d.no+'</i><small>'+st(d.id)+'</small></button>';}).join("")+'</div>'+
-    '<h2>読む・話す</h2><div class="hv-list">'+HA.map(function(d){return '<button type="button" data-id="'+d.id+'"><span>'+d.no+'</span>'+esc(d.t)+'<small>'+st(d.id)+'</small></button>';}).join("")+'</div>'+
-    '<a class="hv-home-link" href="index.html" aria-label="メニュー">'+NLI.svg("home",24)+'</a></main>';
+  function st(id){var r=S[id];return r&&r.done?r.score+"点":r&&r.i!=null?"…":"";}
+  app.innerHTML='<main class="hv hv-home"><header><p lang="fr">Bonnes vacances !</p><h1>冬休みの自習</h1></header>'+
+    '<section class="ex"><h2>仏検</h2><p>毎年、春と秋に1回ずつ実施されます。皆さんのレベルなら、3級以上は確実です。実際の雰囲気を味わいつつ、チャレンジしてみましょう！</p>'+
+    '<div class="hv-no">'+HB.map(function(d){var s=S[d.id];return '<button type="button" data-id="'+d.id+'" aria-label="第'+d.no+'回"'+(s&&s.done?' class="done"':"")+'><i>'+d.no+'</i><small>'+st(d.id)+'</small></button>';}).join("")+'</div></section>'+
+    '<section class="rd"><h2>読み物</h2><p>年明けからは、長文読解を通じて文法を復習しつつ、残りの単元も学んでいきます。と言っても、いつも解いている一行の文章をつなげただけですから、一行一行ていねいに読んでいけば簡単です！　今のうちに目をならしておきましょう。</p>'+
+    '<div class="hv-list">'+HA.map(function(d){return '<button type="button" data-id="'+d.id+'"><span>'+d.no+'</span>'+esc(d.t)+'<small>'+st(d.id)+'</small></button>';}).join("")+'</div></section>'+
+    '<footer><p>今年も大変お世話になりました！<br>よいお年をお迎えください。</p><a class="hv-home-link" href="index.html" aria-label="メニュー">'+NLI.svg("home",24)+'</a></footer></main>';
   $$("[data-id]").forEach(function(b){b.onclick=function(){start(b.dataset.id);};});window.scrollTo(0,0);}
 function find(id){return HB.concat(HA).filter(function(d){return d.id===id;})[0];}
-function start(id){var d=find(id),p=pages(d),r=S[id];
+function start(id){var d=find(id),r=S[id],sd=(r&&r.s)||1+Math.floor(Math.random()*2e9),p=pages(d,sd);
   if(window.NLStudy)NLStudy.take();
-  if(!r||r.len!==p.length)r=S[id]={i:0,len:p.length,m:{},g:{}};
+  if(!r||r.len!==p.length)r=S[id]={i:0,len:p.length,s:sd,m:{},g:{}};
   cur={d:d,p:p,r:r};
   if(r.done)result();else show(r.i||0);}
 function restart(){var d=cur.d;S[d.id]=null;delete S[d.id];save();start(d.id);}
@@ -172,7 +174,7 @@ function wireRead(x){var L=$$(".rl");
 function dlg(p,i){var x=p.x,r=cur.r,n=0,miss=0,log=[];
   function draw(){var t=x.turns[n],bad=false;
     frame(p,i,'<div class="hv-sc nn">'+log.map(function(b){return '<div class="l'+(b[2]?" me":"")+'"><div>'+esc(b[0])+'<div class="ja hv-tr">'+esc(b[1])+'</div></div></div>';}).join("")+(t?'<div class="l now"><div>'+esc(t.p)+'</div></div>':"")+'</div>'+
-      (t?'<div class="hv-qs one"><div class="os">'+abc(t.o).map(function(o,z){return '<button type="button" class="o fr" data-v="'+esc(o)+'">'+ov(z+1)+'<span>'+esc(o)+'</span></button>';}).join("")+'</div><p class="hv-hint"></p></div>':'<div class="hv-foot"><button type="button" class="hv-go" id="go">'+(i===cur.p.length-1?"結果":"次へ")+'</button></div>'),t?"":(x.turns.length-miss)+" / "+x.turns.length);
+      (t?'<div class="hv-qs one"><div class="os">'+mix(t.o).map(function(o,z){return '<button type="button" class="o fr" data-v="'+esc(o)+'">'+ov(z+1)+'<span>'+esc(o)+'</span></button>';}).join("")+'</div><p class="hv-hint"></p></div>':'<div class="hv-foot"><button type="button" class="hv-go" id="go">'+(i===cur.p.length-1?"結果":"次へ")+'</button></div>'),t?"":(x.turns.length-miss)+" / "+x.turns.length);
     if(!t){$("#go").onclick=function(){i===cur.p.length-1?finish():show(i+1);};$("#go").scrollIntoView({block:"nearest"});return;}
     $$(".o").forEach(function(b){b.onclick=function(){
       if(b.dataset.v===t.o[0]){log.push([t.p,t.pj,0],[t.o[0],t.j,1]);n++;
@@ -191,7 +193,7 @@ function tally(){var ok=0,n=0,pt=0,max=0,rows=[];cur.p.forEach(function(p,i){var
 function finish(){var r=cur.r,d=cur.d,t=tally();r.done=true;r.score=t.pt;r.i=null;save();
   if(window.Quiz){var ms=[],time=window.NLStudy?NLStudy.take():0,k=t.n>50?50/t.n:1;
     cur.p.forEach(function(p,i){if(p.k==="dlg"||!r.g[i])return;p.q.forEach(function(q,j){var v=(r.m[i]||[])[j];if(v!==q.a&&ms.length<50)ms.push({full:q.h.replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").trim()||p.no,verb:"冬"+d.no,chosen:q.o[v]||String(v+1),answer:q.o[q.a]||String(q.a+1)});});});
-    Quiz.markToday();if(t.n)Quiz.submit("grammar",{section:"冬休み "+(d.steps?"読む・話す":"仏検3級形式")+" "+d.no,mode:"choice",durMs:Math.round(time),score:Math.round(t.ok*k),total:Math.round(t.n*k),timeAttack:false,timeMs:null,misses:ms});}
+    Quiz.markToday();if(t.n)Quiz.submit("grammar",{section:"冬休み "+(d.steps?"読み物":"仏検3級形式")+" "+d.no,mode:"choice",durMs:Math.round(time),score:Math.round(t.ok*k),total:Math.round(t.n*k),timeAttack:false,timeMs:null,misses:ms});}
   result();}
 function result(){stop();var t=tally(),d=cur.d;
   app.innerHTML='<main class="hv hv-res"><div class="hv-top"><button type="button" class="hv-x" aria-label="目次へ">×</button><span>'+(d.steps?esc(d.t):"第"+d.no+"回")+'</span><span></span></div>'+
@@ -203,6 +205,6 @@ function result(){stop();var t=tally(),d=cur.d;
 
 document.addEventListener("DOMContentLoaded",function(){
   if(window.Quiz&&!Quiz.requireLogin())return;
-  app=document.getElementById("app");KEY="nlHiver_v2_"+(window.Quiz&&Quiz.user()?Quiz.user().id:"guest");load();home();});
+  app=document.getElementById("app");KEY="nlHiver_v3_"+(window.Quiz&&Quiz.user()?Quiz.user().id:"guest");load();home();});
 window.HIVER={pages:pages,find:find};
 })();
