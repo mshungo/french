@@ -98,6 +98,15 @@ a.tdy-sub:hover{text-decoration:underline;}
     </div>
     <div class="note warn hidden" id="loginNote"></div>
 
+    <!-- 冬休みの自習は、ログインなしでもできる -->
+    <div class="menu">
+      <a class="card hiver" href="hiver.html">
+        <div class="ico" aria-hidden="true">⛄</div>
+        <div class="tx"><div class="ti">冬休みの自習<span class="newtag" data-until="2027-01-07">New!</span></div><div class="de">ログインしなくてもできます</div></div>
+        <div class="st"></div>
+      </a>
+    </div>
+
     <div class="idrules">
       <div class="idrules-h">IDについて</div>
       <ul>
@@ -371,7 +380,7 @@ a.tdy-sub:hover{text-decoration:underline;}
     var r=await Q.login($("idInput").value,$("pwInput").value,$("remember").checked);
     clearInterval(timer);prog.classList.add("hidden");btn.textContent="ログイン";
     btn.disabled=false;
-    if(r.ok){$("idInput").value="";$("pwInput").value="";showMenu();
+    if(r.ok){$("idInput").value="";$("pwInput").value="";if(location.hash==="#hiver"){location.replace("hiver.html");return;}showMenu();
       if(r.restored){var mn=$("menuNote");mn.classList.remove("warn");mn.textContent="バックアップから、この端末になかった練習の記録を戻しました。";mn.classList.remove("hidden");}
       return;}
     var v=" ［サーバー版: "+(r.version||"不明")+"］";

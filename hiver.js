@@ -95,7 +95,7 @@ function pageV(d){return layout({k:"vid",x:d,pt:1,q:d.q.map(function(z){var o=mi
 function home(){stop();vidOff();drop();clk.on=false;save();cur=null;
   function st(id){var r=S[id];return r&&r.done?r.score+"点":r&&(r.st||r.i!=null)?"途中":"";}
   function ovals(lv){return '<div class="hv-lv"><h3>'+lv+'</h3><div class="hv-no">'+ALL.filter(function(d){return d.lv===lv;}).map(function(d){var s=S[d.id];return '<button type="button" data-id="'+d.id+'" aria-label="'+lv+' 第'+d.no+'回"'+(s&&s.done?' class="done"':"")+'><i>'+d.no+'</i><small>'+st(d.id)+'</small></button>';}).join("")+'</div></div>';}
-  app.innerHTML='<main class="hv hv-home"><header><p lang="fr">Bonnes vacances !</p><h1>冬休みの自習</h1></header>'+
+  app.innerHTML='<main class="hv hv-home"><header><p lang="fr">Bonnes vacances !</p><h1>冬休みの自習</h1></header>'+(window.Quiz&&Quiz.SYNC_ON&&!Quiz.user()?'<a class="hv-login" href="index.html#hiver">ログインすると、学習記録が残ります</a>':"")+
     '<section class="ex"><h2>仏検</h2><p>毎年、春と秋に1回ずつ実施されます。皆さんのレベルなら、3級以上は確実です。実際の雰囲気を味わいつつ、チャレンジしてみましょう！</p>'+ovals("3級")+ovals("準2級")+'</section>'+
     '<section class="rd"><h2>読み物</h2><p>年明けからは、長文読解を通じて文法を復習しつつ、残りの単元も学んでいきます。と言っても、いつも解いている一行の文章をつなげただけですから、一行一行ていねいに読んでいけば簡単です！　今のうちに目をならしておきましょう。</p>'+
     '<div class="hv-list">'+HA.map(function(d){return '<button type="button" data-id="'+d.id+'"><span>'+d.no+'</span>'+esc(d.t)+'<em>YouTube</em>'+'<small>'+st(d.id)+'</small></button>';}).join("")+'</div></section>'+
@@ -115,12 +115,12 @@ function start(id){var d=find(id),r=S[id],sd=(r&&r.s)||1+Math.floor(Math.random(
     ear=r?(r.ear!=null?r.ear:r.len>9):canSay(),p=pages(d,sd,ear);
   if(!r||r.len!==p.length)r=S[id]={i:0,len:p.length,s:sd,ear:ear,m:{},g:{}};
   cur={d:d,p:p,base:p,r:r,k:null,re:null};cur.p=p.map(function(x,i){return again(i);});
-  if(d.v){VT={t:0,r:.5};if(window.NLStudy)NLStudy.take();return show(0);}
+  if(d.v){VT={t:0,r:.5,ja:!!r.g[0]};if(window.NLStudy)NLStudy.take();return show(0);}
   r.ear=ear;r.tp=r.tp||{};if(!r.dn){r.dn={};if(r.done)parts().forEach(function(z){r.dn[z.n]=1;});}
   if(r.done)result();else intro();}
 function restart(){var d=cur.d;delete S[d.id];save();start(d.id);}
 /* 大問をやり直す。答え合わせをするまで、前の答えを残しておく */
-function redo(i){var p=cur.p[i],r=cur.r;cur.re=i;cur.rm=[];cur.old=p;cur.p[i]=again(i,1);show(i);}
+function redo(i){var p=cur.p[i],r=cur.r;cur.re=i;cur.rm=[];cur.old=p;cur.p[i]=again(i,1);if(cur.d.v)VT.ja=false;show(i);}
 function drop(){if(cur&&cur.re!=null){cur.p[cur.re]=cur.old;cur.re=null;}}
 /* 区切りをまるごとやり直す */
 function redoPart(){var r=cur.r;r.rd=r.rd||{};part().id.forEach(function(i){r.rd[i]=(r.rd[i]||0)+1;r.m[i]=[];r.g[i]=0;cur.p[i]=again(i);});
@@ -161,7 +161,7 @@ function show(i){stop();vidOff();if(cur.re!==i)drop();var p=cur.p[i],r=cur.r,ex=
   clk.on=ex&&!p.ear&&!g&&!dn&&!re;clk.last=Date.now();
   while(bank&&act<p.q.length-1&&m[act]!=null)act++;
   /* 本文 */
-  if(!ex)h+=vidHTML(x,g);
+  if(!ex)h+=vidHTML(x);
   if(p.k==="d8"||p.k==="e6"||p.k==="e5"){var n=0;h+='<div class="hv-tx">'+x.p.map(function(t,j){return '<p>'+esc(t).replace(/_/g,function(){return gap(String(++n));})+'</p>'+(g?'<p class="ja hv-tr">'+esc(x.j[j])+'</p>':"");}).join("")+'</div>'+gloss(x.gl,"* ");}
   if(p.k==="d9"||p.k==="l1"||p.k==="e7"||p.k==="w1")h+=script(x.l,g)+gloss(x.gl,"* ");
   if((p.k==="l3"||p.k==="w2"||p.k==="w3")&&g)h+=script(x.l,true);
@@ -175,7 +175,7 @@ function show(i){stop();vidOff();if(cur.re!==i)drop();var p=cur.p[i],r=cur.r,ex=
   h+='<div class="hv-dock">'+(bank&&!g?'<div class="hv-bank '+p.col+'">'+p.bank.map(function(o,n){return '<button type="button" class="o fr"><span class="ov">'+(n+1)+'</span><span class="w">'+esc(o)+'</span></button>';}).join("")+'</div>':"")+
     (g&&ex?road(i):"")+'<div class="bar"><span id="cnt">'+(g&&ex&&!dn?left(i):"")+'</span>'+(g?'<button type="button" class="hv-go sub" id="re">やり直す</button>':"")+'<button type="button" class="hv-go" id="go">'+(g?(!ex?"もどる":dn?"結果へ":last?"結果を見る":"次へ"):"答え合わせ")+'</button></div></div>';
   frame(p,i,h,g&&p.q.length?banner(p,m):"");
-  if(!ex)wireVid(x);
+  if(!ex){$("main").classList.add("vd");wireVid(x);}
   if(p.ear)wirePlay(x.l.map(function(l){return [l[0],l[1].replace(/\{([^|}]+)[^}]*\}/g,"$1")];}));
 
   /* 空欄：設問ごと（gapsIn）か、本文の中（番号つき） */
@@ -202,7 +202,7 @@ function show(i){stop();vidOff();if(cur.re!==i)drop();var p=cur.p[i],r=cur.r,ex=
     if(g){if(!ex)return home();if(dn)return result();if(last)return finish();return show(next(i));}
     for(var j=0;j<p.q.length;j++)if(m[j]==null){act=j;paint();var e=p.k==="d9"?G[j]:$$(".hv-qs li")[j];if(e)e.scrollIntoView({block:"center",behavior:"smooth"});return;}
     if(re){r.m[i]=m;r.rd=r.rd||{};r.rd[i]=(r.rd[i]||0)+1;cur.re=null;}
-    r.g[i]=1;if(!ex&&!r.done)record();if(r.done)r.score=tally().pt;save();show(i);};
+    r.g[i]=1;if(!ex)VT.ja=true;if(!ex&&!r.done)record();if(r.done)r.score=tally().pt;save();show(i);};
   if($("#re"))$("#re").onclick=function(){redo(i);};
 }
 /* まだ採点していない、次の大問（なければ -1） */
@@ -234,10 +234,11 @@ function frame(p,i,h,bn){var ex=!cur.d.v,r=cur.r;
   $(".hv-x").onclick=ex?back:home;$$(".hv-nav button").forEach(function(b){b.onclick=function(){show(+b.dataset.i);};});drawClk();window.scrollTo(0,0);}
 
 /* ---- 読み物：動画の再生に合わせてスクリプトを進める ---- */
-var VT={t:0,r:.5},yt=null,ytT=0;
-function vidHTML(x,g){return '<div class="hv-vid"><iframe id="yt" src="https://www.youtube-nocookie.com/embed/'+x.v+'?enablejsapi=1&amp;origin='+encodeURIComponent(location.origin)+'&amp;rel=0&amp;playsinline=1&amp;hl=ja'+(VT.t>1?'&amp;start='+Math.floor(VT.t):"")+'" title="'+esc(x.fr)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
-  '<div class="hv-sp" role="group" aria-label="再生の速さ">'+[.5,.75,1].map(function(v){return '<button type="button" data-r="'+v+'" aria-pressed="'+(v===VT.r)+'">'+v+'倍</button>';}).join("")+'</div>'+
-  '<div class="hv-ly'+(g?" tr":"")+'">'+x.lines.map(function(l){return '<div class="ll" role="button" tabindex="0"><div class="fr">'+esc(l[1])+'</div>'+(g?'<div class="ja">'+esc(l[2])+'</div>':"")+'</div>';}).join("")+'</div>'+
+/* VT＝再生の位置・速さ・訳を出すか（答え合わせのあとは、はじめから出す） */
+var VT={t:0,r:.5,ja:false},yt=null,ytT=0;
+function vidHTML(x){return '<div class="hv-pl"><div class="hv-pv"><div class="hv-vid"><iframe id="yt" src="https://www.youtube-nocookie.com/embed/'+x.v+'?enablejsapi=1&amp;origin='+encodeURIComponent(location.origin)+'&amp;rel=0&amp;playsinline=1&amp;hl=ja'+(VT.t>1?'&amp;start='+Math.floor(VT.t):"")+'" title="'+esc(x.fr)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
+  '<div class="hv-sp">'+[.5,.75,1].map(function(v){return '<button type="button" data-r="'+v+'" aria-pressed="'+(v===VT.r)+'">'+v+'倍</button>';}).join("")+'<button type="button" id="ja" aria-pressed="'+VT.ja+'">訳を表示</button></div></div>'+
+  '<div class="hv-pr"><div class="hv-ly'+(VT.ja?" tr":"")+'">'+x.lines.map(function(l){return '<div class="ll" role="button" tabindex="0"><div class="fr">'+esc(l[1])+'</div>'+'<div class="ja">'+esc(l[2])+'</div></div>';}).join("")+'</div></div></div>'+
   '<p class="hv-ref"><a href="https://www.youtube.com/watch?v='+x.v+'" target="_blank" rel="noopener">'+esc(x.by)+'（YouTube）</a></p>'+gloss(x.gl);}
 /* YouTube の再生を操作する部品は、動画のページを開いたときだけ読みこむ */
 function ytApi(f){if(window.YT&&YT.Player)return f();
@@ -247,10 +248,12 @@ function vidOff(){clearInterval(ytT);if(yt&&yt.getCurrentTime){try{VT.t=yt.getCu
 function wireVid(x){var f=$("#yt"),B=$(".hv-ly"),L=$$(".ll"),now=-1,hand=0,pl=null;
   function mark(t){var k=-1;x.lines.forEach(function(l,j){if(t>=l[0]-.15)k=j;});if(k===now)return;now=k;
     L.forEach(function(e,j){e.classList.toggle("now",j===k);});
-    if(k>=0&&Date.now()-hand>4000){var e=L[k];B.scrollTo({top:e.offsetTop-Math.max(0,(B.clientHeight-e.offsetHeight)/3),behavior:"smooth"});}}
+    if(Date.now()-hand>4000)see(true);}
+  function see(slow){if(now<0)return;var e=L[now];B.scrollTo({top:e.offsetTop-Math.max(0,(B.clientHeight-e.offsetHeight)/3),behavior:slow?"smooth":"auto"});}
   ["touchmove","wheel","pointerdown"].forEach(function(n){B.addEventListener(n,function(){hand=Date.now();},{passive:true});});
   function rate(){if(pl&&pl.setPlaybackRate)pl.setPlaybackRate(VT.r);}
-  $$(".hv-sp button").forEach(function(b){b.onclick=function(){VT.r=+b.dataset.r;rate();$$(".hv-sp button").forEach(function(c){c.setAttribute("aria-pressed",c===b);});};});
+  $("#ja").onclick=function(){VT.ja=!VT.ja;this.setAttribute("aria-pressed",VT.ja);B.classList.toggle("tr",VT.ja);see();};
+  $$(".hv-sp [data-r]").forEach(function(b){b.onclick=function(){VT.r=+b.dataset.r;rate();$$(".hv-sp [data-r]").forEach(function(c){c.setAttribute("aria-pressed",c===b);});};});
   L.forEach(function(e,j){e.onclick=function(){if(!pl||!pl.seekTo)return;hand=0;pl.seekTo(x.lines[j][0],true);pl.playVideo();};e.onkeydown=function(v){if(v.key==="Enter"){v.preventDefault();e.onclick();}};});
   if(VT.t>1)mark(VT.t);
   ytApi(function(){if(!f.isConnected)return;var first=true;
@@ -269,7 +272,7 @@ function record(){var r=cur.r,d=cur.d,ex=!d.v,L=ids(),t=tally(L);
   if(r.done)r.score=tally().pt;save();
   if(window.Quiz){var ms=[],time=window.NLStudy?NLStudy.take():0,k=t.n>50?50/t.n:1;
     L.forEach(function(i){var p=cur.p[i];if(!r.g[i])return;p.q.forEach(function(q,j){var v=(r.m[i]||[])[j];if(v!==q.a&&ms.length<50)ms.push({full:q.h.replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim()||p.no+" ("+(j+1)+")",verb:"冬"+d.no,chosen:q.o[v]||"",answer:q.o[q.a]});});});
-    Quiz.markToday();if(t.n)Quiz.submit("grammar",{section:"冬休み "+(ex?"仏検"+d.lv+"形式 "+d.no+"-"+(cur.k+1):"読み物 "+d.no),mode:"choice",durMs:Math.round(time),score:Math.round(t.ok*k),total:Math.round(t.n*k),timeAttack:false,timeMs:null,misses:ms});}}
+    if(Quiz.user())Quiz.markToday();if(t.n&&Quiz.user())Quiz.submit("grammar",{section:"冬休み "+(ex?"仏検"+d.lv+"形式 "+d.no+"-"+(cur.k+1):"読み物 "+d.no),mode:"choice",durMs:Math.round(time),score:Math.round(t.ok*k),total:Math.round(t.n*k),timeAttack:false,timeMs:null,misses:ms});}}
 function finish(){clk.on=false;cur.r.i=null;record();result();}
 /* 仏検は、区切りごとの結果。全部終わったら1回分の合計 */
 function result(){stop();drop();clk.on=false;var d=cur.d,r=cur.r,all=r.done,z=all?null:part(),t=tally(z?z.id:null),line=Math.ceil(t.max*.6),
@@ -286,7 +289,7 @@ function result(){stop();drop();clk.on=false;var d=cur.d,r=cur.r,all=r.done,z=al
   $$(".tb button").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;cur.k=parts().filter(function(y){return y.id.indexOf(i)>=0;})[0].n;show(i);};});window.scrollTo(0,0);}
 
 document.addEventListener("DOMContentLoaded",function(){
-  if(window.Quiz&&!Quiz.requireLogin())return;
+  /* ログインなしでもできる。記録を送るのは、ログインしているときだけ */
   app=document.getElementById("app");KEY="nlHiver_v3_"+(window.Quiz&&Quiz.user()?Quiz.user().id:"guest");load();home();});
 window.HIVER={pages:pages,find:find,all:function(){return ALL.concat(HA);},cur:function(){return cur;}};
 })();
